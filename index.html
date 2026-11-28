@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b59ff">
+<title>起業ストーリー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 明るく前向きなスタートアップの物語。数字はシビアで正直
+IDEA: 朝の都心の広場に立つ主人公。事業が育つほど自分の街のビル群が伸びていく
+PICTURE: 青空とガラスのビル群、流れる雲、広場に立つ自分で作った主人公。ゲーム中は所有事業のビルが並ぶ街
+COLOUR and TYPE: 白とスレートの面、空色の背景、行動はコバルトブルー一色、利益は緑・損失は赤／Noto Sans JP＋数字とロゴはOutfit
+LAYOUT: スマホ基準。上に社長と現金のバー、街と章、指標の横スクロール、下にタブと「翌月へ」。PCは2列 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f13);--ink:light-dark(#0f1115,#eef1f5);--mut:light-dark(#5f6672,#9aa3b2);--panel:light-dark(#f2f4f7,#171a20);--panel2:light-dark(#e4e8ee,#252a33);--line:light-dark(#e3e6eb,#2a2f39);--ac:light-dark(#2b59ff,#5b7cff);--ac2:light-dark(#1f45d6,#8aa2ff);--up:light-dark(#11924d,#4ad493);--dn:light-dark(#e0383e,#ff6b70);--warn:light-dark(#fff3e0,#3a2a12);--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.n{font-family:"Outfit","Noto Sans JP",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:15px}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sm{min-height:42px;padding:0 12px;font-size:14px;border-radius:12px}
+.btn.wide{width:100%}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+ .cloud{animation:drift linear infinite}@keyframes drift{from{transform:translateX(-260px)}to{transform:translateX(1460px)}}
+ .fadein{animation:fi .8s ease both}@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+ .grow{transform-box:fill-box;transform-origin:bottom;animation:gr .7s cubic-bezier(.2,.8,.2,1) both}@keyframes gr{from{transform:scaleY(.3)}}
+ .slide{animation:sl .35s ease-out both}@keyframes sl{from{transform:translateY(14px);opacity:0}}
+ .bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}
+ .flip{animation:flip 1s cubic-bezier(.3,1.4,.5,1) both}@keyframes flip{from{transform:perspective(600px) rotateY(-180deg)}}
+ .pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+
+/* タイトル */
+#title{position:fixed;inset:0;z-index:20;overflow:hidden;display:grid;grid-template-rows:1fr auto;background:#bfe6ff;color:#0f1115}
+#title .scene{position:absolute;inset:0}#title .scene svg{width:100%;height:100%;display:block}
+.logo{position:relative;z-index:2;text-align:center;padding:calc(var(--safe-t) + clamp(34px,8vh,90px)) 20px 0}
+.logo .eyebrow{font:700 clamp(13px,3.4vw,16px) "Outfit",sans-serif;color:#1f45d6;background:#fff;display:inline-block;padding:4px 14px;border-radius:99px;box-shadow:0 2px 10px #1f45d622}
+.logo h1{white-space:nowrap;margin:10px 0 0;font:900 clamp(38px,11.2vw,96px)/1.02 "Noto Sans JP",sans-serif;letter-spacing:-.02em;color:#0f1115;text-shadow:0 2px 0 #fff8}
+.logo svg.arrow{display:block;margin:-2px auto 0;width:min(78vw,520px);height:auto}
+.logo .tagline{font-weight:700;font-size:clamp(15px,4vw,19px);color:#22314d;margin-top:4px}
+.menu{position:relative;z-index:2;display:grid;gap:10px;width:min(380px,calc(100% - 36px));margin:0 auto;padding-bottom:calc(var(--safe-b) + 26px)}
+.menu .btn{min-height:58px;font-size:17px;border-radius:18px;background:#fffffff2;border:0;color:#0f1115;box-shadow:0 6px 18px #0f2b5a26;display:flex;align-items:center;gap:12px;padding:0 16px}
+.menu .btn.pri{background:#2b59ff;color:#fff;box-shadow:0 10px 24px #2b59ff55}
+.menu .btn .t{flex:1;display:grid;text-align:left;line-height:1.3}.menu .btn small{font-weight:500;font-size:12px;opacity:.75}
+.menu .btn .av{width:40px;height:40px;border-radius:50%;background:#e8f1ff;overflow:hidden;flex:none}
+.menu .btn .ar{font:700 20px "Outfit"}
+.menu .linkb{border:0;background:none;color:#1f45d6;font-weight:700;font-size:14px;text-decoration:underline;min-height:40px}
+.menu .foot{font-size:12px;color:#33435f;text-align:center;margin-top:4px}
+
+/* オープニング・セットアップ */
+#op{position:fixed;inset:0;z-index:30;background:#0d0f13;color:#eef1f5;display:grid;place-items:center;padding:24px}
+#op .lines{font:500 clamp(19px,5vw,25px)/2.1 "Noto Sans JP",sans-serif;text-align:center;max-width:560px}#op .lines p{margin:0}
+#op .lines b{color:#8aa2ff;font-weight:700}
+#op .tap{position:absolute;bottom:calc(var(--safe-b) + 28px);left:0;right:0;text-align:center;font-size:13px;color:#6b7383}
+#setup{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding:calc(var(--safe-t) + 16px) 0 calc(var(--safe-b) + 110px)}
+#setup .in{max-width:900px;margin:0 auto;padding:0 18px}
+.steps{display:flex;gap:6px;margin-bottom:16px}.steps i{flex:1;height:5px;border-radius:3px;background:var(--panel2)}.steps i.on{background:var(--ac)}
+.kick{font:700 13px "Outfit","Noto Sans JP";color:var(--ac2)}
+.h1{font:900 clamp(26px,7vw,38px)/1.25 "Noto Sans JP",sans-serif;margin:2px 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lead{color:var(--mut);margin:0 0 16px}
+.maker{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.stage{position:relative;border-radius:24px;background:linear-gradient(#cfeaff,#f2f9ff);height:300px;overflow:hidden}
+.stage{height:260px}.stage svg.av{position:absolute;left:50%;bottom:6px;height:240px;transform:translateX(-50%)}
+.stage .plate{position:absolute;left:12px;top:12px;background:#fff;color:#0f1115;border-radius:12px;padding:6px 12px;font-size:13px;box-shadow:0 2px 8px #0002}
+.stage .plate b{font-size:16px;display:block}
+.opts{display:grid;gap:4px}
+.opt{padding:10px 0;border-bottom:1px solid var(--line)}.opt:last-child{border:0}
+.opt .lb{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;margin-bottom:8px}.opt .lb span{font-weight:500;color:var(--mut)}
+.sw{display:flex;gap:10px;flex-wrap:wrap}
+.sw button{width:40px;height:40px;border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1.5px var(--line)}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ac)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-size:14px}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.tin{width:100%;min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:700 20px "Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.chip{min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--panel);font-size:14px}
+.pickrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 14px;margin:0 -18px;scrollbar-width:none}.pickrow::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 min(80vw,300px);scroll-snap-align:center;text-align:left;border:2px solid var(--line);border-radius:22px;background:var(--bg);padding:16px;display:grid;gap:10px;align-content:start}
+.pcard[aria-pressed=true]{border-color:var(--ac);box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 22%,transparent)}
+.pcard h3{margin:0;font:900 21px/1.25 "Noto Sans JP",sans-serif}.pcard p{margin:0;font-size:14px;color:var(--mut)}
+.diff{display:flex;gap:3px}.diff i{width:16px;height:6px;border-radius:3px;background:var(--panel2)}.diff i.on{background:var(--ac)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}.facts b{text-align:right}
+.loans{display:grid;gap:10px}
+.lcard{text-align:left;border:2px solid var(--line);border-radius:18px;background:var(--bg);padding:14px 16px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.lcard[aria-pressed=true]{border-color:var(--ac)}.lcard b{font-size:17px}.lcard>span{font-size:13px;color:var(--mut)}.lcard .n{font-size:19px;font-weight:700;grid-row:span 2;color:var(--ink)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:31;padding:12px 18px calc(var(--safe-b) + 12px);background:linear-gradient(transparent,var(--bg) 30%)}
+.dock .in{max-width:900px;margin:0 auto;display:flex;gap:10px}.dock .btn{flex:1;min-height:56px;font-size:17px;white-space:nowrap}.dock #sBack{flex:0 0 30%}
+#openv{position:fixed;inset:0;z-index:40;background:linear-gradient(#bfe6ff,#eef8ff);display:grid;place-items:center;align-content:center;gap:18px}
+#openv .sign{background:#0f1115;color:#fff;border-radius:18px;padding:22px 40px;text-align:center;box-shadow:0 16px 40px #0f2b5a44;position:relative}
+#openv .sign::before{content:"";position:absolute;left:50%;top:-40px;width:2px;height:40px;background:#0f1115}
+#openv .sign b{display:block;font:800 clamp(56px,16vw,88px)/1 "Outfit",sans-serif;color:#7cf0b0;letter-spacing:.06em}
+#openv .sign span{font-weight:700}
+#openv p{margin:0;font-weight:700;color:#22314d}
+
+/* ゲーム */
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(var(--safe-t) + 8px) 14px 8px}
+.bar .in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.avb{width:44px;height:44px;border-radius:50%;background:linear-gradient(#cfeaff,#f2f9ff);overflow:hidden;flex:none;border:0;padding:0}
+.bar .co{flex:1;display:grid;line-height:1.25}.bar .co b{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar .co span{font-size:12px;color:var(--mut)}
+.bar .cash{text-align:right;line-height:1.15}.bar .cash span{font-size:11px;color:var(--mut);display:block}.bar .cash b{font:800 clamp(20px,5.2vw,25px) "Outfit",sans-serif}.bar .cash b.dn{color:var(--dn)}
+.bar .next{display:none}
+main.game{max-width:1180px;margin:0 auto;padding:4px 14px calc(var(--safe-b) + 150px)}
+.hero{position:relative;margin:14px 0 12px;border-radius:24px;overflow:hidden;background:var(--panel)}
+.hero .fig{position:relative;height:clamp(180px,44vw,300px)}.hero .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .cap{position:absolute;left:14px;top:12px;z-index:2;background:light-dark(#ffffffe6,#0d0f13d9);border-radius:14px;padding:6px 12px;backdrop-filter:blur(6px)}
+.hero .cap .no{font:700 12px "Outfit","Noto Sans JP";color:var(--ac2)}.hero .cap .tt{font-weight:900;font-size:clamp(18px,5vw,24px);line-height:1.3}
+.side{display:grid;gap:12px;margin-bottom:12px}
+.goal,.ceo{background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
+.goal .hd{font-size:14px;font-weight:700}
+.req{display:grid;gap:7px;margin-top:8px}.req .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13px}.req .r .pb{grid-column:1/-1}
+.pb{display:block;height:7px;background:var(--panel2);border-radius:4px;overflow:hidden}.pb>span{display:block;height:100%;background:var(--ac);border-radius:4px}.pb.ok>span{background:var(--up)}.pb.bad>span{background:var(--dn)}
+.ceo{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.ceo .avb{width:52px;height:52px;grid-row:span 2}.ceo b{font-size:15px}.ceo span{font-size:12px;color:var(--mut)}
+.ceo .hpw{grid-column:2/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:12px;color:var(--mut)}
+.kpis{display:flex;gap:10px;overflow-x:auto;margin:0 -14px;padding:2px 14px 4px;scrollbar-width:none}.kpis::-webkit-scrollbar{display:none}
+.k{flex:0 0 auto;min-width:138px;background:var(--panel);border-radius:16px;padding:10px 14px}
+.k span{display:block;font-size:12px;color:var(--mut)}.k b{font:800 21px/1.3 "Outfit","Noto Sans JP",sans-serif;white-space:nowrap}.k small{display:block;font-size:12px;color:var(--mut);white-space:nowrap}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.notes{display:grid;gap:8px;margin-bottom:12px}
+.note{border-radius:14px;padding:10px 14px;font-size:14px;background:light-dark(#fff0f0,#3a1618);color:var(--dn);display:flex;gap:8px}
+.note.info{background:var(--panel);color:var(--ink)}.note.warn{background:var(--warn);color:light-dark(#9a5b00,#ffc46b)}
+.report{background:linear-gradient(135deg,#2b59ff,#5a3dff);color:#fff;border-radius:20px;padding:14px 16px;margin-bottom:12px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;box-shadow:0 10px 26px #2b59ff33}
+.report h4{margin:0 0 6px;font-size:15px;font-weight:900}.report .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.report .g span{display:block;font-size:11px;opacity:.8}.report .g b{font:800 17px "Outfit","Noto Sans JP";white-space:nowrap}
+.report ul{margin:8px 0 0;padding-left:18px;font-size:13px;opacity:.92;grid-column:1/-1}
+.report .x{width:36px;height:36px;border-radius:12px;border:0;background:#ffffff26;color:#fff}
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:12;background:light-dark(#ffffffee,#0d0f13ee);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:4px 6px calc(var(--safe-b) + 4px)}
+nav.tabbar button{border:0;background:none;display:grid;justify-items:center;gap:1px;min-height:54px;font-size:11px;color:var(--mut);border-radius:12px;padding:6px 0}
+nav.tabbar button svg{width:24px;height:24px}nav.tabbar button[aria-selected=true]{color:var(--ac2);font-weight:700}
+.bar .next3{display:none}
+#fab3{position:fixed;right:12px;bottom:calc(var(--safe-b) + 70px);z-index:13;min-height:54px;width:76px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:700;font-size:14px}
+#fab{position:fixed;left:12px;right:96px;bottom:calc(var(--safe-b) + 70px);z-index:13;min-height:54px;padding:0 20px;border-radius:16px;justify-content:center;border:0;background:var(--ac);color:#fff;font-weight:900;font-size:17px;box-shadow:0 10px 24px #2b59ff55;display:flex;align-items:center;gap:8px}
+#fab svg,.bar .next svg{width:20px;height:20px}
+.sec>h2{font-weight:900;font-size:20px;margin:18px 2px 10px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}.sec>h2 small{font-weight:500;font-size:13px;color:var(--mut)}
+.card{background:var(--panel);border-radius:20px;padding:16px;margin-bottom:12px}.card h3{margin:0 0 10px;font-size:16px;font-weight:900}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;flex:none}.badge svg{width:22px;height:22px}
+.badge.lg{width:54px;height:54px;border-radius:16px}.badge.lg svg{width:30px;height:30px}
+.ulist{display:flex;gap:10px;overflow-x:auto;margin:0 -14px 12px;padding:2px 14px 6px;scrollbar-width:none}.ulist::-webkit-scrollbar{display:none}
+.uchip{flex:0 0 auto;display:flex;gap:10px;align-items:center;text-align:left;border:2px solid transparent;background:var(--panel);border-radius:16px;padding:8px 12px 8px 8px;min-height:58px}
+.uchip[aria-pressed=true]{border-color:var(--ac);background:var(--bg)}.uchip b{display:block;font-size:14px;line-height:1.3;white-space:nowrap}.uchip span{font-size:12px;color:var(--mut);white-space:nowrap}
+.uchip.add{border:2px dashed var(--line);background:none;color:var(--mut);font-weight:700;padding:8px 16px}
+.uhead{display:flex;gap:12px;align-items:center;margin-bottom:12px}.uhead h3{margin:0;font-size:21px;font-weight:900}.uhead span{font-size:13px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.st{background:var(--bg);border-radius:14px;padding:10px 12px}.st span{display:block;font-size:12px;color:var(--mut)}.st b{font:800 19px "Outfit","Noto Sans JP";white-space:nowrap}.st .pb{margin-top:6px}
+.field{padding:10px 0;border-bottom:1px solid var(--line)}.field:last-child{border-bottom:0}
+.field .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px}.field .top b{font:800 17px "Outfit","Noto Sans JP"}
+input[type=range]{width:100%;height:36px;accent-color:var(--ac);margin:2px 0 0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-radius:12px;padding:3px;gap:3px;margin-top:6px}
+.seg button{min-height:44px;border:0;border-radius:10px;background:none;font-size:13px;line-height:1.25;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.btnrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.list{list-style:none;margin:0;padding:0}.list li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.list li:last-child{border:0}
+.kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;font-size:14px}.kv b{text-align:right;font-family:"Outfit","Noto Sans JP";font-weight:700;white-space:nowrap}
+.kv .tot{font-weight:900;border-top:1.5px solid var(--ink);padding-top:6px}
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.bcard{background:var(--panel);border-radius:20px;padding:14px;display:grid;gap:8px;align-content:start}.bcard .hd{display:flex;gap:12px;align-items:center}.bcard h3{margin:0;font-size:18px;font-weight:900}
+.bcard p{margin:0;font-size:14px;color:var(--mut)}.bcard.lock{opacity:.5}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tg{font-size:11px;padding:2px 9px;border-radius:99px;background:var(--bg);color:var(--mut)}
+.chart{position:relative;height:200px}.chart svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap;margin-bottom:6px}.legend i{display:inline-block;width:12px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
+.scroll{overflow-x:auto;margin:0 -16px;padding:0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{font-size:12px;color:var(--mut);font-weight:500}
+td.n,th.n{text-align:right}tr.sum td{font-weight:900;border-top:1.5px solid var(--ink)}
+.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 14px 6px;font-size:14px}.tl li::before{content:"";position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--panel2);border:2px solid var(--bg)}
+.tl li.story::before{background:var(--ac)}.tl li.story{font-weight:700}.tl time{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.modal{position:fixed;inset:0;z-index:50;background:#0a0f1ccc;display:none;align-items:flex-end;justify-content:center}.modal.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:620px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:0 0 calc(var(--safe-b) + 18px)}
+.sheet .band{position:relative;padding:20px 20px 16px;background:linear-gradient(135deg,#2b59ff,#5a3dff);color:#fff;min-height:96px}
+.sheet .band.dark{background:#0f1115}.sheet .band.alert{background:linear-gradient(135deg,#ff7a59,#e0383e)}
+.sheet .band .lb{font-size:12px;font-weight:700;opacity:.85}
+.sheet .band h2{margin:4px 0 0;font-weight:900;font-size:clamp(22px,6vw,30px);line-height:1.3;text-wrap:balance;max-width:calc(100% - 70px)}
+.sheet .band .face{position:absolute;right:16px;bottom:-1px;width:72px;height:72px;border-radius:50% 50% 0 0;overflow:hidden;background:#ffffff30}
+.sheet .body{padding:16px 20px 0}.sheet .body p{margin:0 0 12px}
+.choices{display:grid;gap:10px;margin-top:6px}
+.choice{text-align:left;border:2px solid var(--line);border-radius:16px;background:var(--bg);padding:12px 14px;min-height:56px}.choice b{display:block;font-size:16px}.choice small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.choice:hover{border-color:var(--ac)}
+.grab{width:40px;height:5px;border-radius:3px;background:#ffffff66;margin:-8px auto 12px}
+.subnav{display:flex;gap:4px;background:var(--panel);border-radius:14px;padding:4px;margin:4px 0 12px}.subnav button{flex:1;min-height:42px;border:0;border-radius:11px;background:none;font-size:14px;color:var(--mut)}.subnav button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 4px #0001}
+.pflist{display:grid;gap:4px}.pfrow{display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 10px;align-items:center;text-align:left;border:0;background:var(--bg);border-radius:14px;padding:8px 10px}.pfrow .badge{grid-row:span 2}.pfrow .nm b{display:block;font-size:14px}.pfrow .nm span{font-size:12px;color:var(--mut)}
+.pfrow .bars{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.pbar{height:8px;background:var(--panel2);border-radius:4px;overflow:hidden}.pbar i{display:block;height:100%;border-radius:4px}.pfrow .bars .n{font-weight:700;font-size:14px}.pfrow small{font-weight:500;font-size:11px;color:var(--mut)}
+.plan{background:light-dark(#e9edf2,#20252e);border:3px solid light-dark(#cfd6df,#323946);border-radius:14px;padding:6px}.pg{position:relative;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:3px}
+.plan .cell{border:0;border-radius:6px;background:light-dark(#f7f9fb,#2a303b);min-height:0;aspect-ratio:1;padding:0}
+.plan .cell:hover{background:light-dark(#dfe8ff,#334066)}
+.plan .item{position:absolute;border:0;border-radius:8px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;box-shadow:0 2px 6px #0002;padding:2px;overflow:hidden}
+.plan .item svg{width:clamp(14px,4vw,22px);height:clamp(14px,4vw,22px)}.plan .item.del{outline:3px dashed var(--dn);outline-offset:-3px}.plan .item span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:12px}
+.pi{display:flex;gap:8px;align-items:center;text-align:left;border:2px solid transparent;background:var(--bg);border-radius:12px;padding:6px 8px;min-height:50px}.pi[aria-pressed=true]{border-color:var(--ac)}
+.pi .sq{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;flex:none}.pi .sq svg{width:18px;height:18px}.pi b{display:block;font-size:13px}.pi small{font-size:11px;color:var(--mut)}
+.mvlist{display:grid;gap:8px}.mv{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:14px;padding:10px 12px;border:2px solid transparent}.mv.cur{border-color:var(--ac)}.mv.lock{opacity:.5}.mv b{display:block;font-size:14px}.mv span{display:block;font-size:12px;color:var(--mut)}.mv .btn{flex:none;line-height:1.3}
+.kgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kgrid .k{min-width:0;background:var(--bg)}.kgrid .k b{font-size:19px}
+.card.goal .ttl{display:flex;flex-direction:column;line-height:1.35}.card.goal .ttl span{font-size:12px;color:var(--mut)}.card.goal .ttl b{font-size:16px}
+.hero .wx{position:absolute;right:14px;top:14px;z-index:2;background:light-dark(#ffffffe6,#0d0f13d9);border-radius:99px;padding:3px 12px;font-size:12px;font-weight:700}
+.card.ceo{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px 12px;align-items:center;border:0}
+.card.ceo .avb{width:52px;height:52px;grid-row:auto}.card.ceo .who{display:grid;line-height:1.4}.card.ceo .who b{font-size:15px}.card.ceo .who span{font-size:12px;color:var(--mut)}
+.card.ceo .hpw{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:13px;color:var(--mut)}.card.ceo .hpw b{color:var(--ink);font-size:15px}
+.card.ceo .btn{grid-column:1/-1}
+.ulist{display:grid;gap:8px;margin:0;padding:0;overflow:visible}
+.urow{background:var(--panel);border-radius:18px;overflow:hidden;border:2px solid transparent}.urow.open{border-color:var(--ac)}
+.uhd{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto 18px;gap:10px;align-items:center;border:0;background:none;padding:12px;text-align:left;min-height:64px}
+.uhd .nm b{display:block;font-size:15px;line-height:1.3}.uhd .nm span{display:block;font-size:12px;color:var(--mut)}
+.uhd .pf{font:800 15px "Outfit","Noto Sans JP";text-align:right;white-space:nowrap}.uhd .pf small{display:block;font:500 11px "Noto Sans JP";color:var(--mut)}
+.uhd .chev{width:18px;height:18px;color:var(--mut);transition:transform .2s}.urow.open .chev{transform:rotate(180deg)}
+.ud{padding:0 12px 12px;display:grid;gap:10px}
+.grp{background:var(--bg);border-radius:14px;padding:12px 14px}.grp h4{margin:0 0 2px;font-size:15px}
+details.grp summary{cursor:pointer;font-weight:700;font-size:15px;min-height:30px;display:flex;align-items:center;justify-content:space-between;list-style:none}
+details.grp summary::-webkit-details-marker{display:none}details.grp summary::after{content:"＋";color:var(--mut)}details.grp[open] summary::after{content:"−"}details.grp[open] summary{margin-bottom:8px}
+.advice{background:var(--bg);border-left:4px solid var(--ac);border-radius:10px;padding:8px 12px;font-size:13px;line-height:1.6}.advice p{margin:3px 0}
+.g2b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g2b .btn{white-space:nowrap;font-size:13px;padding:0 8px}
+.picklist{display:grid;gap:10px}.picklist .pcard{flex:none;width:100%}
+.mv{flex-wrap:wrap}.mv>div{flex:1 1 200px}
+.homegrid{display:grid;gap:0}
+@media(max-width:600px){.pv{display:none}.field .top{flex-wrap:wrap}.report .g b{font-size:15px}}
+.rbig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rb{background:var(--panel);border-radius:14px;padding:10px 12px}.rb span{display:block;font-size:12px;color:var(--mut)}.rb b{display:block;font:800 clamp(16px,4.6vw,21px)/1.25 "Outfit","Noto Sans JP";white-space:nowrap}.rb small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
+.rh{font-size:14px;font-weight:900;margin:16px 0 6px}.rlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.rlist li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}.rlist .badge{width:32px;height:32px;border-radius:9px}.rlist .badge svg{width:18px;height:18px}.rlist b{font-size:15px}
+.rnews{margin:0;padding-left:18px;font-size:13px;color:var(--mut);display:grid;gap:4px}.rnews li.st{color:var(--ink);font-weight:700}
+@media(max-width:340px){.rbig{grid-template-columns:1fr}}
+.code{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font:12px/1.4 ui-monospace,monospace;background:var(--panel);color:var(--ink);word-break:break-all;margin-bottom:6px}
+.cats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:14px;padding:4px;position:sticky;top:0;z-index:3}
+.cats button{min-height:42px;border:0;border-radius:11px;background:none;font-size:14px;color:var(--mut)}.cats button[aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:0 1px 4px #0001}
+.tg3{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.th{display:grid;gap:2px;justify-items:center;border:2px solid var(--line);border-radius:14px;background:var(--bg);padding:4px 2px 6px}
+.th[aria-pressed=true]{border-color:var(--ac);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 25%,transparent)}
+.th .tv{width:100%;aspect-ratio:1.25;display:block;background:light-dark(#eef5ff,#1b2230);border-radius:10px;overflow:hidden}.th .tv svg{display:block}
+.th .tn{font-size:12px;line-height:1.3;text-align:center}
+.x2{margin-left:auto;border:0;background:none;color:var(--mut);min-width:32px;min-height:32px;border-radius:8px}.note.tut{align-items:flex-start}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:4px}.rank li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 10px;font-size:14px}.rank li.me{outline:2px solid var(--ac);font-weight:700}.rank .no{font:800 15px "Outfit";color:var(--mut)}.rank .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.achc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.achc summary::-webkit-details-marker{display:none}.achc summary::after{content:"＋";color:var(--mut)}.achc[open] summary::after{content:"−"}.achc[open] summary{margin-bottom:10px}
+.achg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}.ach{background:var(--bg);border-radius:12px;padding:8px 10px;display:grid;gap:1px;opacity:.55}.ach.ok{opacity:1}.ach .medal{font-size:18px;color:#e8b923}.ach b{font-size:13px}.ach small{font-size:11px;color:var(--mut)}
+.ppl{display:grid;gap:8px}.pp{background:var(--bg);border-radius:14px;padding:10px 12px;display:grid;gap:8px}.ph{display:flex;gap:10px;align-items:center}.ph .nm b{display:block;font-size:15px}.ph .nm span{font-size:12px;color:var(--mut)}
+.rk{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;font:800 16px "Outfit";color:#fff;flex:none}.rkS{background:#e8b923}.rkA{background:#2b59ff}.rkB{background:#11924d}.rkC{background:#8a8f99}.rkD{background:#b4b8c0}.rkN{background:var(--panel2);color:var(--mut)}
+.sel{display:block;width:100%;min-height:44px;margin-top:4px;border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.mgline{display:flex;gap:10px;align-items:center}.mgline .nm{flex:1}.mgline .nm b{display:block;font-size:14px}.mgline .nm span{font-size:12px;color:var(--mut)}
+.recs{list-style:none;margin:0;padding:0;display:grid;gap:8px}.recs li{display:flex;gap:10px;align-items:center;background:var(--panel);border-radius:14px;padding:8px 10px}.recs .avb{width:48px;height:48px}.recs .nm{display:grid;font-size:12px;color:var(--mut)}.recs .nm b{font-size:15px;color:var(--ink)}
+.choice:disabled{opacity:.45}
+.lkl{display:grid;gap:8px;margin:8px 0}.lkb{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:var(--bg);padding:10px 14px;min-height:62px}.lkb:disabled{opacity:.5}
+.lkb .ico{width:38px;height:38px;border-radius:12px;background:var(--panel);display:grid;place-items:center;flex:none}.lkb .t{flex:1;display:grid;line-height:1.35}.lkb .t b{font-size:15px}.lkb .t small{font-size:12px;color:var(--mut)}
+.lkb .st{font-size:12px;font-weight:700;color:var(--ac2);white-space:nowrap}.lkb .st.ok{color:var(--up)}
+.fl{display:grid;gap:4px;font-size:13px;font-weight:700;margin-bottom:10px}.idbox{font:800 30px "Outfit",monospace;letter-spacing:.08em;text-align:center;background:var(--panel);border-radius:14px;padding:14px;margin:6px 0 10px}
+@media(min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:26px}.grab{display:none}.maker{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}.stage{position:sticky;top:10px;height:420px}.stage svg.av{height:360px}}
+@media(min-width:900px){
+ nav.tabbar{position:sticky;top:61px;bottom:auto;border:0;background:var(--bg);backdrop-filter:none;display:flex;gap:6px;padding:10px 0;max-width:1180px;margin:0 auto;z-index:9}
+ nav.tabbar button{display:flex;align-items:center;gap:8px;font-size:15px;padding:0 16px;min-height:44px;background:var(--panel);color:var(--ink)}
+ nav.tabbar button[aria-selected=true]{background:var(--ink);color:var(--bg)}nav.tabbar button svg{width:20px;height:20px}
+ #fab,#fab3{display:none}.bar .next3{display:block;min-height:44px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;white-space:nowrap}.bar .next{display:flex;white-space:nowrap;min-height:48px;padding:0 22px;border-radius:99px;border:0;background:var(--ac);color:#fff;font-weight:900;align-items:center;gap:8px}
+ .twocol{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+ .topgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:stretch;margin:6px 0 14px}
+ .topgrid .hero{margin:0;display:flex;flex-direction:column}.topgrid .hero .fig{flex:1;min-height:300px}.topgrid .side{margin:0;align-content:start}
+ .topgrid .kpis{display:grid;grid-template-columns:1fr 1fr;margin:0;padding:0;overflow:visible}.k{min-width:0}
+ main.game{padding-bottom:60px}
+ .homegrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}.homegrid .hero{margin-top:0}.hero .fig{height:300px}}
+</style></head><body>
+<div id="title" hidden></div><div id="op" hidden></div><div id="setup" hidden></div><div id="openv" hidden></div>
+<div id="app" hidden>
+ <header class="bar"><div class="in">
+  <button class="avb" id="menuB" aria-label="メニュー"></button>
+  <div class="co"><b id="coName"></b><span id="date"></span></div>
+  <div class="cash"><span>会社の現金</span><b id="cashB" class="n"></b></div>
+  <button class="next3" id="nextD3">3か月進める</button><button class="next" id="nextD"></button>
+ </div></header>
+ <nav class="tabbar" id="tabs" role="tablist"></nav>
+ <main class="game" id="main"></main>
+ <button id="fab"></button><button id="fab3">3か月</button>
+</div>
+<div class="modal" id="modal"><div class="sheet" id="mb"></div></div>
+<script>
+{
+const S={food:[.9,.88,1,1,1.02,.92,.95,.98,.97,1.03,1.02,1.12],car:[.7,.75,.95,1.05,1.15,.85,1.05,1.1,1.05,1.1,.95,.8],ec:[.92,.85,.95,.95,1,.95,1,.95,.95,1,1.2,1.4],flat:Array(12).fill(1),juku:[1.2,1.5,2.2,1.6,.6,.6,1.4,.8,.7,.8,.8,.9],hotel:[.8,.85,1.1,1.1,1.05,.85,1.15,1.3,1,1.1,1.05,.95],iz:[.85,.85,1.05,1.05,1,.9,.95,.95,.95,1,1.05,1.35],sun:[.7,.8,1,1.15,1.25,1.05,1.2,1.25,1.05,.95,.75,.65]};
+// k,名前,解放章,単位,初期費用,保証金,償却月,家賃,その他固定費,人員,月給,市場,相場単価,変動費率,1人あたり処理能力,価格弾力性,変動,景気感応度,季節,モデル,解約率,広告効果,認知の基礎,カテゴリ,色,説明
+const TL=[
+['car','キッチンカー',0,'台',250e4,0,60,4e4,6e4,1,24e4,1800,900,.36,2000,1.4,.15,.5,'car','flow',0,1.5,.3,'food','#ff7a59','初期費用が安く、売れる場所を探して移動できる。天候に左右される。'],
+['ec','ネットショップ',0,'ショップ',60e4,0,36,2e4,5e4,1,24e4,1500,4800,.62,400,1.6,.2,.4,'ec','flow',0,1.1,.03,'ec','#3b82f6','元手はほぼ不要。ただし広告で知ってもらえないと全く売れない。'],
+['web','Web制作・受託開発',0,'チーム',40e4,0,36,3e4,3e4,1,38e4,4,45e4,.15,1.6,.9,.3,.7,'flat','flow',0,1.8,.3,'b2b','#8b5cf6','自分の腕一本。利益率は高いが、人を増やさないと売上は頭打ち。'],
+['cafe','カフェ',0,'店舗',550e4,80e4,120,25e4,10e4,4,20e4,4200,800,.33,1100,1.5,.08,.4,'food','flow',0,1.5,.3,'food','#b07a4f','憧れの店舗経営。初期投資が重く、軌道に乗るまで資金繰りが厳しい。'],
+['juku','学習塾',0,'教室',300e4,60e4,120,18e4,6e4,2,26e4,14,26000,.08,32,1,.2,.2,'juku','stock',.035,1.5,.3,'edu','#14b8a6','生徒が積み上がるストック型。春に入塾が集中し、3月に卒業で減る。'],
+['iz','居酒屋',1,'店舗',1500e4,300e4,120,45e4,60e4,9,25e4,3200,3800,.38,240,1.3,.08,.7,'iz','flow',0,1.5,.3,'food','#ef4444','単価が高く年末は書き入れ時。景気や感染症の影響を受けやすい。'],
+['salon','美容室',1,'店舗',1200e4,200e4,120,35e4,15e4,5,26e4,1300,7000,.12,140,1.2,.06,.3,'flat','flow',0,1.5,.3,'svc','#ec4899','技術と接客で常連をつかむ。景気に強いが、腕のいい美容師は高い。'],
+['saas','SaaS開発',1,'プロダクト',600e4,0,36,15e4,30e4,6,58e4,18,35000,.15,400,1.1,.25,.3,'flat','stock',.02,1.6,.05,'it','#0ea5e9','エンジニア人件費が先行する。契約が積み上がれば利益率は極めて高い。'],
+['rec','人材紹介',1,'拠点',300e4,100e4,60,30e4,10e4,4,36e4,9,110e4,.18,.6,.7,.25,1.4,'flat','flow',0,1.8,.3,'b2b','#f59e0b','1件100万円超の成功報酬。景気が悪化すると一気に案件が消える。'],
+['re','賃貸マンション経営',2,'棟',1.6e8,0,360,0,25e4,0,0,3,8e4,.03,0,.8,.1,.1,'flat','stock',.015,1.2,.4,'re','#64748b','銀行借入で買う不動産。利回りは低いが安定し、担保価値で借入枠が増える。',14],
+['kaigo','介護施設',2,'施設',9000e4,600e4,240,130e4,80e4,24,26e4,4,30e4,.12,1.7,.4,.05,.05,'flat','stock',.02,1.2,.4,'care','#22c55e','高齢化で需要は底堅い。人手の確保と人件費が経営の要。'],
+['logi','物流センター',2,'拠点',5000e4,1000e4,180,400e4,100e4,20,28e4,110000,400,.55,4000,1,.08,.6,'ec','flow',0,1.8,.3,'b2b','#475569','EC需要を取り込むBtoB事業。薄利だが規模が利益を生む。'],
+['game','ゲーム開発スタジオ',2,'スタジオ',2000e4,0,36,60e4,40e4,15,55e4,30000,1000,.3,99999,1,.9,.2,'flat','flow',0,1.6,.1,'it','#a855f7','当たれば大きい、外れれば赤字。ヒット作は運と品質次第。'],
+['hotel','ホテル',3,'棟',8e8,0,360,0,500e4,30,25e4,4200,12000,.3,100,1.2,.08,.9,'hotel','flow',0,1.5,.3,'hotel','#2563eb','観光需要を狙う大型投資。インバウンドと感染症で大きく振れる。'],
+['fac','食品工場・D2Cブランド',3,'工場',3e8,0,180,0,800e4,40,27e4,200000,600,.62,3000,1.3,.07,.3,'food','flow',0,1.5,.2,'mfg','#ea580c','自社ブランド商品を量産。原材料高の影響を受ける。'],
+['solar','メガソーラー発電所',4,'か所',20e8,0,240,0,150e4,1,45e4,1e12,14,0,1e6,0,.06,0,'sun','flow',0,0,1,'ene','#eab308','売電収入は日照次第でほぼ確定。巨額の初期投資を借入で賄う。'],
+['dc','データセンター',5,'棟',120e8,0,240,0,3000e4,40,50e4,12,40e4,.35,10,.7,.05,.3,'flat','stock',.01,1.2,.4,'it','#0f766e','AI需要で引く手あまた。電力コストと巨額の設備投資が課題。'],
+['semi','半導体材料工場',5,'工場',300e8,0,180,0,2e8,300,40e4,5e6,400,.6,15000,.8,.12,1.3,'flat','flow',0,1.2,.4,'mfg','#334155','世界の工場を支える素材。好不況の波が激しい装置産業。'],
+['resort','統合型リゾート開発',6,'か所',250e8,0,360,0,4e8,600,28e4,60000,35000,.3,110,1.2,.08,1,'hotel','flow',0,1.5,.3,'hotel','#06b6d4','国内最大級の観光拠点。日本を代表する企業だけが挑める。'],
+['sat','衛星通信コンステレーション',7,'網',2000e8,0,84,0,50e8,800,70e4,50000,6000,.2,2500,1.1,.1,.3,'flat','stock',.015,1.4,.2,'space','#6366f1','数千基の小型衛星で地球全体にネットを届ける。加入者が積み上がるまで巨額の先行投資が続く。'],
+['rocket','ロケット打ち上げ事業',8,'射場',5000e8,0,120,0,100e8,3000,80e4,6,100e8,.55,.0015,.6,.35,.4,'flat','flow',0,1.2,.3,'space','#f97316','衛星や宇宙船を宇宙へ運ぶ。一度の失敗で信用も機体も失う、ハイリスクな事業。'],
+['moon','月面資源開発',8,'基地',3e12,0,240,0,800e8,5000,90e4,1e12,300e8,.4,.002,0,.5,.3,'flat','flow',0,0,1,'space','#94a3b8','月の資源を採掘し、地球と宇宙の産業に供給する。人類に残された最後のフロンティア。']];
+const TY={};const LS={sat:5,rocket:10,moon:5,car:50,ec:5,web:30,cafe:800,juku:1200,iz:1000,salon:1500,saas:5,rec:200,re:2000,kaigo:1500,logi:150,game:8,hotel:200,fac:60,solar:300,dc:40,semi:20,resort:6};
+const AL={sat:.6,rocket:.8,moon:1,car:.85,ec:.45,web:.6,cafe:.95,juku:.95,iz:.95,salon:.95,saas:.5,rec:.7,re:1,kaigo:1,logi:.8,game:.5,hotel:.9,fac:.8,solar:1,dc:.9,semi:.8,resort:.9};
+TL.forEach(a=>{const[k,n,ch,u,setup,dep,life,rent,fix,staff,wage,mk,ref,vr,cp,el,vol,beta,sea,model,churn,adK,awB,cat,c,desc,capFix]=a;TY[k]={al:AL[k],ls:LS[k],k,n,ch,u,setup,dep,life,rent,fix,staff,wage,mk,ref,vr,cp,el,vol,beta,sea:S[sea],model,churn,adK,awB,cat,c,desc,capFix}});
+const CH=[
+ {t:'脱サラ',x:'28歳。会社を辞め、貯金300万円を握りしめて独立した。肩書きはまだ「個人事業主」。毎月の生活費も、この事業から捻出しなければならない。'},
+ {t:'法人成り',x:'年商1,000万円を超え、株式会社を設立した。名刺には「代表取締役」。役員報酬を決め、会社と自分の財布を分ける日々が始まる。',req:{rv:1000e4},act:'incorp'},
+ {t:'中小企業の社長',x:'社員が10人を超えた。給料日のたびに、人の生活を背負う重さを知る。銀行の担当者の態度も少し変わってきた。',req:{rv:1e8,st:10}},
+ {t:'地域の有力企業',x:'地元の経済紙に名前が載るようになった。複数の事業を束ねる経営者として、次に見据えるのは株式上場だ。',req:{rv:10e8,st:50,ty:2,cap:1e8}},
+ {t:'上場企業',x:'東京証券取引所で鐘を鳴らした。株主という新しいボスができ、四半期ごとに市場の審判を受ける。',req:{rv:50e8,op:3e8,cap:3e8},act:'ipo'},
+ {t:'業界大手',x:'社員は1,000人を超え、かつて憧れた大企業と肩を並べる。大型の設備投資が会社の未来を左右する。',req:{rv:500e8,st:1000}},
+ {t:'日本を代表する企業グループ',x:'経済団体の会合に呼ばれ、政府の審議会にも名を連ねる。グループの決断が日本経済に影響を与える。',req:{rv:5000e8,st:10000,ty:5}},
+ {t:'世界企業',x:'年商3兆円。あなたの名前は、日本の起業史に刻まれた。そして視線は、地球の外へ。衛星で世界をつなぐ事業が、手の届くところにある。',req:{rv:3e12}},
+ {t:'宇宙へ',x:'ロケットが空を裂いた日、会社は人類の未来そのものになった。月に灯る基地の明かりを、地上から見上げる。ここから先は、自由に経営を続けよう。',req:{rv:10e12,ty:8}}];
+const REG={nor:{n:'平常',g:0,mu:.007,vo:.035,tr:{nor:.92,bul:.04,bea:.035,cri:.005}},bul:{n:'好景気',g:.08,mu:.016,vo:.03,tr:{bul:.9,nor:.08,bea:.02}},bea:{n:'不況',g:-.08,mu:-.012,vo:.05,tr:{bea:.85,nor:.1,cri:.03,bul:.02}},cri:{n:'経済危機',g:-.2,mu:-.05,vo:.08,tr:{cri:.6,bea:.3,nor:.1}}};
+const START={y:2027,m:4},KEY='biz-story-v2',SELF=300e4;
+const savingsOf=a=>SELF;
+const $=s=>document.querySelector(s);
+const yen=v=>{const a=Math.abs(v),s=v<0?'−':'';if(a>=1e12)return s+(a/1e12).toFixed(2)+'兆円';if(a>=1e8)return s+(a/1e8).toFixed(a>=1e10?0:2)+'億円';return s+Math.round(a/1e4).toLocaleString('ja-JP')+'万円'};
+const yp=v=>v>=10000?yen(v):'¥'+Math.round(v).toLocaleString('ja-JP');
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const gs=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const N=(m,s)=>m+s*gs();
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let G=null,tab='biz',sel=0,pickT='car',pickL=0,confirmSell=false;
+
+const dt=i=>{const k=START.m-1+i;return{y:START.y+Math.floor(k/12),m:k%12+1}};
+const dl=i=>{const d=dt(i);return`${d.y}年${d.m}月`};
+const fyOf=i=>Math.floor(i/12)+1;
+function add(s,st){G.log.unshift({t:dl(G.i),s,st:!!st});G.logN=(G.logN||0)+1;if(G.log.length>300)G.log.length=300}
+function newUnit(t,lv,aw,rep){const T=TY[t];return{id:Math.random().toString(36).slice(2,8),t,lv,price:T.ref*(G?G.px:1),q:1,sf:1,ad:T.adK?Math.round(Math.max(3e4,T.ref*Math.min(T.mk,T.capFix||T.cp*T.staff)*0.02)/1e4)*1e4*lv:0,aw:aw??(T.awB<0.1?5:10),rep:rep??50,st:0,last:null,born:G?G.i:0}}
+function init(name,t,loan,hero){
+ const self=savingsOf(hero.age);
+ G={i:0,name:name||'あおば商店',corp:false,listed:false,ch:0,own:1,cash:self+loan,capital:self,self,retained:0,draws:0,taxPay:0,ctaxPay:0,fyPre:0,lossCF:0,pcash:0,salary:50e4,
+  loans:loan?[{n:'日本政策金融公庫 新規開業資金',bal:loan,rate:.021,pr:loan/84}]:[],assets:[],deps:0,sec:0,units:[],pend:[],hist:[],log:[],ev:null,seen:{},shock:null,
+  reg:'nor',px:1,wg:1,brate:.018,adv:false,hq:0,exec:0,over:null,lastRaise:-99,idx:10000,hero,hp:85,hosp:0,vac:false,lastVac:-99,ci:{},bx:1,tight:0,app:null,fam:{married:false,kids:0},ended:false,off:{t:0,items:[{k:'desk',x:0,y:0}],dep:0},mgrs:[],cands:[],ach:{},crisisN:0,lastCtax:0,ctaxFY:0,lastTax:0,eff:1};
+ buildUnit(t,true);
+ add(`「${G.name}」を開業。自己資金${yen(self)}${loan?`と公庫からの借入${yen(loan)}`:''}で、${TY[t].n}を始めました。`,1);
+}
+const age=()=>G.hero.age+Math.floor(G.i/12);
+const MSN='佐藤 鈴木 高橋 田中 伊藤 渡辺 山本 中村 小林 加藤 吉田 山田 松本 井上 木村 林 清水 森 池田 橋本 石川 前田 藤田 岡田'.split(' '),MGN='健太 美咲 翔 彩 大輔 由佳 拓也 恵 直樹 麻衣 亮 沙織 誠 葵 悠真 結衣 隆 智子 蓮 真理 陽菜 颯 楓 剛'.split(' ');
+const mgrMkt=sk=>(26+sk*.32)*1e4*(G.wg||1);
+function newCand(){const sk=Math.round(cl(N(56+G.ch*2,13),25,95));return{id:Math.random().toString(36).slice(2,8),name:pick(MSN)+' '+pick(MGN),sk,sal:Math.round(mgrMkt(sk)*(0.95+Math.random()*.15)/1e4)*1e4,mor:65,uid:null}}
+const execN=()=>(G.exec||0)+(G.mgrs||[]).filter(m=>m.uid==='exec').length;
+const mgrOf=u=>(G.mgrs||[]).find(m=>m.uid===u.id);
+function hireMgr(id){const c=(G.cands||[]).find(x=>x.id===id);if(!c)return;if((G.mgrs||[]).length>=G.units.length+6){toast('これ以上は管理しきれません。事業を増やすか、誰かに退職してもらいましょう。');return}const fee=c.sal*12*.3;if(G.cash<fee){toast(`紹介手数料${yen(fee)}が払えません。`);return}G.cash-=fee;G.pend.push({v:fee,paid:1});G.mgrs.push(c);G.cands=G.cands.filter(x=>x!==c);add(`${c.name}（能力${c.sk}）を採用しました。人材紹介手数料${yen(fee)}。`);save();render()}
+function assignMgr(id,uid){const m=G.mgrs.find(x=>x.id===id);if(!m)return;const cur=G.mgrs.find(x=>x.uid===uid&&uid&&uid!=='exec');if(cur&&cur!==m)cur.uid=null;if(uid==='exec'&&m.uid!=='exec'){m.sal=Math.round(m.sal*1.5/1e4)*1e4;m.mor=Math.min(100,m.mor+20);add(`${m.name}を経営幹部に昇格させました。`,1)}else if(uid&&uid!=='exec'){const u=G.units.find(x=>x.id===uid);add(`${m.name}を「${u?TY[u.t].n:''}」の責任者に任命しました。`)}m.uid=uid||null;save();render()}
+function raiseMgr(id){const m=G.mgrs.find(x=>x.id===id);if(!m)return;m.sal=Math.round(m.sal*1.1/1e4)*1e4;m.mor=Math.min(100,m.mor+18);add(`${m.name}の給与を10%上げました。`);save();render()}
+function fireMgr(id){const m=G.mgrs.find(x=>x.id===id);if(!m)return;const sev=m.sal*3;G.cash-=sev;G.pend.push({v:sev,paid:1});G.mgrs=G.mgrs.filter(x=>x!==m);G.mgrs.forEach(x=>x.mor-=5);add(`${m.name}に退職してもらいました（特別退職金${yen(sev)}）。`);save();render()}
+const RIV=[['ミナト商会',800e4],['株式会社ハヤテ',6000e4],['サンライズHD',5e8],['東和グループ',40e8],['ネクサス・ジャパン',300e8],['大八洲ホールディングス',2500e8],['グローバル・アストラ',2e12],['オリオン・インダストリーズ',15e12]];
+function rivalsInit(){if(!G.rivals)G.rivals=RIV.map(([n,rv])=>({n,rv:rv*(0.85+Math.random()*.3)}))}
+function ranking(){rivalsInit();const me={n:(G.corp?'株式会社':'')+G.name,rv:rv12(),me:1};return[...G.rivals,me].sort((a,b)=>b.rv-a.rv)}
+const ACH=[['profit','はじめての黒字','月の営業利益が初めて黒字に',()=>G.hist.some(h=>h.pl.op>0)],['incorp','法人成り','株式会社を設立',()=>G.corp],['emp10','10人の仲間','従業員10人',()=>staff()>=10],['multi3','三本の柱','3種類の事業を運営',()=>types()>=3],['cash1','キャッシュリッチ','会社の現金1億円',()=>G.cash>=1e8],['rv1','年商1億円','直近12か月の年商1億円',()=>rv12()>=1e8],['rv10','年商10億円','直近12か月の年商10億円',()=>rv12()>=10e8],['rv100','年商100億円','直近12か月の年商100億円',()=>rv12()>=100e8],['nodebt','無借金経営','開業3年以降に借入金ゼロ',()=>G.i>=36&&debt()<1],['mgr5','5人の右腕','責任者・幹部を5人',()=>(G.mgrs||[]).length>=5],['survive','崖っぷちからの生還','資金ショートの危機を乗り越えた',()=>(G.crisisN||0)>=1],['ipo','上場企業','東京証券取引所に上場',()=>G.listed],['hq','本社ビル','ハイグレード本社ビルに移転',()=>G.off&&G.off.t>=5],['family','家族の笑顔','子どもが生まれた',()=>G.fam.kids>=1],['top3','業界トップ3','業界ランキング3位以内',()=>ranking().findIndex(x=>x.me)<3],['top1','業界の頂点','業界ランキング1位',()=>ranking()[0].me],['decade','10年経営','独立から10年',()=>G.i>=120],['world','世界企業','第8章に到達',()=>G.ch>=7],['space','宇宙へ','第9章に到達',()=>G.ch>=8]];
+function checkAch(){G.ach=G.ach||{};ACH.forEach(([id,n,d,f])=>{if(!G.ach[id]&&f()){G.ach[id]=G.i;add(`【実績】「${n}」を達成しました！（${d}）`,1)}})}
+const OFFT=[{n:'自宅の一室',rent:0,dep:0,c:4,r:3,ch:0,d:'家賃はかからないが、人を呼べる場所ではない。'},{n:'シェアオフィス',rent:5e4,dep:0,c:5,r:3,ch:0,d:'月額制の共用オフィス。住所と打ち合わせ場所が手に入る。'},{n:'雑居ビルの小さな事務所',rent:25e4,dep:6,c:6,r:4,ch:1,d:'はじめての自社オフィス。'},{n:'オフィスビルのワンフロア',rent:120e4,dep:10,c:8,r:5,ch:2,d:'採用面接にも胸を張れる広さ。'},{n:'駅前の大型オフィス',rent:600e4,dep:12,c:10,r:6,ch:3,d:'取引先も訪ねてくる、会社の顔。'},{n:'ハイグレード本社ビル',rent:3000e4,dep:12,c:12,r:7,ch:5,d:'都心の一等地。会社の格が問われる。'}];
+const ITEMS={desk:{n:'デスク',w:1,h:1,cost:8e4,c:'#94a3b8',d:'本社の社員1人ぶんの席'},meet:{n:'会議室',w:2,h:2,cost:60e4,c:'#3b82f6',d:'営業力アップ。全事業の認知度が毎月上がる'},brk:{n:'休憩スペース',w:2,h:1,cost:40e4,c:'#f59e0b',d:'社員が定着（充足率＋1%）。社長の体力も回復'},ceo:{n:'社長室',w:2,h:2,cost:80e4,c:'#8b5cf6',d:'社長の席。集中できて体力回復＋2/月'},plant:{n:'観葉植物',w:1,h:1,cost:2e4,c:'#22c55e',d:'気分が和らぎ、体力が少し回復'},recep:{n:'受付',w:2,h:1,cost:50e4,c:'#ec4899',d:'会社の顔。評判アップ、融資審査が通りやすく'},train:{n:'研修スペース',w:2,h:1,cost:40e4,c:'#14b8a6',d:'人が育つ（充足率＋1.5%）'},srv:{n:'サーバールーム',w:1,h:1,cost:100e4,c:'#334155',d:'IT系事業の原価−3%'}};
+function hqNeed(){const st=G.units.reduce((t,u)=>t+staffU(u),0);return 1+G.hq+(st>25?Math.ceil(st/25):0)}
+function oeff(){const o=G.off||{t:0,items:[]},cnt=k=>o.items.filter(i=>i.k===k).length,seats=cnt('desk')+(cnt('ceo')?1:0),need=hqNeed(),short=Math.max(0,need-seats);
+ return{seats,need,short,hp:Math.min(6,cnt('plant')*.3+cnt('brk')*1.2+cnt('ceo')*2)-Math.min(6,short*.8),fill:Math.min(.05,cnt('brk')*.01+cnt('train')*.015+o.t*.004)-(short?.03:0),aw:Math.min(1.5,cnt('meet')*.5),rep:Math.min(4,cnt('recep')*2+o.t*.5),loan:Math.min(.1,cnt('recep')*.05+cnt('meet')*.02),it:cnt('srv')?.97:1}}
+function fits(o,k,x,y,skip){const T=OFFT[o.t],I=ITEMS[k];if(x<0||y<0||x+I.w>T.c||y+I.h>T.r)return false;return!o.items.some((it,j)=>{if(j===skip)return false;const J=ITEMS[it.k];return x<it.x+J.w&&it.x<x+I.w&&y<it.y+J.h&&it.y<y+I.h})}
+function placeItem(k,x,y){const o=G.off,I=ITEMS[k];if(!fits(o,k,x,y)){toast('そこには置けません。空いている場所を選んでください。');return false}const c=I.cost*G.px;if(G.cash<c){toast('現金が足りません。');return false}G.cash-=c;G.pend.push({v:c,paid:1});o.items.push({k,x,y});save();render();return true}
+function removeItem(i){const it=G.off.items[i];if(!it)return;G.off.items.splice(i,1);add(`本社の「${ITEMS[it.k].n}」を撤去しました。`);save();render()}
+function moveOffice(t){const nw=OFFT[t];if(nw.ch>G.ch||t===G.off.t)return;const depNew=nw.rent*nw.dep*G.px,depOld=Math.min(G.deps,G.off.dep||0),mc=Math.max(20e4,nw.rent*3*G.px),need=depNew-depOld+mc;if(G.cash<need){toast(`移転には${yen(need)}必要です（保証金${yen(depNew)}・移転費${yen(mc)}、旧オフィスの保証金${yen(depOld)}は戻ります）。`);return}
+ G.cash-=need;G.deps+=depNew-depOld;G.off.dep=depNew;G.pend.push({v:mc,paid:1});const before=G.off.items.length;G.off.t=t;const keep=[];G.off.items.forEach(it=>{const o={t,items:keep};if(fits(o,it.k,it.x,it.y))keep.push(it)});G.off.items=keep;add(`本社を「${nw.n}」に移転しました（保証金${yen(depNew)}・移転費${yen(mc)}）。${before>keep.length?'入りきらない設備は処分しました。':''}`,1);save();render()}
+function buildUnit(t,first){const T=TY[t],bx=G.bx||1,cost=(T.setup*bx+T.dep)*G.px;G.cash-=cost;G.deps+=T.dep*G.px;const u=newUnit(t,1);G.units.push(u);G.assets.push({uid:u.id,mon:T.setup*bx*G.px/T.life,left:T.life,kind:t==='re'?'re':'fix'});if(!first)add(`新規事業「${T.n}」を立ち上げました（初期投資${yen(cost)}）。`);return u}
+const book=k=>G.assets.filter(a=>!k||a.kind===k).reduce((t,a)=>t+a.mon*a.left,0);
+const debt=()=>G.loans.reduce((t,l)=>t+l.bal,0);
+const eq=()=>G.capital+G.retained-G.draws;
+const ttm=k=>G.hist.slice(-12).reduce((t,h)=>t+h.pl[k],0);
+const rv12=()=>ttm('rev');
+const staffU=u=>{const T=TY[u.t];return T.staff*u.lv*[0.8,1,1.25][u.sf]};
+const staff=()=>Math.round(G.units.reduce((t,u)=>t+staffU(u),0)+(G.corp?Math.ceil(G.units.reduce((t,u)=>t+staffU(u),0)/25):0)+G.hq);
+const types=()=>new Set(G.units.map(u=>u.t)).size;
+const senti=()=>({nor:1,bul:1.2,bea:.8,cri:.6})[G.reg];
+const value=()=>Math.max(0,eq()+Math.max(0,ttm('op'))*(G.listed?15*senti():8));
+const pwealth=()=>G.corp?G.pcash+value()*G.own:eq();
+function credit(){const lim=500e4+Math.max(0,eq())*1.2+Math.max(0,ttm('op')+ttm('dep'))*4+book('re')*0.75+G.units.filter(u=>u.t==='solar'||u.t==='dc').length*0-debt();return Math.max(0,Math.floor(lim/1e5)*1e5)}
+const rate=()=>G.brate+(ttm('op')<0?0.012:0)+(G.corp?0:0.005);
+function ptax(y){if(y<=0)return 0;const b=[[195e4,.15],[330e4,.2],[695e4,.3],[900e4,.33],[1800e4,.43],[4000e4,.5],[1e15,.55]];let t=0,p=0;for(const[c,r]of b){if(y>p){t+=(Math.min(y,c)-p)*r;p=c}}return t}
+function salTax(m){const y=m*12;return(y<=500e4?.2:y<=1000e4?.27:y<=2000e4?.36:y<=4000e4?.44:.5)*m}
+
+function reqs(c){const r=CH[c]&&CH[c].req;if(!r)return[];const L=[];
+ if(r.rv)L.push(['年商（直近12か月）',rv12(),r.rv,yen]);if(r.st)L.push(['従業員数',staff(),r.st,v=>Math.round(v).toLocaleString()+'人']);if(r.ty)L.push(['事業の種類',types(),r.ty,v=>v+'種類']);if(r.cap)L.push(['資本金',G.capital,r.cap,yen]);if(r.op)L.push(['営業利益（12か月）',ttm('op'),r.op,yen]);return L}
+const reqOK=c=>reqs(c).every(([,v,t])=>v>=t);
+
+function simUnit(u,d,mac,first){
+ const T=TY[u.t],L=u.lv,m=d.m-1,qi=u.q,ref=T.ref*G.px;
+ const mg=mgrOf(u),mk2=mg?(mg.sk-50):0,oe=G._oe||{fill:0,it:1,rep:0,aw:0},stf=[0.8,1,1.25][u.sf],pay=u.pay??1,fill=T.staff?cl(mk2/800+oe.fill+0.87+0.075*pay-(G.reg==='bul'?0.05:0)-(G.tight||0)+(u.sf===2?0.02:0),0.55,1):1,capM=[0.8,1,1.2][u.sf]*fill;
+ const sh=G.shock?(G.shock[T.cat]??1):1;
+ const awF=T.awB+(1-T.awB)*Math.min(1,u.aw/80);
+ const share=T.el?cl(Math.pow(ref/u.price,T.el),0.1,3)*[0.85,1,1.15][qi]*awF*(0.5+u.rep/100):1;
+ const noise=Math.exp(N(0,T.vol)-T.vol*T.vol/2);
+ const Le=T.ls*(1-Math.exp(-L/T.ls)),pot=(G.intl?1.05:1)*T.mk*Math.pow(Le,T.al)*T.sea[m]*(1+T.beta*mac)*sh*share*noise;
+ const cap=T.capFix?T.capFix*L:T.cp*T.staff*L*capM;
+ let served,lost;
+ if(T.model==='stock'){const ch=T.churn*(u.t==='juku'&&d.m===3?8:1)*(u.rep<40?1.6:1);u.st*=1-ch;const add=Math.min(pot,Math.max(0,cap-u.st));lost=pot>0?1-add/pot:0;u.st+=add;served=u.st}
+ else{served=Math.min(pot,cap);lost=pot>0?1-served/pot:0}
+ const rev=served*u.price,cogs=served*ref*T.vr*[0.85,1,1.2][qi]*(G.ci[T.cat]||1)*(T.cat==='it'?oe.it:1);
+ let labor=(G.eff||1)*T.staff*L*stf*fill*T.wage*G.wg*[0.9,1,1.15][pay]+(mg?mg.sal*1.15:0);if(first&&G.ch<2&&!G.hosp)labor=Math.max(0,labor-T.wage*G.wg);
+ const fixed=(T.rent+T.fix)*L*G.px,ad=u.ad;
+ if(T.el){const Sx=45+(qi-1)*15+cl((ref/u.price-1)*60,-25,20)-lost*35+(u.sf-1)*6+(pay-1)*4-(fill<.85?6:0)+oe.rep+mk2/8;u.rep=cl(u.rep*.88+Sx*.12,0,100)}
+ u.aw=Math.min(100,u.aw*.92+T.adK*Math.sqrt(ad/L/1e4)+u.rep/100*3+(T.adK?oe.aw:0));u.rh=(u.rh||[]).concat(rev).slice(-13);
+ u.last={rev,cogs,labor,fixed,ad,ebitda:rev-cogs-labor-fixed-ad,served,lost,cap,pot,fill};
+ return u.last;
+}
+
+function market(){const R=REG[G.reg];let r=Math.random(),nr=G.reg;for(const k in R.tr){if((r-=R.tr[k])<0){nr=k;break}}
+ if(nr!==G.reg)add('【景気】'+{bul:'景気が拡大局面に入りました。消費も設備投資も活発です。',bea:'景気後退入り。消費が冷え込み、企業は採用を絞り始めました。',cri:'大手金融機関の破綻をきっかけに経済危機が発生しました。',nor:'景気は落ち着きを取り戻しました。'}[nr]);
+ G.reg=nr;const P=REG[nr],eqR=N(P.mu,P.vo);G.idx*=1+eqR;return{mac:P.g,mr:0.6*eqR+0.4*(G.brate/12)}}
+
+function next(){
+ if(G.over||G.ev)return;
+ const d=dt(G.i),pl={rev:0,cogs:0,labor:0,exec:0,hq:0,rent:0,ad:0,ctax:0,dep:0,op:0,int:0,inv:0,sp:0,tax:0,net:0};
+ if(d.m===10){G.wg*=1.035;add('【社会】最低賃金が引き上げられ、人件費の相場が約3.5%上昇しました。')}
+ G.px*=1.002;if(d.m===4&&Math.random()<.5){G.brate=cl(G.brate+(Math.random()<.6?.0025:-.0025),.008,.05);add(`【金融】銀行の貸出金利の目安が${(G.brate*100).toFixed(2)}%になりました。`)}
+ if(!G.off)G.off={t:G.corp?2:0,items:[{k:'desk',x:0,y:0}],dep:0};G._oe=oeff();
+ const mk=market();
+ if(G.i>=12)G.tight=Math.min(.12,(G.tight||0)+.0012);
+ if(G.app){const a=G.app;G.app=null;if(Math.random()<a.p){G.loans.push({n:a.n,bal:a.a,rate:a.r,pr:a.a/(a.yrs*12)});G.cash+=a.a;add(`【融資】審査が通り、${yen(a.a)}が入金されました（年${(a.r*100).toFixed(2)}%・${a.yrs}年）。`,1)}else add(`【融資】${yen(a.a)}の融資審査は見送りとなりました。業績を立て直して再挑戦しましょう。`,1)}
+ if(Math.random()<.018){const c=pick(['food','food','mfg','hotel','it']);G.ci[c]=(G.ci[c]||1)*1.07;add('【物価】'+{food:'小麦・乳製品・コーヒー豆などの食材が値上がり。飲食系の原価が約7%上昇しました。',mfg:'原材料とエネルギー価格が高騰。製造業の原価が約7%上昇しました。',hotel:'リネン・清掃の外注費が値上がりしました。',it:'クラウド利用料が円安で値上がりしました。'}[c])}
+ if(Math.random()<.012){G.bx=(G.bx||1)*1.08;add('【建設】資材と職人の人件費が高騰し、出店・設備投資のコストが約8%上がりました。')}
+ if(d.m===4&&G.i>=12&&(G.tight||0)>.03)add(`【人材】少子化で採用難が進んでいます。給与水準が相場並みだと、必要な人員の約${Math.round((0.95-G.tight)*100)}%しか集まりません。`);
+ rivalsInit();G.mgrs=G.mgrs||[];G.cands=G.cands||[];if(G.i%3===0||!G.cands.length)G.cands=[newCand(),newCand(),newCand()];
+ G.rivals.forEach(r=>r.rv*=Math.exp(N(.004+REG[G.reg].mu/3,.03)));
+ if(G.shock){G.shock.m--;if(G.shock.m<=0){G.shock=null;add('感染症の流行が収まり、人の流れが戻ってきました。')}}
+ G.units.forEach((u,k)=>{const r=simUnit(u,d,mk.mac,k===0);pl.rev+=r.rev;pl.cogs+=r.cogs;pl.labor+=r.labor;pl.rent+=r.fixed;pl.ad+=r.ad});
+ pl.hq+=OFFT[G.off.t].rent*G.px+G.mgrs.filter(m=>m.uid==='exec'||!m.uid).reduce((t,m)=>t+m.sal*1.15,0);
+ if(G.corp){pl.exec=G.salary*1.15;const st=G.units.reduce((t,u)=>t+staffU(u),0);pl.hq+=(st>25?Math.ceil(st/25)*40e4*G.wg+pl.rev*.01:5e4+pl.rev*.005)+G.hq*30e4+(G.listed?800e4:0)+(G.adv?3e4:0)}else pl.hq+=2e4+G.hq*30e4+(G.adv?3e4:0);
+ G.assets.forEach(a=>{if(a.left>0){pl.dep+=a.mon;a.left--}});G.assets=G.assets.filter(a=>a.left>0);
+ let prin=0;G.loans.forEach(l=>{pl.int+=l.bal*l.rate/12;const p=Math.min(l.bal,l.pr);l.bal-=p;prin+=p});G.loans=G.loans.filter(l=>l.bal>1);
+ if(G.sec>0){pl.inv=G.sec*mk.mr;G.sec+=pl.inv}
+ let pre=0;G.pend.forEach(p=>{if(p.sp)pl.sp+=p.v;else pl.hq+=p.v;if(p.paid)pre+=p.v});
+ if(G.i>=24||(G.corp&&G.capital>=1000e4)){pl.ctax=Math.max(0,(pl.rev-pl.cogs-pl.rent-pl.ad)*0.1/1.1);G.ctaxPay=(G.ctaxPay||0)+pl.ctax;G.ctaxFY=(G.ctaxFY||0)+pl.ctax}
+ if(G.i===24)add('【税務】開業3年目に入り、消費税の課税事業者になりました。売上にかかる消費税を5月にまとめて納めます。',1);
+ pl.op=pl.rev-pl.cogs-pl.labor-pl.exec-pl.hq-pl.rent-pl.ad-pl.ctax-pl.dep;
+ const ebt=pl.op-pl.int+pl.inv-pl.sp;G.fyPre+=ebt;
+ if(d.m===3){const tx=G.fyPre-G.lossCF;let t;if(G.corp){t=7e4;if(tx>0){t+=Math.min(tx,800e4)*.25+Math.max(0,tx-800e4)*.34;G.lossCF=0}else G.lossCF=-tx}else{t=tx>0?ptax(tx):0;if(tx>0)G.lossCF=0;else G.lossCF=-tx}
+  if(G.adv)t*=.92;pl.tax=t;G.taxPay+=t;G.lastTax=t;G.lastCtax=G.ctaxFY||0;G.ctaxFY=0;add(`【決算】第${fyOf(G.i)}期を締めました。税引前利益${yen(G.fyPre)}、${G.corp?'法人税等':'所得税・住民税等'}${yen(t)}（5月納付）。`);G.fyPre=0}
+ let taxPaid=0;if(d.m===5&&(Math.abs(G.taxPay)>1||Math.abs(G.ctaxPay||0)>1)){taxPaid=G.taxPay+(G.ctaxPay||0);add(taxPaid>=0?`確定申告で税金${yen(taxPaid)}を納付しました（${G.corp?'法人税等':'所得税等'}${yen(G.taxPay)}・消費税${yen(G.ctaxPay||0)}、中間納付分は差し引き済み）。`:`確定申告の結果、中間納付の払いすぎ${yen(-taxPaid)}が還付されました。`);G.taxPay=0;G.ctaxPay=0}
+ const itm=interimDue(d.m);if(itm.ct+itm.it>0){const a=itm.ct+itm.it;taxPaid+=a;G.ctaxPay=(G.ctaxPay||0)-itm.ct;G.taxPay-=itm.it;add(`【税務】中間納付として${yen(a)}を納めました（${itm.ct?'消費税'+yen(itm.ct):''}${itm.ct&&itm.it?'・':''}${itm.it?(G.corp?'法人税等':'所得税')+yen(itm.it):''}）。`)}
+ pl.net=ebt-pl.tax;G.retained+=pl.net;
+ G.cash+=pl.op+pl.dep+pl.ctax-pl.int-(pl.sp-G.pend.filter(p=>p.sp&&(p.paid||p.nc)).reduce((t,p)=>t+p.v,0))+G.pend.filter(p=>!p.sp&&p.paid).reduce((t,p)=>t+p.v,0)-prin-taxPaid;
+ G.pend=[];
+ {const ld=G.units.reduce((t,u)=>t+(mgrOf(u)?.25:.7),0)+(G.ch<2?2.2:.6)-execN()*1.2,ag=age();let dh=2.6+(G._oe?G._oe.hp:0)-ld*.9-(ag>=50?.8:0)-(ag>=60?1:0)-(G.cash<0?0:0);if(G.vac){dh+=28;G.vac=false;G.units.forEach(u=>u.aw=Math.max(0,u.aw-2))}if(G.hosp){G.hosp--;dh=18;G.units.forEach(u=>u.rep=Math.max(0,u.rep-3))}
+  G.hp=cl(G.hp+dh,0,100);if(!G.hosp&&G.hp<22&&Math.random()<.3){G.hosp=2;const c=30e4;if(G.corp)G.pcash-=c;else{G.cash-=c;G.draws+=c}add('【健康】過労で倒れ、入院しました。2か月間は現場に立てません。',1)}}
+ if(!G.corp){G.cash-=25e4;G.draws+=25e4}else{G.pcash+=G.salary-salTax(G.salary)-25e4-Math.max(0,G.salary-100e4)*.2}
+ G.mgrs.forEach(m=>{const tg=60+(m.sal/mgrMkt(m.sk)-1)*120+(m.uid==='exec'?8:0);m.mor=cl(m.mor+(tg-m.mor)*.15,0,100);if(m.uid&&m.sk<95&&Math.random()<.12)m.sk++});
+ G.mgrs=G.mgrs.filter(m=>{const p=(m.sk>65&&m.mor<50?.04:0)+(m.mor<35?.05:0);if(Math.random()<p){add(`【人材】${m.name}（能力${m.sk}）が${m.sk>70?'ライバル企業に引き抜かれ':'一身上の都合で'}退職しました。`,1);return false}return true});
+ G.hist.push({i:G.i,fy:fyOf(G.i),pl,cash:G.cash,reg:G.reg,taxPaid});if(G.hist.length>240)G.hist.shift();
+ G.i++;
+ checkAch();{const rk=ranking().findIndex(x=>x.me);if(G.rankPrev!=null&&rk<G.rankPrev){const ov=ranking()[rk+1];add(`【業界】売上で「${ov.n}」を抜き、業界${rk+1}位になりました！`,1)}G.rankPrev=rk}
+ if(G.cash<0){G.crisis={def:-G.cash,tax:taxPaid>0?taxPaid:0,tried:{}};add('【危機】支払いに必要な現金が足りません。今月中に手を打たなければ倒産です。',1);save();render();showCrisis();return}
+ // 章の進行（自動）
+ const nx=G.ch+1;if(CH[nx]&&!CH[nx].act&&reqOK(nx)){G.ch=nx;add(`第${nx+1}章「${CH[nx].t}」――${CH[nx].x}`,1);save();render();chapterUp();return}
+ rollEvent();save();render();if(G.ev)showEv();
+}
+
+function interimDue(m){let ct=0,it=0;const lc=G.lastCtax||0,lt=G.lastTax||0;
+ if(lc>4800e4){if(m!==4&&m!==5)ct=lc/12}else if(lc>400e4){if([8,11,2].includes(m))ct=lc/4}else if(lc>48e4){if(m===11)ct=lc/2}
+ if(G.corp){if(lt>20e4&&m===11)it=lt/2}else if(lt>15e4&&(m===7||m===11))it=lt/3;
+ return{ct:Math.round(ct),it:Math.round(it)}}
+function crisisOpts(){const c=G.crisis,need=c?Math.max(0,-G.cash):0,o=[];if(!c)return o;
+ const amt=Math.ceil((need+Math.max(100e4,fixedCost()*2))/1e5)*1e5,p=cl(.25+(credit()>amt?.35:.1)+(ttm('op')>0?.2:-.05)-(G.crisisN||0)*.12,.05,.9);
+ o.push({k:'bridge',n:`銀行につなぎ融資を頼む（${yen(amt)}）`,d:c.tried.bridge?'今回はもう断られました':`審査が通る見込み 約${Math.round(p*100)}%・金利は通常＋2%`,ok:!c.tried.bridge,amt,p});
+ o.push({k:'defer',n:'税務署に納税の猶予を申請する',d:c.tax>0&&!c.tried.defer?`今月納めた税金${yen(c.tax)}を、12か月の分割払いにできます`:'今月は対象になる納税がありません',ok:c.tax>0&&!c.tried.defer});
+ o.push({k:'self',n:'社長の個人資金を会社に入れる',d:G.corp?(G.pcash>0?`個人の預金 ${yen(G.pcash)} から出資します`:'個人の預金がありません'):'個人事業主は財布が会社と同じです',ok:G.corp&&G.pcash>0});
+ G.units.forEach((u,k)=>{if(G.units.length>1)o.push({k:'sell',u:k,n:`「${TY[u.t].n}」を売却する（${yen(sellPrice(u))}）`,d:`${u.lv}${TY[u.t].u}を手放します`,ok:true})});
+ return o}
+const fixedCost=()=>G.units.reduce((t,u)=>t+(u.last?u.last.fixed+u.last.labor+u.last.ad:0),0)+(G.corp?G.salary*1.15:25e4);
+function crisisAct(k,ui){const c=G.crisis,o=crisisOpts().find(x=>x.k===k&&(x.u==null||x.u===ui));if(!c||!o||!o.ok)return;
+ if(k==='bridge'){c.tried.bridge=1;if(Math.random()<o.p){G.loans.push({n:`つなぎ融資（${dl(G.i-1)}・3年）`,bal:o.amt,rate:rate()+.02,pr:o.amt/36});G.cash+=o.amt;add(`【危機】銀行がつなぎ融資${yen(o.amt)}に応じてくれました。`,1)}else add('【危機】銀行につなぎ融資を断られました。',1)}
+ if(k==='defer'){c.tried.defer=1;G.loans.push({n:'納税猶予（12か月分割）',bal:c.tax,rate:.01,pr:c.tax/12});G.cash+=c.tax;add(`【危機】納税の猶予が認められ、${yen(c.tax)}を12か月の分割払いにしました。`,1)}
+ if(k==='self'){const a=Math.min(G.pcash,Math.ceil((-G.cash+fixedCost())/1e4)*1e4);G.pcash-=a;G.capital+=a;G.cash+=a;add(`【危機】社長が個人の預金から${yen(a)}を会社に入れました。`,1)}
+ if(k==='sell'){const u=G.units[ui];sellUnit(u,sellPrice(u))}
+ if(G.cash>=0){G.crisis=null;G.crisisN=(G.crisisN||0)+1;add('【危機】資金繰りの危機をなんとか乗り越えました。',1);checkAch()}
+ save()}
+function giveUp(){G.crisis=null;G.over=1;add('資金が尽き、支払いができなくなりました。',1);save()}
+// ===== ストーリーイベント =====
+const EV=[
+ {id:'tax',once:1,p:.5,c:()=>!G.corp&&rv12()>500e4,t:'税理士との出会い',x:()=>'知人の紹介で、地元の税理士・森先生と会った。「帳簿、ちゃんとつけてます？　顧問契約すれば節税もお手伝いできますよ」',ch:[['顧問契約を結ぶ','月3万円。税金が約8%軽くなる',()=>{G.adv=true;add('森税理士事務所と顧問契約を結びました。')}],['自分でやる','費用はかからない',()=>{}]]},
+ {id:'friend',once:1,p:.06,c:()=>G.i>=6,t:'元同僚からの電話',x:()=>'前の会社の同期・高橋から電話があった。「会社、辞めようと思うんだ。お前のところで働かせてくれないか」。真面目で営業の腕は確かな男だ。',ch:[['一緒にやろう','月給30万円。全事業の認知度が上がる',()=>{G.hq++;G.units.forEach(u=>u.aw=Math.min(100,u.aw+12));add('元同僚の高橋が入社しました。営業力が頼もしい。',1)}],['今は余裕がないと断る','',()=>add('高橋の申し出を断りました。')]]},
+ {id:'bank',once:1,p:.08,c:()=>G.ch>=1,t:'銀行からの提案',x:()=>`地元信用金庫の担当者が訪ねてきた。「社長の事業、将来性がありますね。設備資金として${yen(3000e4*(G.ch))}、特別金利でいかがでしょう」`,ch:[['借りる','年1.2%・10年返済',()=>{const a=3000e4*G.ch;G.loans.push({n:'信用金庫 制度融資',bal:a,rate:.012,pr:a/120});G.cash+=a;add(`信用金庫から${yen(a)}を借り入れました。`)}],['断る','',()=>{}]]},
+ {id:'flame',p:.012,c:()=>G.i>3,t:'SNSで炎上',x:()=>{const u=pick(G.units);G._u=u.id;return`「${TY[u.t].n}」の接客動画がSNSで拡散され、批判が殺到している。どう対応するか。`},ch:[['すぐに謝罪し再発防止策を公表','費用がかかるが傷は浅い',()=>{const u=G.units.find(x=>x.id===G._u);if(u)u.rep-=5;const c=Math.max(30e4,rv12()*.002);G.pend.push({v:c,paid:1});G.cash-=c;add(`炎上に対し謝罪と再発防止策を公表（費用${yen(c)}）。`)}],['静観する','時間が解決するかもしれない',()=>{const u=G.units.find(x=>x.id===G._u);if(u){if(Math.random()<.5){u.rep-=25;u.aw=Math.max(0,u.aw-10);add('静観したところ批判がさらに拡大し、客足が遠のきました。')}else add('騒ぎはやがて沈静化しました。')}}]]},
+ {id:'sub',p:.02,c:()=>G.i>6,t:'補助金の公募',x:()=>`国の事業再構築補助金の公募が始まった。採択されれば最大${yen(1000e4*(G.ch+1))}。申請書の作成にはコンサルタント費用がかかる。`,ch:[['申請する','費用50万円。採択率は約5割',()=>{G.cash-=50e4;G.pend.push({v:50e4,paid:1});if(Math.random()<.5){const a=1000e4*(G.ch+1);G.cash+=a;G.pend.push({v:-a,sp:1,paid:1});add(`補助金に採択され、${yen(a)}を受け取りました！`,1)}else add('補助金は不採択でした。')}],['見送る','',()=>{}]]},
+ {id:'media',p:.015,c:()=>G.i>12,t:'経済番組からの取材依頼',x:()=>'テレビの経済ドキュメンタリー番組から「若手経営者の挑戦」として密着取材の依頼が来た。',ch:[['出演する','全事業の認知度が大きく上がる',()=>{G.units.forEach(u=>u.aw=Math.min(100,u.aw+20));add('経済番組で特集され、問い合わせが殺到しました！',1)}],['本業に集中したいと断る','',()=>{}]]},
+ {id:'virus',p:.004,c:()=>G.i>18&&!G.shock&&!(G.seen.virusAt>G.i-120),t:'新型感染症の流行',x:()=>'新型の感染症が流行し、政府が外出自粛を呼びかけた。飲食・ホテルは大打撃、ネット通販は特需だ。',ch:[['テイクアウトとEC強化に投資','規模に応じた費用。打撃を和らげる',()=>{const c=Math.max(100e4,rv12()*.01);G.cash-=c;G.pend.push({v:c,paid:1});G.shock={m:8,food:.6,hotel:.45,ec:1.4,svc:.8};G.seen.virusAt=G.i;add(`感染症対策としてテイクアウトとECを強化（${yen(c)}）。`,1)}],['耐え忍ぶ','',()=>{G.shock={m:8,food:.4,hotel:.3,ec:1.3,svc:.7};G.seen.virusAt=G.i;add('感染症の流行で客足が激減しています。',1)}]]},
+ {id:'wed',once:1,p:.03,c:()=>G.i>12&&age()<55,t:'大切な人',x:()=>'長年支えてくれた人に、結婚を申し込んだ。返事は「はい」。式はどうしようか。',ch:[['盛大に挙げる','費用500万円（個人の財布から）',()=>{if(G.corp)G.pcash-=500e4;else{G.cash-=500e4;G.draws+=500e4}G.fam.married=true;G.hp=Math.min(100,G.hp+10);add('盛大な結婚式を挙げました。取引先からも祝福が届きました。',1)}],['家族だけで挙げる','費用100万円',()=>{if(G.corp)G.pcash-=100e4;else{G.cash-=100e4;G.draws+=100e4}G.fam.married=true;G.hp=Math.min(100,G.hp+10);add('家族だけの温かい式を挙げました。',1)}]]},
+ {id:'buy',p:.015,c:()=>G.ch>=2&&G.units.length>1,t:'事業買収の打診',x:()=>{const u=pick(G.units.filter(x=>x.last&&x.last.ebitda>0)||G.units);if(!u)return'';G._u=u.id;G._p=Math.max(TY[u.t].setup*u.lv*.6,u.last.ebitda*12*6);return`大手企業から「${TY[u.t].n}」事業を${yen(G._p)}で買い取りたいとの打診があった。`},ch:[['売却する','現金化して次の事業へ',()=>{const u=G.units.find(x=>x.id===G._u);if(u)sellUnit(u,G._p)}],['断る','',()=>{}]]},
+ {id:'ma',p:.05,c:()=>G.ch>=3,t:'M&A仲介からの案件',x:()=>{const ok=TL.filter(a=>a[2]<=G.ch&&a[0]!=='solar'&&TY[a[0]].cat!=='space');const t=pick(ok)[0],T=TY[t],lv=Math.max(1,Math.round(N(3,1)*Math.pow(2,G.ch-3)));G._m={t,lv,p:T.setup*lv*1.4};return`後継者不在の会社「${T.n}」（${lv}${T.u}・ブランド認知あり）の譲渡案件。希望価格は${yen(G._m.p)}。`},ch:[['買収する','ブランドと顧客ごと手に入る',()=>buyCo(G._m)],['見送る','',()=>{}]]},
+ {id:'vc',once:1,p:.1,c:()=>G.ch>=2&&ttm('op')>0,t:'ベンチャーキャピタルからの出資提案',x:()=>`有名VCのパートナーが訪ねてきた。「企業価値${yen(value()*1.3)}で、${yen(value()*.3)}出資させてください。上場を一緒に目指しましょう」`,ch:[['出資を受ける','資本金が増える。持株比率は下がる',()=>raise(value()*.3,value()*1.3,'ベンチャーキャピタル')],['自力でいく','',()=>{}]]},
+ {id:'poach',p:.03,c:()=>(G.mgrs||[]).some(m=>m.sk>=65),t:'右腕の引き抜き',x:()=>{const m=pick(G.mgrs.filter(m=>m.sk>=65));G._m=m.id;return`信頼している${m.name}（能力${m.sk}）が、ライバル企業から年収1.4倍で誘われているらしい。`},ch:[['給与を25%上げて引き止める','毎月の人件費が増える',()=>{const m=G.mgrs.find(x=>x.id===G._m);if(m){m.sal=Math.round(m.sal*1.25/1e4)*1e4;m.mor=Math.min(100,m.mor+25);add(`${m.name}を昇給で引き止めました。`)}}],['本人の意思に任せる','',()=>{const m=G.mgrs.find(x=>x.id===G._m);if(m&&Math.random()<.65){G.mgrs=G.mgrs.filter(x=>x!==m);add(`${m.name}が退職し、ライバル企業へ移りました。`,1)}else add('悩んだ末に、残ってくれることになりました。',1)}]]},
+ {id:'fraud',p:.008,c:()=>G.ch>=4,t:'子会社の不正会計',x:()=>'内部通報により、子会社で売上の水増しが行われていた疑いが浮上した。',ch:[['第三者委員会を設置し公表','費用と株価下落は避けられない',()=>{const c=Math.max(1e8,rv12()*.003);G.cash-=c;G.pend.push({v:c,sp:1,paid:1});G.units.forEach(u=>u.rep-=4);add(`第三者委員会を設置し不正を公表（費用${yen(c)}）。市場は誠実な対応を評価しています。`,1)}],['社内で処理し公表しない','',()=>{if(Math.random()<.5){const c=Math.max(5e8,rv12()*.02);G.cash-=c;G.pend.push({v:c,sp:1,paid:1});G.units.forEach(u=>{u.rep-=20;u.aw-=10});add(`隠蔽が報道で発覚。課徴金と損害賠償で${yen(c)}。信用は地に落ちました。`,1)}else add('問題は表沙汰にならずに済みました。しかし心には重いものが残ります。')}]]},
+ {id:'kid',p:.025,c:()=>G.fam.married&&age()<46&&G.fam.kids<3,t:'新しい家族',x:()=>`${G.fam.kids?'二人目の':''}子どもが生まれた。小さな手を握りながら、働き方を考える。`,ch:[['1か月の育休を取る','体力が大きく回復。その間、現場は手薄に',()=>{G.fam.kids++;G.vac=true;add('子どもが生まれ、1か月の育休を取りました。',1)}],['仕事を優先する','体力−10',()=>{G.fam.kids++;G.hp=Math.max(0,G.hp-10);add('子どもが生まれました。仕事との両立に追われる日々です。',1)}]]},
+ {id:'parent',once:1,p:.012,c:()=>age()>=40,t:'親の介護',x:()=>'実家の母から電話。父が倒れ、介護が必要になったという。',ch:[['介護サービスを手配する','個人の預金から300万円',()=>{if(G.corp)G.pcash-=300e4;else{G.cash-=300e4;G.draws+=300e4}add('父のために介護サービスを手配しました。',1)}],['自分で支える','体力−25',()=>{G.hp=Math.max(0,G.hp-25);add('仕事の合間に実家へ通う日々が始まりました。',1)}]]},
+ {id:'check',p:.02,c:()=>age()>=38&&G.hp<70,t:'健康診断の結果',x:()=>'人間ドックの結果に「要精密検査」の文字。忙しさを理由に後回しにしてきたが……',ch:[['精密検査を受ける','費用10万円・体力＋10',()=>{if(G.corp)G.pcash-=10e4;else{G.cash-=10e4;G.draws+=10e4}G.hp=Math.min(100,G.hp+10);add('精密検査を受け、生活習慣を見直しました。')}],['後回しにする','',()=>{if(Math.random()<.35){G.hp=Math.max(0,G.hp-30);add('無理がたたり、体調を大きく崩しました。',1)}}]]},
+ {id:'rival',p:.02,c:()=>G.i>6,t:'競合の出店',x:()=>{const u=pick(G.units.filter(x=>TY[x.t].el));if(!u)return'';G._u=u.id;return`「${TY[u.t].n}」の近くに大手チェーンが進出してきた。価格もサービスも手強い。`},ch:[['キャンペーンで迎え撃つ','広告費1か月分を追加投入',()=>{const u=G.units.find(x=>x.id===G._u);if(u){const c=Math.max(10e4,u.ad);G.cash-=c;G.pend.push({v:c,paid:1});u.aw=Math.min(100,u.aw+5)}add('キャンペーンで競合に対抗しました。')}],['品質と接客で勝負する','認知度は下がるが評判が上がる',()=>{const u=G.units.find(x=>x.id===G._u);if(u){u.aw=Math.max(0,u.aw-10);u.rep=Math.min(100,u.rep+6)}add('価格競争は避け、品質で勝負することにしました。')}]]},
+ {id:'exec',p:.02,c:()=>G.ch>=2&&execN()<4,t:'経営幹部候補',x:()=>'大手企業で事業部長を務めた人物が「あなたの会社で挑戦したい」と面談に来た。年収は1,500万円を希望している。',ch:[['迎え入れる','月給125万円。社長の負担が減り、全事業の評判が上がる',()=>{G.exec++;G.hq+=4;G.units.forEach(u=>u.rep=Math.min(100,u.rep+4));add('経営幹部を迎え入れました。任せられる仕事が増え、肩の荷が下りました。',1)}],['今回は見送る','',()=>{}]]},
+ {id:'audit',p:.01,c:()=>G.i>24,t:'税務調査',x:()=>'税務署から連絡があり、過去3年分の帳簿を調べたいという。',ch:[['調査に応じる','顧問税理士がいれば追徴は少なく済む',()=>{const c=Math.round(rv12()*(G.adv?.002:.012)/1e4)*1e4;G.cash-=c;G.pend.push({v:c,sp:1,paid:1});add(c>0?`税務調査の結果、追徴課税${yen(c)}を納めました。`:'税務調査は指摘なしで終わりました。')}]]},
+ {id:'lfail',p:.04,c:()=>G.units.some(u=>u.t==='rocket'),t:'打ち上げ失敗',x:()=>'打ち上げ直後、ロケットが空中で爆発した。積んでいた顧客の衛星も失われた。世界中のメディアが映像を流している。',ch:[['原因究明まで打ち上げを止める','費用はかかるが、信頼は守れる',()=>{const u=G.units.find(x=>x.t==='rocket');const c=Math.max(50e8,rv12()*.003);G.cash-=c;G.pend.push({v:c,sp:1,paid:1});if(u){u.rep=Math.max(0,u.rep-8);u.aw=Math.max(0,u.aw-5)}add(`打ち上げ失敗の原因究明と補償に${yen(c)}。徹底した調査が評価されています。`,1)}],['すぐに次の打ち上げを強行する','費用は抑えられるが……',()=>{const u=G.units.find(x=>x.t==='rocket');const c=Math.max(20e8,rv12()*.001);G.cash-=c;G.pend.push({v:c,sp:1,paid:1});if(u){if(Math.random()<.4){u.rep=Math.max(0,u.rep-30);u.aw=Math.max(0,u.aw-20);add('強行した次の打ち上げも失敗。顧客が一斉に離れていきました。',1)}else add('次の打ち上げは成功しました。市場はひとまず安心しています。',1)}}]]},
+ {id:'gov',p:.03,c:()=>G.units.some(u=>TY[u.t].cat==='space'),t:'政府からの大型受注',x:()=>'政府の宇宙機関から、月探査ミッションの輸送と通信を一括で任せたいと打診があった。',ch:[['受注する','前受金が入る。社長の体力−10',()=>{const a=Math.max(500e8,rv12()*.02);G.cash+=a;G.pend.push({v:-a,sp:1,paid:1});G.hp=Math.max(0,G.hp-10);G.units.filter(u=>TY[u.t].cat==='space').forEach(u=>u.aw=Math.min(100,u.aw+10));add(`政府の月探査ミッションを受注。${yen(a)}の契約です。`,1)}],['今は既存事業に集中する','',()=>{}]]},
+ {id:'regular',once:1,p:.08,c:()=>G.i>=3&&G.ch<=1,t:'はじめての常連さん',x:()=>`開業以来ずっと通ってくれているお客さんから、手書きの手紙をもらった。「あなたの${TY[G.units[0].t].n}があって、毎日が少し楽しくなりました」`,ch:[['感謝の気持ちを込めて特典を用意する','費用5万円・評判アップ',()=>{G.cash-=5e4;G.pend.push({v:5e4,paid:1});G.units[0].rep=Math.min(100,G.units[0].rep+6);add('常連さんへの感謝企画が好評でした。',1)}],['手紙を壁に貼って励みにする','社長の体力＋8',()=>{G.hp=Math.min(100,G.hp+8);add('手紙を読み返すたびに、力が湧いてきます。',1)}]]},
+ {id:'celeb',p:.015,c:()=>G.ch>=1&&G.units.some(u=>['food','svc','ec'].includes(TY[u.t].cat)),t:'有名人の投稿',x:()=>{const u=pick(G.units.filter(x=>['food','svc','ec'].includes(TY[x.t].cat)));G._u=u.id;return`人気タレントが「${TY[u.t].n}」をSNSで紹介し、問い合わせが急増している。`},ch:[['便乗キャンペーンを打つ','費用はかかるが認知度が大きく上がる',()=>{const u=G.units.find(x=>x.id===G._u);const c=Math.max(20e4,u?u.ad*2:0);G.cash-=c;G.pend.push({v:c,paid:1});if(u)u.aw=Math.min(100,u.aw+22);add('キャンペーンが当たり、新しいお客さんが一気に増えました。')}],['公式アカウントでお礼だけ伝える','認知度が上がる',()=>{const u=G.units.find(x=>x.id===G._u);if(u)u.aw=Math.min(100,u.aw+10);add('丁寧なお礼の投稿にも好感が集まりました。')}]]},
+ {id:'baddebt',p:.012,c:()=>G.ch>=2,t:'取引先の倒産',x:()=>`大口の取引先が倒産した。回収できていない売掛金が${yen(Math.max(100e4,rv12()*.01))}残っている。`,ch:[['弁護士に依頼して回収を試みる','費用50万円・一部を回収できるかも',()=>{const loss=Math.max(100e4,rv12()*.01),back=Math.random()<.5?loss*.35:0;G.cash-=50e4+loss-back;G.pend.push({v:50e4+loss-back,sp:1,paid:1});add(back?`売掛金のうち${yen(back)}を回収できました。`:'手を尽くしましたが、回収できませんでした。')}],['貸し倒れとして処理する','',()=>{const loss=Math.max(100e4,rv12()*.01);G.cash-=loss;G.pend.push({v:loss,sp:1,paid:1});add(`売掛金${yen(loss)}を貸し倒れ損失として処理しました。`)}]]},
+ {id:'labor',p:.012,c:()=>G.ch>=2&&G.units.some(u=>u.sf===0||(u.pay??1)===0),t:'労働基準監督署の調査',x:()=>'現場の人手が足りず、長時間労働が続いていると労働基準監督署から調査が入った。',ch:[['未払い残業代を精算し、体制を改める','費用はかかるが現場の評判は回復',()=>{const c=Math.max(50e4,rv12()*.004);G.cash-=c;G.pend.push({v:c,sp:1,paid:1});G.units.forEach(u=>{if(u.sf===0)u.sf=1;if((u.pay??1)===0)u.pay=1});add(`未払い残業代${yen(c)}を精算し、人員と給与を見直しました。`,1)}],['調査結果に異議を申し立てる','',()=>{if(Math.random()<.6){const c=Math.max(100e4,rv12()*.01);G.cash-=c;G.pend.push({v:c,sp:1,paid:1});G.units.forEach(u=>u.rep=Math.max(0,u.rep-8));add(`是正勧告が報道され、追加の支払い${yen(c)}と評判の低下を招きました。`,1)}else add('調査は大きな問題なく終わりました。')}]]},
+ {id:'invite',p:.012,c:()=>G.ch>=3,t:'自治体からの誘致',x:()=>'地方の市長が訪ねてきた。「わが市に拠点を構えてほしい。補助金を出します。地元の雇用もお願いしたい」',ch:[['誘致に応じる','補助金が入る。社長の体力−8',()=>{const a=Math.min(rv12()*.02,50e8);G.cash+=a;G.pend.push({v:-a,sp:1,paid:1});G.hp=Math.max(0,G.hp-8);G.units.forEach(u=>u.rep=Math.min(100,u.rep+3));add(`地方都市への進出を決め、補助金${yen(a)}を受け取りました。`,1)}],['今回は見送る','',()=>{}]]},
+ {id:'ai',p:.012,c:()=>G.ch>=4&&(G.eff||1)>.86,t:'AIで業務を効率化',x:()=>`システム会社から、生成AIで現場の事務作業を減らす提案が来た。導入費用は${yen(Math.max(1000e4,rv12()*.004))}。`,ch:[['導入する','人件費が恒久的に約5%下がる',()=>{const c=Math.max(1000e4,rv12()*.004);G.cash-=c;G.pend.push({v:c,paid:1});G.eff=(G.eff||1)*.95;add('AIの導入で、現場の事務作業が大きく減りました。',1)}],['まだ様子を見る','',()=>{}]]},
+ {id:'activist',p:.02,c:()=>G.listed&&G.retained>0,t:'物言う株主',x:()=>'海外の投資ファンドが株式を買い集め、「ため込んだ利益を配当で株主に返せ」と要求してきた。',ch:[['配当を増やす','会社の現金が減り、社長にも配当が入る',()=>{const x=Math.max(0,Math.min(G.retained*.2,G.cash*.3));G.cash-=x;G.retained-=x;G.pcash+=x*G.own*.8;add(`特別配当${yen(x)}を実施しました。`,1)}],['成長投資を優先すると説明する','株価への影響は景気次第',()=>{G.units.forEach(u=>u.aw=Math.max(0,u.aw-2));add('株主総会で成長戦略を説明し、要求を退けました。',1)}]]},
+ {id:'overseas',once:1,p:.03,c:()=>G.ch>=5,t:'海外進出の打診',x:()=>'シンガポールの財閥から、アジア一帯で一緒に事業を広げないかと誘われた。',ch:[['海外に進出する','初期費用はかかるが、全事業の売上が約5%伸びる',()=>{const c=rv12()*.01;G.cash-=c;G.pend.push({v:c,paid:1});G.intl=true;add(`アジアへの進出を決めました（初期費用${yen(c)}）。`,1)}],['国内に集中する','',()=>{}]]},
+ {id:'keidan',once:1,p:.04,c:()=>G.ch>=6,t:'経済団体からの打診',x:()=>'日本を代表する経済団体から、副会長への就任を打診された。',ch:[['引き受ける','全事業の評判アップ。社長の体力−10',()=>{G.hp=Math.max(0,G.hp-10);G.units.forEach(u=>u.rep=Math.min(100,u.rep+5));add('経済団体の副会長に就任しました。',1)}],['経営に専念したいと断る','',()=>{}]]},
+ {id:'quit',p:.012,c:()=>G.ch>=2&&staff()>=30,t:'現場スタッフの大量退職',x:()=>{const u=pick(G.units.filter(x=>TY[x.t].staff));if(!u)return'';G._u=u.id;return`「${TY[u.t].n}」の現場で、待遇への不満から退職者が相次いでいる。`},ch:[['給与水準を相場＋15%に上げる','人件費は上がるが、人が戻る',()=>{const u=G.units.find(x=>x.id===G._u);if(u)u.pay=2;add('給与を引き上げ、現場に人が戻り始めました。')}],['様子を見る','',()=>{const u=G.units.find(x=>x.id===G._u);if(u){u.rep=Math.max(0,u.rep-8);u.aw=Math.max(0,u.aw-4)}add('人手が足りず、サービスの質が落ちています。')}]]},
+ {id:'succ',once:1,p:.08,c:()=>age()>=65,t:'事業承継',x:()=>'長年の右腕から「そろそろ、後を任せてもらえませんか」と切り出された。',ch:[['引退して後継者に託す','エンディングへ',()=>{G.endReq=1}],['生涯現役を貫く','',()=>add('まだまだ現場に立ち続けると決めました。',1)]]}];
+function rollEvent(){const L=EV.filter(e=>!(e.once&&G.seen[e.id]!=null)&&!(G.seen[e.id]!=null&&G.i-G.seen[e.id]<24)).sort(()=>Math.random()-.5);for(const e of L){if(!e.c())continue;if(Math.random()<e.p){const x=e.x();if(!x)continue;G.ev={id:e.id,x};G.seen[e.id]=G.i;return}}}
+function choose(k){const e=EV.find(v=>v.id===G.ev.id);G.ev=null;e.ch[k][2]();$('#modal').classList.remove('on');save();render();if(G.endReq)ending()}
+
+// ===== 経営アクション =====
+function expand(u,n){const T=TY[u.t],bx=G.bx||1,c=(T.setup*bx+T.dep)*n*G.px;if(G.cash<c){toast(`${n}${T.u}の追加には${yen(c)}必要です。`);return}G.cash-=c;G.deps+=T.dep*n*G.px;G.assets.push({uid:u.id,mon:T.setup*bx*n*G.px/T.life,left:T.life,kind:u.t==='re'?'re':'fix'});u.ad=Math.round(u.ad*(u.lv+n)/u.lv/1e4)*1e4;u.lv+=n;add(`「${T.n}」を${n}${T.u}追加し、${u.lv}${T.u}体制に（投資${yen(c)}）。`);save();render()}
+function shrink(u){const T=TY[u.t];if(u.lv<=1)return;const share=1/u.lv,wo=G.assets.filter(a=>a.uid===u.id).reduce((t,a)=>t+a.mon*a.left,0)*share;G.assets.filter(a=>a.uid===u.id).forEach(a=>a.mon*=1-share);const dep=Math.min(G.deps,T.dep*G.px);G.deps-=dep;G.cash+=dep-T.setup*.1*G.px;G.pend.push({v:wo+T.setup*.1*G.px,sp:1,nc:1});G.cash+=0;u.ad=Math.round(u.ad*(u.lv-1)/u.lv/1e4)*1e4;u.lv--;u.st*=(u.lv)/(u.lv+1);add(`「${T.n}」を1${T.u}閉鎖しました。`);save();render()}
+function sellUnit(u,price){const T=TY[u.t],bk=G.assets.filter(a=>a.uid===u.id).reduce((t,a)=>t+a.mon*a.left,0),dep=Math.min(G.deps,T.dep*u.lv*G.px);G.assets=G.assets.filter(a=>a.uid!==u.id);G.deps-=dep;G.cash+=price+dep;G.pend.push({v:bk-price,sp:1,nc:1});G.units=G.units.filter(x=>x!==u);sel=0;add(`「${T.n}」事業（${u.lv}${T.u}）を${yen(price)}で売却しました。`,1)}
+function buyCo(m){if(G.cash<m.p){add('買収資金が足りず、案件を見送りました。');return}const T=TY[m.t];G.cash-=m.p;const u=newUnit(m.t,m.lv,60,62);u.ad=T.adK?Math.round(T.ref*Math.min(T.mk,T.capFix||T.cp*T.staff)*.02*m.lv/1e4)*1e4:0;if(T.model==='stock')u.st=(T.capFix?T.capFix:T.cp*T.staff)*m.lv*.8;G.units.push(u);const asset=T.setup*m.lv*.8;G.assets.push({uid:u.id,mon:asset/(T.life/2),left:Math.round(T.life/2),kind:m.t==='re'?'re':'fix'});G.assets.push({uid:u.id,mon:(m.p-asset)/120,left:120,kind:'gw'});add(`「${T.n}」の会社を${yen(m.p)}で買収しました（のれん${yen(m.p-asset)}）。`,1)}
+function borrow(a,yrs){if(G.app){toast('すでに審査中の申し込みがあります。');return}const lim=credit();if(a>lim){toast('融資枠を超えています。');return}const r=rate()+(yrs>10?.004:0),p=cl(1.05+oeff().loan-a/Math.max(1,lim)*.35-(ttm('op')<0?.3:0)-(G.cash<0?.2:0),.15,.97);G.app={a,yrs,r,p,n:`${G.corp?'メインバンク':'地方銀行'} 証書貸付（${dl(G.i)}・${yrs}年）`};add(`${yen(a)}の融資を申し込みました。審査結果は来月わかります。`);save();render()}
+function vacation(){if(G.i-G.lastVac<6){toast('前回の休暇から6か月以上あける必要があります。');return}G.vac=true;G.lastVac=G.i;add('来月は思い切って休暇を取ることにしました。');save();render()}
+function repay(k){const l=G.loans[k],a=Math.min(l.bal,Math.max(100e4,Math.round(l.bal*.2/1e5)*1e5));if(G.cash<a){toast('現金が足りません。');return}G.cash-=a;l.bal-=a;if(l.bal<1)G.loans.splice(k,1);add(`借入金を${yen(a)}繰上返済しました。`);save();render()}
+function incorp(){if(eq()<100e4){toast('株式会社の設立には、純資産（元入金＋利益）が100万円以上必要です。');return}G.corp=true;G.capital=eq();G.retained=0;G.draws=0;G.pcash=0;G.cash-=25e4;G.pend.push({v:25e4,paid:1});G.ch=1;G.salary=Math.max(30e4,Math.round(ttm('op')/12*.5/1e4)*1e4);add(`株式会社${G.name}を設立しました。資本金${yen(G.capital)}（個人事業の資産を引き継ぎ）。`,1);add(`第2章「${CH[1].t}」――${CH[1].x}`,1);save();render();chapterUp()}
+function raise(x,post,who){const pre=post-x;G.own*=pre/post;G.capital+=x;G.cash+=x;G.lastRaise=G.i;add(`${who}から${yen(x)}の出資を受けました。社長の持株比率は${(G.own*100).toFixed(1)}%に。`,1);save();render()}
+function selfInvest(x){if(G.pcash<x){toast('個人の預金が足りません。');return}const v=Math.max(value(),eq(),1);G.own=(G.own*v+x)/(v+x);G.pcash-=x;G.capital+=x;G.cash+=x;add(`社長個人の資金${yen(x)}を会社に出資（増資）しました。`);save();render()}
+function capin(){const x=Math.max(0,G.retained);G.capital+=x;G.retained-=x;G.cash-=50e4;G.pend.push({v:50e4,paid:1});add(`利益剰余金${yen(x)}を資本金に組み入れました。`);save();render()}
+function ipo(){const v=value()*1.5,x=v*.2,fee=x*.05;G.cash+=x-fee;G.capital+=x;G.pend.push({v:fee,sp:1,paid:1});G.own/=1.2;G.listed=true;G.ch=4;G.lastRaise=G.i;G.units.forEach(u=>u.aw=Math.min(100,u.aw+10));add(`東京証券取引所に上場！公募で${yen(x)}を調達しました。社長の持株比率は${(G.own*100).toFixed(1)}%。`,1);add(`第5章「${CH[4].t}」――${CH[4].x}`,1);save();render();chapterUp()}
+function secTrade(x){if(x>0&&G.cash<x){toast('現金が足りません。');return}if(x<0&&G.sec<-x)x=-G.sec;G.cash-=x;G.sec+=x;add(x>0?`余剰資金${yen(x)}を有価証券で運用し始めました。`:`有価証券${yen(-x)}を売却しました。`);save();render()}
+
+
+
+// ===================== 画面 =====================
+const ICO={sat:'<rect x="9" y="9" width="6" height="6" rx="1"/><path d="M3 5l5 5M16 14l5 5M2 9l4-4 3 3-4 4zM15 18l4-4 3 3-4 4z"/>',rocket:'<path d="M12 2c3 2 5 6 5 11l-2 4H9l-2-4c0-5 2-9 5-11z"/><circle cx="12" cy="10" r="2"/><path d="M9 17l-3 3 1-5M15 17l3 3-1-5M10 20h4"/>',moon:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/><path d="M14 3v5l3-1.5z"/>',car:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',ec:'<path d="M3 4h2l2.5 11h10L20 8H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>',web:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',cafe:'<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10h2a2.5 2.5 0 0 1 0 5h-2M8 3v3M12 3v3"/>',juku:'<path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13"/>',iz:'<path d="M6 8h10v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2M6 8a3 3 0 0 1 5-2 3 3 0 0 1 5 2"/>',salon:'<circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M8.5 7.5L20 18M8.5 16.5L20 6"/>',saas:'<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/>',rec:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M14 20a4.5 4.5 0 0 1 7-3.7"/>',re:'<path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5"/>',kaigo:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',logi:'<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',game:'<path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4zM7 11v3M5.5 12.5h3M16 12h.01M18 14h.01"/>',hotel:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',fac:'<path d="M3 20V10l5 3V10l5 3V6h3l1 4h4v10z"/>',solar:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',dc:'<rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/>',semi:'<rect x="7" y="7" width="10" height="10" rx="1"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/>',resort:'<path d="M12 21V11M12 11C10 7 6 6 3 7c3 0 6 2 9 4zM12 11c2-4 6-5 9-4-3 0-6 2-9 4zM12 11c-1-4 0-7 3-8-1 3-2 5-3 8z"/>'};
+const svgI=(p,c='currentColor',w=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const badge=(t,lg)=>`<span class="badge ${lg?'lg':''}" style="background:${TY[t].c}">${svgI(ICO[t],'#fff')}</span>`;
+const DIFF={web:1,ec:2,car:2,juku:3,cafe:4};
+const IC={home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',off:'<path d="M4 21V5l8-3v19M12 8h8v13M2 21h20M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/>',biz:'<path d="M3 10h18l-2-6H5z"/><path d="M5 10v10h14V10M10 20v-6h4v6"/>',new:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',fin:'<path d="M4 20V11M10 20V5M16 20v-6M2 20h20"/>',cap:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',news:'<path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h3"/>',next:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
+const TABS=[['home','ホーム'],['biz','事業'],['off','本社'],['fin','財務'],['cap','資金']];
+let bview='unit';
+let rep=null,opStep=0,nameIn='あおば商店';
+const modalOn=h=>{$('#mb').innerHTML=h;$('#modal').classList.add('on');$('#mb').scrollTop=0};
+const modalOff=()=>$('#modal').classList.remove('on');
+
+// ---- 主人公 ----
+// ===== 主人公パーツ =====
+const shade=(h,a)=>{const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=a<0?0:255,t=Math.abs(a);r=Math.round(r+(f-r)*t);g=Math.round(g+(f-g)*t);b=Math.round(b+(f-b)*t);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)};
+const SK=['#fbe3d2','#f3cdb0','#e2b08a','#c48a62','#8f5d3d','#5e3b27'],SKN=['とても明るい','明るい','ふつう','小麦色','褐色','濃い褐色'];
+const HC=['#1d1a18','#3f2b20','#7a4c30','#c9a066','#ecd58a','#b8bcc4','#a8432c','#e88aa8','#3d6fd6'],HCN=['黒','こげ茶','茶','ミルクティー','金','銀','赤','ピンク','青'];
+const EC=['#4a2f22','#1d1d22','#2f6fd6','#1f9d6b','#8a5cd6','#d0453a'],ECN=['茶','黒','青','緑','紫','赤'];
+const CP=['#1e2a44','#3f3f46','#18181b','#f4f4f5','#d8c3a5','#8b5e3c','#c62f3a','#ef8fb0','#2b59ff','#1f8a5b','#e8b923'],CPN=['ネイビー','チャコール','黒','白','ベージュ','ブラウン','赤','ピンク','青','緑','からし'];
+const PARTS={
+ face:['丸顔','たまご型','面長','ベース型','シャープ'],
+ hair:['ベリーショート','ツンツンショート','マッシュ','七三分け','センター分け','オールバック','坊主','ぱっつんボブ','ボブ','ロング','ポニーテール','ツインテール','お団子','ウルフ','ゆるふわパーマ'],
+ eye:['まる目','ぱっちり目','たれ目','つり目','にっこり目','ジト目','点目'],
+ brow:['ふつう','太眉','細眉','困り眉','きりっと眉','まろ眉'],
+ mouth:['にっこり','ほほえみ','大笑い','への字','ぽかん','ぺろっ','ねこ口'],
+ fhair:['なし','ちょびひげ','あごひげ','無精ひげ'],
+ cheek:['なし','あり'],
+ top:['スーツ','テーラードジャケット','カーディガン','パーカー','Tシャツ','ワイシャツ','セーター','コックコート'],
+ inner:['ワイシャツ','白Tシャツ','黒Tシャツ','タートルネック','ボーダー','フリルブラウス'],
+ bottom:['スラックス','ジーンズ','ワイドパンツ','ハーフパンツ','タイトスカート','フレアスカート','ロングスカート'],
+ shoes:['革靴','スニーカー','ブーツ','パンプス'],
+ glass:['なし','丸メガネ','スクエアメガネ','サングラス'],
+ hat:['なし','キャップ','ニット帽','ベレー帽','中折れハット'],
+ neck:['なし','ネクタイ','蝶ネクタイ','リボン','スカーフ'],
+ acc:['ピアス','ネックレス','腕時計','社員証','ヘアピン','エプロン']};
+const OPEN_TOP=[0,1,2];
+const HERO_M={v:3,sex:'m',name:'佐藤 健',age:28,skin:1,face:0,hair:4,hc:1,eye:0,ec:0,brow:0,mouth:0,fhair:0,cheek:1,top:0,tc:0,inner:0,bottom:0,bc:0,shoes:0,glass:0,hat:0,neck:1,ac:6,acc:[]};
+const HERO_F={v:3,sex:'f',name:'佐藤 葵',age:28,skin:0,face:1,hair:8,hc:2,eye:1,ec:0,brow:2,mouth:0,fhair:0,cheek:1,top:1,tc:3,inner:5,bottom:5,bc:0,shoes:3,glass:0,hat:0,neck:0,ac:6,acc:['ピアス']};
+function normH(h){if(!h)return Object.assign({},HERO_M);if(h.v===3)return h;
+ const m=h.sex!=='f',o=Object.assign({},m?HERO_M:HERO_F,{sex:h.sex||'m',name:h.name||(m?'佐藤 健':'佐藤 葵'),age:h.age||28});
+ o.skin=Math.min(5,h.skin||0);o.hc=Math.min(8,[0,1,2,4,5,6][h.hc||0]??1);o.ec=[0,2,3,4,5][h.ec||0]??0;
+ o.hair=[1,4,8,9,10,13][h.hs||0]??1;o.top=[0,0,3,1,4][h.of||0]??0;o.neck=(h.of||0)===0?1:0;o.inner=(h.of===3)?1:0;
+ o.acc=(h.of===4)?['エプロン']:[];o.tc=[0,1,5,8,9,3,7][h.oc||0]??0;o.bottom=h.bt?4:0;o.glass=h.gl?1:0;o.fhair=h.bd?1:0;return o}
+function avatar(h0,mode){if(mode===1||mode===true)mode='bust';
+ const h=normH(h0),s=SK[h.skin],ss=shade(s,-.12),hc=HC[h.hc],hd=shade(hc,-.22),hl=shade(hc,.6),ec=shade(EC[h.ec],-.2),tc=CP[h.tc],td=shade(tc,-.22),bc=CP[h.bc],bd=shade(bc,-.22),ac=CP[h.ac],ad=shade(ac,-.25);
+ const ln='#3a2f3a',sw=`stroke="${ln}" stroke-width="1.6" stroke-linejoin="round"`,sw1=`stroke="${ln}" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"`,m=h.sex!=='f',L=m?41:43,R=m?79:77,acc=a=>(h.acc||[]).includes(a),full=!mode||mode==='full';
+ const mir=x=>`<g transform="matrix(-1 0 0 1 120 0)">${x}</g>`;
+ let g='';
+ // ---- 後ろ髪 ----
+ const BK={7:`M21 52Q18 12 60 12Q102 12 99 52L100 84H20Z`,8:`M21 52Q18 12 60 12Q102 12 99 52Q102 80 90 86H30Q18 80 21 52Z`,9:`M20 52Q16 10 60 10Q104 10 100 52L104 118Q60 124 16 118Z`,13:`M22 56Q18 10 60 10Q102 10 98 56L103 82L94 75L95 92L84 79H36L25 92L26 75L17 82Z`,14:`M22 50Q14 60 18 72Q10 82 18 92Q12 104 26 108H94Q108 104 102 92Q110 82 102 72Q106 60 98 50Q102 12 60 12Q18 12 22 50Z`,2:`M22 60Q18 12 60 12Q102 12 98 60Q96 70 90 72H30Q24 70 22 60Z`};
+ if(BK[h.hair])g+=`<path d="${BK[h.hair]}" fill="${hd}" ${sw}/>`;
+ if(h.hair===10)g+=`<path d="M84 26Q118 28 111 70Q107 94 94 106Q100 80 92 60Q88 40 80 34Z" fill="${hd}" ${sw}/><circle cx="85" cy="30" r="3.6" fill="${ac}" ${sw}/>`;
+ if(h.hair===11){const t=`<path d="M32 30Q6 36 10 76Q13 96 22 106Q18 82 24 62Q27 44 36 38Z" fill="${hd}" ${sw}/><circle cx="31" cy="32" r="3.6" fill="${ac}" ${sw}/>`;g+=t+mir(t)}
+ if(h.hair===12)g+=`<circle cx="60" cy="9" r="11" fill="${hd}" ${sw}/><path d="M52 6Q60 2 68 6" stroke="${hl}" stroke-width="2" fill="none" opacity=".5"/>`;
+ // ---- 体 ----
+ if(mode!=='face'&&mode!=='head'){
+  g+=`<ellipse cx="60" cy="145" rx="24" ry="3.6" fill="#000" opacity=".15"/>`;
+  // 脚・ボトムス
+  const legS=`<rect x="49.5" y="120" width="7" height="20" rx="3" fill="${s}" ${sw}/><rect x="63.5" y="120" width="7" height="20" rx="3" fill="${s}" ${sw}/>`;
+  const pants=(w)=>`<path d="M${47-w} 116H59V140H${48-w}Z" fill="${bc}" ${sw}/><path d="M61 116H${73+w}L${72+w} 140H61Z" fill="${bc}" ${sw}/>`;
+  const B=h.bottom;
+  if(B===0)g+=pants(0)+`<path d="M53 122V139M67 122V139" stroke="${bd}" stroke-width="1"/>`;
+  if(B===1)g+=pants(0)+`<path d="M51 118Q53 122 57 121M69 118Q67 122 63 121" stroke="${shade(bc,.45)}" stroke-width="1" fill="none"/><path d="M48.5 128H58M61.5 128H71" stroke="${shade(bc,.45)}" stroke-width=".9" stroke-dasharray="1.6 1.4"/>`;
+  if(B===2)g+=`<path d="M43 116H59.5L58 140H41Z" fill="${bc}" ${sw}/><path d="M60.5 116H77L79 140H62Z" fill="${bc}" ${sw}/>`;
+  if(B===3)g+=legS+`<path d="M46 116H59.5V129H46.5Z" fill="${bc}" ${sw}/><path d="M60.5 116H74L73.5 129H60.5Z" fill="${bc}" ${sw}/>`;
+  if(B===4)g+=legS+`<path d="M45 112H75L75.5 136Q60 138 44.5 136Z" fill="${bc}" ${sw}/><path d="M64 128V137" stroke="${ln}" stroke-width="1.2"/>`;
+  if(B===5)g+=legS+`<path d="M45 110H75L85 130Q60 136 35 130Z" fill="${bc}" ${sw}/><path d="M52 114L47 132M60 114V134M68 114L73 132" stroke="${bd}" stroke-width="1" fill="none"/>`;
+  if(B===6)g+=`<rect x="50" y="128" width="6" height="12" rx="2" fill="${s}" ${sw}/><rect x="64" y="128" width="6" height="12" rx="2" fill="${s}" ${sw}/><path d="M45 110H75L82 138Q60 142 38 138Z" fill="${bc}" ${sw}/><path d="M54 116L50 138M66 116L70 138" stroke="${bd}" stroke-width="1" fill="none"/>`;
+  // 靴
+  const S=h.shoes;
+  if(S===0)g+=`<ellipse cx="52" cy="141.5" rx="7.5" ry="3.8" fill="#2b2f38" ${sw}/><ellipse cx="68" cy="141.5" rx="7.5" ry="3.8" fill="#2b2f38" ${sw}/><path d="M48 140Q50 139 53 139.5M64 140Q66 139 69 139.5" stroke="#fff" stroke-width=".9" opacity=".5" fill="none"/>`;
+  if(S===1)g+=`<path d="M44.5 143Q44 137 52 137Q59 137 59.5 143Z" fill="#f4f4f5" ${sw}/><path d="M60.5 143Q61 137 68 137Q76 137 75.5 143Z" fill="#f4f4f5" ${sw}/><path d="M44.5 141.5H59.5M60.5 141.5H75.5" stroke="${ac}" stroke-width="1.6"/>`;
+  if(S===2)g+=`<path d="M47 131H57.5V140Q60 140 59.5 144H45Q44.5 140 47 140Z" fill="#6b4226" ${sw}/><path d="M62.5 131H73V140Q75.5 140 75 144H60.5Q60 140 62.5 140Z" fill="#6b4226" ${sw}/>`;
+  if(S===3)g+=`<path d="M46 143Q46 138 52 138Q58 138 58 143Z" fill="${ac}" ${sw}/><path d="M62 143Q62 138 68 138Q74 138 74 143Z" fill="${ac}" ${sw}/>`;
+  // 腕
+  const T=h.top,sleeveC=T===7?'#f7f7fa':tc;
+  const armP=c=>`<path d="M${L+7} 87Q${L-3} 88 ${L-6.5} 109Q${L-7.5} 115.5 ${L-3} 116Q${L+1.5} 116 ${L+1.5} 110L${L+5} 99Z" fill="${c}" ${sw}/>`;
+  const shortS=`<path d="M${L+7} 87Q${L-3} 88 ${L-5.4} 100.5L${L+3.4} 102L${L+5} 99Z" fill="${tc}" ${sw}/>`;
+  g+=T===4?armP(s)+mir(armP(s))+shortS+mir(shortS):armP(sleeveC)+mir(armP(sleeveC));
+  if(T===5||T===7)g+=`<path d="M${L-7} 111.5L${L+1.6} 113" stroke="${ln}" stroke-width="1.2"/>`+mir(`<path d="M${L-7} 111.5L${L+1.6} 113" stroke="${ln}" stroke-width="1.2"/>`);
+  if(acc('腕時計'))g+=`<rect x="${R+1.4}" y="110" width="6.6" height="3.6" rx="1" transform="rotate(-14 ${R+4.7} 112)" fill="#d4d4d8" ${sw1}/>`;
+  // 手
+  g+=`<circle cx="${L-2.8}" cy="117" r="4.4" fill="${s}" ${sw}/><circle cx="${R+2.8}" cy="117" r="4.4" fill="${s}" ${sw}/>`;
+  // 胴
+  const torso=`M${L} 100Q${L-.5} 86 ${L+11} 84H${R-11}Q${R+.5} 86 ${R} 100L${R+1} 122Q60 126 ${L-1} 122Z`;
+  const I=h.inner,ic=['#ffffff','#ffffff','#26262b','#2b2f38','#ffffff','#fff7f0'][I];
+  if(OPEN_TOP.includes(T)){
+   g+=`<path d="${torso}" fill="${ic}" ${sw}/>`;
+   if(I===4)for(let y=90;y<122;y+=5)g+=`<path d="M50 ${y}H70" stroke="#1e2a44" stroke-width="2"/>`;
+   if(I===0)g+=`<path d="M60 96V122" stroke="#d4d4d8" stroke-width="1"/><circle cx="60" cy="104" r=".9" fill="#a1a1aa"/><circle cx="60" cy="112" r=".9" fill="#a1a1aa"/>`;
+   if(I===5)g+=`<path d="M57 90Q60 93 63 90M56 96Q60 99 64 96M56 102Q60 105 64 102" stroke="#e8c9b8" stroke-width="1.4" fill="none"/>`;
+   const pnl=T===0?`M${L} 100Q${L-.5} 86 ${L+11} 84H53.5L60 101V125Q50 124.5 ${L-1} 122Z`:T===1?`M${L} 100Q${L-.5} 86 ${L+11} 84H53L53.6 124.6Q48 124 ${L-1} 122Z`:`M${L} 100Q${L-.5} 86 ${L+11} 84H54.5L57 102L56.3 125Q49 124.6 ${L-1} 122Z`;
+   g+=`<path d="${pnl}" fill="${tc}" ${sw}/>`+mir(`<path d="${pnl}" fill="${tc}" ${sw}/>`);
+   if(T===0)g+=`<path d="M53.5 84L60 101L49 92Z" fill="${td}" ${sw}/>`+mir(`<path d="M53.5 84L60 101L49 92Z" fill="${td}" ${sw}/>`)+`<circle cx="60" cy="110" r="1.4" fill="${ln}"/><circle cx="60" cy="117" r="1.4" fill="${ln}"/>`;
+   if(T===1)g+=`<path d="M53 84L53.4 104L47 94Z" fill="${td}" ${sw}/>`+mir(`<path d="M53 84L53.4 104L47 94Z" fill="${td}" ${sw}/>`)+`<path d="M${L+3} 112H${L+10}" stroke="${td}" stroke-width="1.4"/>`;
+   if(T===2){g+=`<path d="M54.5 84L57 102L56.3 125" stroke="${shade(tc,.35)}" stroke-width="2.6" fill="none"/>`+mir(`<path d="M54.5 84L57 102L56.3 125" stroke="${shade(tc,.35)}" stroke-width="2.6" fill="none"/>`);for(let y=100;y<123;y+=6)g+=`<circle cx="54.4" cy="${y}" r="1.4" fill="#f4f4f5" stroke="${ln}" stroke-width=".8"/>`;g+=`<path d="M${L} 119.5H55M65 119.5H${R}" stroke="${shade(tc,.35)}" stroke-width="2.6"/>`;for(const x of [46,50,70,74])g+=`<path d="M${x} 92v24" stroke="${td}" stroke-width=".8" stroke-dasharray="2 1.5"/>`}
+   // インナーの襟
+   if(I===0||I===5)g+=`<path d="M53 84L57.5 90L60 86L62.5 90L67 84Z" fill="${ic}" ${sw1}/>`;
+   if(I===3)g+=`<path d="M52 85Q60 79 68 85V89Q60 86 52 89Z" fill="${ic}" ${sw1}/>`;
+  }else{
+   g+=`<path d="${torso}" fill="${T===7?'#f7f7fa':tc}" ${sw}/>`;
+   if(T===3)g+=`<path d="M45 88Q60 97 75 88Q73 81 60 81Q47 81 45 88Z" fill="${td}" ${sw}/><path d="M56 92V103M64 92V103" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M49 108H71L68 119H52Z" fill="${td}" ${sw}/>`;
+   if(T===4)g+=`<path d="M53 84Q60 90 67 84" fill="none" stroke="${ln}" stroke-width="1.4"/>`;
+   if(T===5)g+=`<path d="M53 84L57.5 91L60 86L62.5 91L67 84Z" fill="${tc}" ${sw1}/><path d="M60 88V123" stroke="${td}" stroke-width="1"/><circle cx="60" cy="98" r=".9" fill="${td}"/><circle cx="60" cy="106" r=".9" fill="${td}"/><circle cx="60" cy="114" r=".9" fill="${td}"/><rect x="${R-9}" y="96" width="5" height="5" rx="1" fill="none" stroke="${td}" stroke-width="1"/>`;
+   if(T===6)g+=`<path d="M52 85Q60 92 68 85" fill="none" stroke="${td}" stroke-width="3"/><path d="M${L} 118Q60 122 ${R} 118" stroke="${td}" stroke-width="3" fill="none"/>${[50,56,64,70].map(x=>`<path d="M${x} 95v18" stroke="${td}" stroke-width=".9" opacity=".6"/>`).join('')}`;
+   if(T===7)g+=`<path d="M52 85Q60 82 68 85V89Q60 86 52 89Z" fill="#f7f7fa" ${sw1}/><path d="M63 89L66 123" stroke="#d4d4d8" stroke-width="1"/>${[96,104,112].map(y=>`<circle cx="57" cy="${y}" r="1.2" fill="${tc}"/><circle cx="68" cy="${y}" r="1.2" fill="${tc}"/>`).join('')}`;
+  }
+  // エプロン
+  if(acc('エプロン'))g+=`<path d="M47 96H73V126Q60 129 47 126Z" fill="${ac}" ${sw}/><path d="M50 96Q60 82 70 96" fill="none" stroke="${ac}" stroke-width="2.4"/><rect x="53" y="106" width="14" height="9" rx="1.5" fill="${ad}"/>`;
+  // 首元
+  const NK=h.neck;
+  if(NK===1)g+=`<path d="M58.4 86H61.6L62.8 101L60 105L57.2 101Z" fill="${ac}" ${sw1}/><path d="M58.4 86H61.6L61 89H59Z" fill="${ad}"/>`;
+  if(NK===2)g+=`<path d="M60 88L53 84.5V91.5ZM60 88L67 84.5V91.5Z" fill="${ac}" ${sw1}/><circle cx="60" cy="88" r="1.8" fill="${ad}" ${sw1}/>`;
+  if(NK===3)g+=`<path d="M60 88Q53 82 51.5 88Q53 93 60 88ZM60 88Q67 82 68.5 88Q67 93 60 88Z" fill="${ac}" ${sw1}/><path d="M59 89L56 96M61 89L64 96" stroke="${ac}" stroke-width="2.4" stroke-linecap="round"/><circle cx="60" cy="88" r="1.6" fill="${ad}"/>`;
+  if(NK===4)g+=`<path d="M51 84Q60 92 69 84L67 89Q60 94 53 89Z" fill="${ac}" ${sw1}/><path d="M62 90L65 99L60 97Z" fill="${ac}" ${sw1}/>`;
+  if(acc('ネックレス'))g+=`<path d="M52 85Q60 96 68 85" fill="none" stroke="#e8c15a" stroke-width="1"/><circle cx="60" cy="91.6" r="1.8" fill="#e8c15a" ${sw1}/>`;
+  if(acc('社員証'))g+=`<path d="M53 84L57 104M67 84L63 104" stroke="${ac}" stroke-width="1.4" fill="none"/><rect x="55" y="103" width="10" height="12" rx="1.2" fill="#fff" ${sw1}/><rect x="57" y="105.5" width="6" height="4" fill="${ac}" opacity=".6"/>`;
+ }
+ // ---- 頭 ----
+ g+=`<circle cx="26" cy="60" r="5.5" fill="${s}" ${sw}/><circle cx="94" cy="60" r="5.5" fill="${s}" ${sw}/>`;
+ if(acc('ピアス'))g+=`<circle cx="24.5" cy="66" r="1.7" fill="#e8c15a" ${sw1}/><circle cx="95.5" cy="66" r="1.7" fill="#e8c15a" ${sw1}/>`;
+ const FACE=['C94.5 77 80 88 60 88C40 88 25.5 77 25.5 55','C93.5 75 76 91 60 91C44 91 26.5 75 25.5 55','C94.5 84 80 97 60 97C40 97 25.5 84 25.5 55','C94.5 72 94 84 85 88C77 91 70 91 60 91C50 91 43 91 35 88C26 84 25.5 72 25.5 55','C94.5 70 74 88 60 95C46 88 25.5 70 25.5 55'][h.face];
+ g+=`<path d="M25.5 55C25.5 33 41 23.5 60 23.5C79 23.5 94.5 33 94.5 55${FACE}Z" fill="${s}" ${sw}/>`;
+ // ひげ
+ const FH=h.fhair;
+ if(FH===1)g+=`<path d="M53.5 68Q56.8 65.4 60 67.3Q63.2 65.4 66.5 68Q63.2 69.4 60 68.4Q56.8 69.4 53.5 68Z" fill="${hd}"/>`;
+ if(FH===2)g+=`<path d="M53 79Q60 83 67 79Q67 87 60 89Q53 87 53 79Z" fill="${hd}" opacity=".9"/>`;
+ if(FH===3)for(const [x,y] of [[48,76],[52,79],[56,81],[60,82],[64,81],[68,79],[72,76],[50,82],[55,84],[60,85],[65,84],[70,82],[46,72],[74,72]])g+=`<circle cx="${x}" cy="${y}" r=".75" fill="${hd}" opacity=".65"/>`;
+ // 目
+ const EY=h.eye,eye=(x,f)=>{const pu=(rx,ry,cy)=>`<ellipse cx="${x}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${ec}"/><ellipse cx="${x}" cy="${cy+1.4}" rx="${rx*.58}" ry="${ry*.58}" fill="${shade(ec,-.55)}"/><circle cx="${x-1.5}" cy="${cy-2.4}" r="${rx*.42}" fill="#fff"/><circle cx="${x+1.6}" cy="${cy+2.6}" r=".9" fill="#fff"/>`;
+  if(EY===0)return pu(4.4,5.8,61);
+  if(EY===1)return pu(5,6.6,61)+`<path d="M${x-5.6} 57Q${x} 51.6 ${x+5.6} 57" stroke="${ln}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x+f*5.2} 56.2l${f*2.6}-2.4M${x+f*3.4} 54.2l${f*1.4}-2.6" stroke="${ln}" stroke-width="1.4" stroke-linecap="round"/>`;
+  if(EY===2)return pu(4.3,5.4,61.6)+`<path d="M${x-f*5} 55.6Q${x} 54.6 ${x+f*5.6} 58.4" stroke="${ln}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  if(EY===3)return pu(4,5,61.2)+`<path d="M${x-f*5} 58.2Q${x} 54.6 ${x+f*5.6} 54.6" stroke="${ln}" stroke-width="1.9" fill="none" stroke-linecap="round"/>`;
+  if(EY===4)return`<path d="M${x-5} 62.5Q${x} 56.5 ${x+5} 62.5" stroke="${ln}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  if(EY===5)return`<path d="M${x-4.4} 60.4H${x+4.4}Q${x+4.4} 66.6 ${x} 66.6Q${x-4.4} 66.6 ${x-4.4} 60.4Z" fill="${ec}"/><circle cx="${x}" cy="62.6" r="1.8" fill="${shade(ec,-.55)}"/><path d="M${x-5.4} 60.4H${x+5.4}" stroke="${ln}" stroke-width="2" stroke-linecap="round"/>`;
+  return`<circle cx="${x}" cy="61" r="2.6" fill="${shade(ec,-.5)}"/><circle cx="${x-.8}" cy="60.2" r=".8" fill="#fff"/>`};
+ g+=eye(46.5,-1)+eye(73.5,1);
+ if(h.cheek)g+=`<ellipse cx="38.5" cy="70" rx="5" ry="3" fill="#ff7f99" opacity=".42"/><ellipse cx="81.5" cy="70" rx="5" ry="3" fill="#ff7f99" opacity=".42"/>`;
+ // 口
+ const MO=h.mouth;
+ g+=[`<path d="M56.5 71Q60 75 63.5 71" stroke="${ln}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  `<path d="M57.2 72Q60 73.6 62.8 72" stroke="${ln}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`,
+  `<path d="M54.5 70H65.5Q65 78.5 60 78.5Q55 78.5 54.5 70Z" fill="#8c2f3a" ${sw1}/><path d="M56.6 76Q60 73.6 63.4 76Q62 78.2 60 78.2Q58 78.2 56.6 76Z" fill="#f08a96"/>`,
+  `<path d="M56.5 73.6Q60 69.6 63.5 73.6" stroke="${ln}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  `<ellipse cx="60" cy="72.6" rx="2.2" ry="2.8" fill="#8c2f3a" ${sw1}/>`,
+  `<path d="M56.5 71Q60 74.6 63.5 71" stroke="${ln}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M59.2 73.2Q61.2 73.4 62.4 72.4Q62.6 76.2 60.6 76.2Q59 76 59.2 73.2Z" fill="#f08a96" ${sw1}/>`,
+  `<path d="M54.6 70.4Q57.3 74.4 60 71.2Q62.7 74.4 65.4 70.4" stroke="${ln}" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`][MO];
+ // 眉
+ const BR=h.brow,bw=[2,3.4,1.1,1.9,2.2,0][BR],bcol=shade(hc,-.35),brow=(f)=>{const x=60+f*13.5,o=x+f*5,i=x-f*5;
+  if(BR===5)return`<ellipse cx="${x-f*1}" cy="49" rx="2.6" ry="1.6" fill="${bcol}"/>`;
+  if(BR===3)return`<path d="M${o} 52Q${x} 49 ${i} 47.4" stroke="${bcol}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+  if(BR===4)return`<path d="M${o} 47.2Q${x} 48 ${i} 51.4" stroke="${bcol}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`;
+  return`<path d="M${o} 50.6Q${x} 47.6 ${i} 50" stroke="${bcol}" stroke-width="${bw}" fill="none" stroke-linecap="round"/>`};
+ const browTop=h.hair===2||h.hair===7?'':brow(1)+brow(-1);
+ // ---- 前髪 ----
+ const FR=[
+  `M25 52Q23 15 60 15Q97 15 95 52Q93 40 86 36Q60 40 34 36Q27 40 25 52Z`,
+  `M24 58Q20 14 60 14Q100 14 96 58Q93 42 85 35L79 45L73 32L66 43L59 30L52 43L45 32L38 45Q28 45 24 58Z`,
+  `M22 64Q18 12 60 12Q102 12 98 64H94Q93 52 88 49Q60 56 32 49Q27 52 26 64Z`,
+  `M24 58Q20 14 60 14Q100 14 96 58Q95 47 88 45Q64 49 44 27Q39 30 33 33Q26 42 24 58Z`,
+  `M24 60Q20 14 60 14Q100 14 96 60Q94 46 86 42Q71 40 61.5 27H58.5Q49 40 34 42Q26 46 24 60Z`,
+  `M25 48Q22 14 60 14Q98 14 95 48Q92 34 84 30Q60 25 36 30Q28 34 25 48Z`,
+  `M27 50Q26 20 60 20Q94 20 93 50Q90 36 80 33Q60 29 40 33Q30 36 27 50Z`,
+  `M24 64Q20 13 60 13Q100 13 96 64H92L91.4 45H28.6L28 64Z`,
+  `M23 62Q19 13 60 13Q101 13 97 62H93Q92 46 84 40Q62 46 40 34Q36 42 30 46Q26 52 27 62Z`,
+  `M24 60Q20 13 60 13Q100 13 96 60Q94 46 86 42Q71 40 61.5 28H58.5Q49 40 34 42Q26 46 24 60Z`,
+  `M24 58Q20 14 60 14Q100 14 96 58Q92 44 84 38Q64 44 42 32Q38 40 32 44Q27 50 24 58Z`,
+  `M24 60Q20 13 60 13Q100 13 96 60Q93 46 86 41L80 46L74 41L67 46L60 41L53 46L46 41L40 46L34 41Q26 46 24 60Z`,
+  `M24 60Q20 14 60 14Q100 14 96 60Q94 46 86 42Q71 40 61.5 28H58.5Q49 40 34 42Q26 46 24 60Z`,
+  `M23 60Q19 12 60 12Q101 12 97 60Q94 44 87 37L82 50L76 33L69 46L61 30L54 46L46 33L40 49L33 38Q26 46 23 60Z`,
+  `M23 60Q19 12 60 12Q101 12 97 60Q93 50 90 46Q86 52 80 44Q74 50 68 42Q62 48 56 42Q50 50 44 44Q38 52 32 46Q27 50 23 60Z`][h.hair];
+ const hairBeforeBrow=h.hair===2||h.hair===7;
+ if(!hairBeforeBrow)g+=browTop;
+ g+=`<path d="${FR}" fill="${hc}" ${sw} ${h.hair===6?'opacity=".72"':''}/>`;
+ if(h.hair===3)g+=`<path d="M41 16Q42 22 44 27" stroke="${hd}" stroke-width="1.4" fill="none"/>`;
+ if(h.hair===4||h.hair===9||h.hair===12)g+=`<path d="M60 15V27.5" stroke="${hd}" stroke-width="1.4"/>`;
+ if(h.hair===5)g+=`<path d="M44 29Q50 21 60 19M54 28Q60 21 70 20M66 28Q72 22 80 24" stroke="${hd}" stroke-width="1.2" fill="none" stroke-linecap="round"/>`;
+ if(h.hair===8||h.hair===9){const lk=`<path d="M24 52Q20 ${h.hair===9?85:76} 27 ${h.hair===9?104:84}L34 ${h.hair===9?101:81}Q29 ${h.hair===9?80:70} 31 52Z" fill="${hc}" ${sw}/>`;g+=lk+mir(lk)}
+ if(h.hair===7){const lk=`<path d="M24 50L22 84H31L29 50Z" fill="${hc}" ${sw}/>`;g+=lk+mir(lk)}
+ if(h.hair===14){const lk=`<path d="M24 52Q16 66 24 76Q18 88 28 98L34 94Q28 86 32 76Q26 66 31 54Z" fill="${hc}" ${sw}/>`;g+=lk+mir(lk)}
+ if(h.hair!==6)g+=`<path d="M38 ${h.hair===5?26:27}Q49 19 62 ${h.hair===5?19:20}" stroke="${hl}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".5"/>`;
+ if(hairBeforeBrow)g+=brow(1)+brow(-1);
+ if(acc('ヘアピン'))g+=`<path d="M${h.hair===3?72:74} 40L${h.hair===3?82:84} 36" stroke="${ac}" stroke-width="2.4" stroke-linecap="round"/><path d="M${h.hair===3?73:75} 43L${h.hair===3?83:85} 39" stroke="${ac}" stroke-width="2.4" stroke-linecap="round"/>`;
+ // メガネ
+ const GL=h.glass;
+ if(GL===1)g+=`<g fill="#ffffff26" stroke="${ln}" stroke-width="1.8"><circle cx="46.5" cy="61" r="8.4"/><circle cx="73.5" cy="61" r="8.4"/><path d="M55 60.5h10M38.1 59.5l-10-2M81.9 59.5l10-2" fill="none"/></g>`;
+ if(GL===2)g+=`<g fill="#ffffff26" stroke="${ln}" stroke-width="1.8"><rect x="37" y="55" width="19" height="12.5" rx="2.5"/><rect x="64" y="55" width="19" height="12.5" rx="2.5"/><path d="M56 59.5h8M37 58l-9-1.6M83 58l9-1.6" fill="none"/></g>`;
+ if(GL===3)g+=`<g stroke="${ln}" stroke-width="1.6"><path d="M36.5 55H56.5Q56.5 68 46.5 68Q36.5 68 36.5 55Z" fill="#1d1d22"/><path d="M63.5 55H83.5Q83.5 68 73.5 68Q63.5 68 63.5 55Z" fill="#1d1d22"/><path d="M56.5 57H63.5M36.5 56L28 55M83.5 56L92 55" fill="none"/></g><path d="M40 58L44 58M67 58L71 58" stroke="#fff" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>`;
+ // 帽子
+ const HT=h.hat;
+ if(HT===1)g+=`<path d="M23 44Q22 10 60 10Q98 10 97 44Q60 36 23 44Z" fill="${ac}" ${sw}/><path d="M60 40Q86 38 108 46Q100 50 92 46Q76 42 60 44Z" fill="${ad}" ${sw}/><circle cx="60" cy="11" r="2.4" fill="${ad}" ${sw1}/><path d="M60 12V40" stroke="${ad}" stroke-width="1"/>`;
+ if(HT===2)g+=`<path d="M23 46Q20 6 60 6Q100 6 97 46Z" fill="${ac}" ${sw}/><rect x="21" y="38" width="78" height="10" rx="5" fill="${ad}" ${sw}/>${[30,38,46,54,62,70,78,86].map(x=>`<path d="M${x} 39V47" stroke="${ac}" stroke-width="1"/>`).join('')}<circle cx="60" cy="5" r="5" fill="${ad}" ${sw1}/>`;
+ if(HT===3)g+=`<path d="M22 36Q24 10 62 10Q96 12 98 30Q96 40 60 38Q30 40 22 36Z" fill="${ac}" ${sw}/><path d="M62 10L63 5" stroke="${ln}" stroke-width="2" stroke-linecap="round"/>`;
+ if(HT===4)g+=`<path d="M14 40Q60 30 106 40Q104 46 60 42Q16 46 14 40Z" fill="${ad}" ${sw}/><path d="M32 38Q32 12 60 12Q88 12 88 38Q60 34 32 38Z" fill="${ac}" ${sw}/><path d="M32 33Q60 29 88 33V38Q60 34 32 38Z" fill="${ln}" opacity=".7"/><path d="M50 14Q60 20 70 14" stroke="${ad}" stroke-width="1.6" fill="none"/>`;
+ const VB={full:'0 0 120 150',head:'14 2 92 100',bust:'14 0 92 92',face:'30 40 60 42',body:'20 78 80 52',legs:'28 104 64 44'}[mode||'full'];
+ return mode&&mode!=='full'?`<svg viewBox="${VB}" width="100%" height="100%" aria-hidden="true">${g}</svg>`:`<svg class="av" viewBox="${VB}" aria-hidden="true">${g}</svg>`;
+}
+let hero=Object.assign({},HERO_M,{acc:[]}),mkCat='basic';
+const MK={face:'輪郭',hair:'髪型',eye:'目',brow:'眉',mouth:'口',fhair:'ひげ',cheek:'チーク',top:'トップス',inner:'インナー',bottom:'ボトムス',shoes:'靴',glass:'メガネ',hat:'帽子',neck:'首元',skin:'肌の色',hc:'髪の色',ec:'瞳の色',tc:'トップスの色',bc:'ボトムスの色',ac:'小物の色'};
+const pAge=()=>G?age():hero.age;
+const chx=i=>i===0&&G?`${G.hero.age}歳。会社を辞め、貯金${yen(G.self)}を元手に独立した。肩書きはまだ「個人事業主」。毎月の生活費も、この事業から捻出しなければならない。`:CH[i].x;
+
+// ---- タイトル ----
+function cityScene(withHero){
+ let far='',mid='',near='',x=-20;
+ for(let k=0;x<1240;k++){const w=50+(k*37)%60,h=220+(k*73)%200;far+=`<rect x="${x}" y="${600-h}" width="${w}" height="${h}" rx="2"/>`;x+=w+8}
+ x=-40;for(let k=0;x<1260;k++){const w=70+(k*53)%70,h=140+(k*91)%220;if(x>470&&x<690){x+=40;continue}mid+=`<g><rect x="${x}" y="${600-h}" width="${w}" height="${h}" fill="url(#gl${k%2})"/>`;for(let wx=x+8;wx<x+w-6;wx+=12)mid+=`<rect x="${wx}" y="${608-h}" width="4" height="${h-16}" fill="#fff" opacity=".35"/>`;mid+='</g>';x+=w+14}
+ x=-30;for(let k=0;x<1240;k++){const w=90+(k*29)%60,h=60+(k*41)%60;if(x>430&&x<730){x+=60;continue}near+=`<rect x="${x}" y="${600-h}" width="${w}" height="${h}" rx="4" fill="${k%2?'#ffffff':'#eef3f8'}"/><rect x="${x}" y="${600-h}" width="${w}" height="8" fill="#d9e3ee"/>`;for(let wx=x+10;wx<x+w-14;wx+=20)near+=`<rect x="${wx}" y="${615-h}" width="12" height="14" rx="2" fill="#bcdcf5"/>`;x+=w+12}
+ let trees='';for(let k=0;k<22;k++){const tx=k*58+10;if(tx>470&&tx<730)continue;trees+=`<circle cx="${tx}" cy="590" r="${18+(k%3)*4}" fill="${k%2?'#5bbf7a':'#4aa96a'}"/>`}
+ const clouds=[[0,120,1],[-20,210,.7],[0,80,.85]].map(([d,y,s],k)=>`<g class="cloud" style="animation-duration:${70+k*25}s;animation-delay:${-k*30}s"><g transform="translate(0 ${y}) scale(${s})" fill="#fff" opacity=".95"><ellipse cx="60" cy="30" rx="60" ry="22"/><ellipse cx="100" cy="18" rx="40" ry="26"/><ellipse cx="140" cy="32" rx="46" ry="18"/></g></g>`).join('');
+ const hv=withHero?`<g class="bob"><svg x="505" y="388" width="190" height="238" viewBox="0 0 120 150">${avatar(withHero).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg></g>`:'';
+ return`<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc7ff"/><stop offset=".7" stop-color="#d4eeff"/><stop offset="1" stop-color="#eef8ff"/></linearGradient><radialGradient id="sun"><stop offset="0" stop-color="#fffbe6"/><stop offset=".35" stop-color="#fff3b8" stop-opacity=".9"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient><linearGradient id="gl0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd0f5"/><stop offset="1" stop-color="#5fa8e0"/></linearGradient><linearGradient id="gl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe6f8"/><stop offset="1" stop-color="#8fbde3"/></linearGradient></defs>
+ <rect width="1200" height="800" fill="url(#sky)"/><circle cx="960" cy="150" r="170" fill="url(#sun)"/><circle cx="960" cy="150" r="38" fill="#fffdf2"/>${clouds}
+ <g fill="#c4def2">${far}</g>${mid}${near}${trees}<rect y="600" width="1200" height="200" fill="#e9eef3"/><path d="M0 600H1200" stroke="#cfd8e2" stroke-width="3"/>${[...Array(12)].map((_,k)=>`<path d="M${k*110-60} 800L${400+k*36} 600" stroke="#d7dee6" stroke-width="2"/>`).join('')}${hv}</svg>`;
+}
+function showTitle(){
+ $('#app').hidden=true;$('#op').hidden=true;$('#setup').hidden=true;$('#openv').hidden=true;modalOff();
+ const sv=saveInfo(),T=$('#title');T.hidden=false;
+ T.innerHTML=`<div class="scene">${cityScene(sv?sv.hero:hero)}</div>
+ <div class="logo fadein"><span class="eyebrow">STARTUP STORY</span><h1>起業ストーリー</h1><svg class="arrow" viewBox="0 0 520 44" aria-hidden="true"><path d="M12 36L140 26L220 31L360 14L470 8" stroke="#2b59ff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M452 -2L486 6L462 30" stroke="#2b59ff" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tagline">ゼロから、世界企業へ。</div></div>
+ <div class="menu fadein" style="animation-delay:.4s">
+  ${sv?`<button class="btn pri" id="tCont"><span class="av">${avatar(sv.hero,1)}</span><span class="t">つづきから<small>${esc(sv.name)}｜${sv.t}</small></span><span class="ar">›</span></button>`:''}
+  <button class="btn ${sv?'':'pri'}" id="tNew"><span class="t">はじめから${sv?'<small>新しい物語を始める</small>':''}</span><span class="ar">›</span></button>
+  ${sv?'':`<button class="btn" id="tCode"><span class="t">つづきから<small>ほかの端末のデータを引き継ぐ</small></span><span class="ar">›</span></button>`}<button class="btn" id="tRec"><span class="t">これまでの記録</span><span class="ar">›</span></button><button class="btn" id="tHow"><span class="t">あそびかた</span><span class="ar">›</span></button>
+  ${sv?'<button class="linkb" id="tCode2">ほかの端末のデータを引き継ぐ</button>':''}<div class="foot">${fbState==='ok'?'進行状況は自動でクラウドに保存されます':LS_OK?'進行状況はこのブラウザに自動保存されます':'この画面では自動保存が使えません'}<br>登場する人物・企業・出来事はすべて架空です</div></div>`;
+ $('#tNew').onclick=()=>{if(sv){modalOn(`<div class="band dark"><div class="lb">確認</div><h2>新しい物語を始めますか？</h2></div><div class="body"><p>「${esc(sv.name)}」のセーブデータは上書きされます。</p><div class="choices"><button class="btn pri wide" id="mY">はじめから</button><button class="btn wide" id="mN">やめる</button></div></div>`);$('#mY').onclick=()=>{modalOff();setup(0)};$('#mN').onclick=modalOff}else setup(0)};
+ if(sv)$('#tCont').onclick=()=>{if(load()){T.hidden=true;enterGame()}};
+ $('#tHow').onclick=howto;if($('#tCode'))$('#tCode').onclick=transferSheet;if($('#tCode2'))$('#tCode2').onclick=transferSheet;$('#tRec').onclick=showRecords;
+}
+function howto(){modalOn(`<div class="band"><div class="lb">あそびかた</div><h2>あなたは独立したばかりの起業家</h2></div><div class="body"><ul class="list">
+ <li><b class="n" style="color:var(--ac2)">01</b><span>「翌月へ」で1か月が進みます。事業ごとに価格・品質・人員・給与・広告を決めて営業します。</span></li>
+ <li><b class="n" style="color:var(--ac2)">02</b><span>年商・従業員・資本金などの条件を満たすと次の章へ。新しい事業が解放されます。全9章、宇宙まで行けます。その先も続きます。</span></li>
+ <li><b class="n" style="color:var(--ac2)">03</b><span>ときどき「出来事」が起こり、決断を迫られます。家族や健康の問題も起こります。</span></li>
+ <li><b class="n" style="color:var(--ac2)">04</b><span>現金が尽きると黒字でも終わり。法人税・所得税は3月決算の2か月後、5月に納付。3年目からは消費税もかかります。</span></li>
+ <li><b class="n" style="color:var(--ac2)">05</b><span>現金が足りなくなっても、つなぎ融資・納税猶予・事業売却などで立て直すチャンスがあります。</span></li><li><b class="n" style="color:var(--ac2)">06</b><span>社長の体力にも注意。働きすぎると倒れます。60歳からは引退してエンディングを迎えられます。</span></li></ul>
+ <button class="btn ink wide" id="mOk" style="margin-top:14px">わかった</button></div>`);$('#mOk').onclick=modalOff}
+
+// ---- セットアップ（主人公→プロローグ→屋号→事業→資金） ----
+function opening(){
+ const a=hero.age,sv=savingsOf(a),PRO=[[`${START.y}年4月。`],[`${a}歳。`,a<=23?'新卒で入った会社を、1年で辞めた。':`会社員${a-22}年目。`],['口座の残高は、',`<b>${yen(sv)}</b>。`],['退職届を出した帰り道、','見上げた空は、やけに青かった。'],['――自分の力で、','生きてみたい。']];
+ $('#setup').hidden=true;const O=$('#op');O.hidden=false;opStep=0;
+ const show=()=>{O.innerHTML=`<div class="lines" aria-live="polite">${PRO[opStep].map((l,k)=>`<p class="fadein" style="animation-delay:${k*.55}s">${l}</p>`).join('')}</div><div class="tap fadein" style="animation-delay:1.1s">タップして進む</div>`};
+ show();O.onclick=()=>{opStep++;if(opStep>=PRO.length){O.onclick=null;O.hidden=true;setup(1)}else show()};
+}
+function setup(step,still){
+ $('#title').hidden=true;const P=$('#setup');P.hidden=false;P.scrollTop=0;
+ const steps=`<div class="steps">${[0,1,2,3].map(k=>`<i class="${k<=step?'on':''}"></i>`).join('')}</div>`;
+ const dock=(back,label)=>`<div class="dock"><div class="in">${back?'<button class="btn" id="sBack">もどる</button>':''}<button class="btn pri" id="sGo">${label}</button></div></div>`;
+ if(step===0){
+  hero=normH(hero);
+  const CATS=[['basic','基本'],['face','顔'],['hair','髪'],['wear','服'],['item','小物']];
+  const thumbs=(k,mode,note)=>`<div class="opt"><div class="lb">${MK[k]}${note?`<span>${note}</span>`:''}</div><div class="tg3">${PARTS[k].map((n,i)=>`<button class="th" data-hk="${k}" data-hv="${i}" aria-pressed="${hero[k]===i}"><span class="tv">${avatar(Object.assign({},hero,{[k]:i},k==='inner'&&!OPEN_TOP.includes(hero.top)?{top:0}:{},k==='glass'||k==='eye'||k==='brow'?{hat:0}:{}),mode)}</span><span class="tn">${n}</span></button>`).join('')}</div></div>`;
+  const sw=(k,arr,names)=>`<div class="opt"><div class="lb">${MK[k]}<span id="swn-${k}">${names[hero[k]]}</span></div><div class="sw">${arr.map((c,i)=>`<button data-hk="${k}" data-hv="${i}" style="background:${c}" aria-label="${names[i]}" aria-pressed="${hero[k]===i}"></button>`).join('')}</div></div>`;
+  const body={
+   basic:`<div class="opt"><div class="lb">性別<span>髪型や服のおすすめが切り替わります</span></div><div class="pills">${[['m','男性'],['f','女性']].map(([v,l])=>`<button data-sex="${v}" aria-pressed="${hero.sex===v}">${l}</button>`).join('')}</div></div>
+    <div class="opt"><div class="lb"><label for="hn">名前</label></div><input class="tin" id="hn" maxlength="10" value="${esc(hero.name)}"></div>
+    <div class="opt"><div class="lb"><label for="hage">年齢</label><span id="ageo">${hero.age}歳</span></div><input type="range" id="hage" min="22" max="50" step="1" value="${hero.age}"></div>
+    ${sw('skin',SK,SKN)}`,
+   face:thumbs('face','head')+thumbs('eye','face')+sw('ec',EC,ECN)+thumbs('brow','face')+thumbs('mouth','face')+thumbs('fhair','face')+thumbs('cheek','face'),
+   hair:thumbs('hair','bust')+sw('hc',HC,HCN),
+   wear:thumbs('top','body')+sw('tc',CP,CPN)+thumbs('inner','body','スーツ・ジャケット・カーディガンの内側に見えます')+thumbs('bottom','legs')+sw('bc',CP,CPN)+thumbs('shoes','legs'),
+   item:thumbs('glass','face')+thumbs('hat','bust')+thumbs('neck','body')+`<div class="opt"><div class="lb">アクセサリー<span>いくつでも選べます</span></div><div class="tg3">${PARTS.acc.map(n=>`<button class="th" data-acc="${n}" aria-pressed="${hero.acc.includes(n)}"><span class="tv">${avatar(Object.assign({},hero,{acc:[n]}),['ピアス','ヘアピン'].includes(n)?'bust':n==='腕時計'?'body':'body')}</span><span class="tn">${n}</span></button>`).join('')}</div></div>`+sw('ac',CP,CPN).replace(MK.ac,'小物の色')};
+  P.innerHTML=`<div class="in ${still?'':'slide'}">${steps}<div class="kick">STEP 1／4</div><div class="h1">主人公をつくろう</div><p class="lead">この物語の主人公、あなた自身です。独立時の元手は、年齢にかかわらず300万円です。</p>
+  <div class="maker"><div class="stage" id="stg"></div><div><div class="cats" role="tablist">${CATS.map(([k,n])=>`<button role="tab" data-cat="${k}" aria-selected="${mkCat===k}">${n}</button>`).join('')}</div><div class="opts">${body[mkCat]}</div><button class="btn wide" id="mkRnd" style="margin-top:12px">おまかせでつくる</button></div></div></div>${dock(0,'この主人公で始める')}`;
+  const pv=()=>{$('#stg').innerHTML=`<div class="plate"><b>${esc(hero.name||'名無し')}</b>${hero.age}歳</div>${avatar(hero)}`};pv();
+  const re=()=>{const y=P.scrollTop;setup(0,1);P.scrollTop=y};
+  P.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{mkCat=b.dataset.cat;re()});
+  P.querySelectorAll('[data-hk]').forEach(b=>b.onclick=()=>{hero[b.dataset.hk]=+b.dataset.hv;re()});
+  P.querySelectorAll('[data-acc]').forEach(b=>b.onclick=()=>{const n=b.dataset.acc;hero.acc=hero.acc.includes(n)?hero.acc.filter(x=>x!==n):hero.acc.concat(n);re()});
+  P.querySelectorAll('[data-sex]').forEach(b=>b.onclick=()=>{const keep={name:hero.name,age:hero.age,skin:hero.skin};const wasDefault=['佐藤 健','佐藤 葵'].includes(hero.name);const d=Object.assign({},b.dataset.sex==='f'?HERO_F:HERO_M);hero=Object.assign(d,keep,wasDefault?{name:d.name}:{});hero.acc=[...d.acc];re()});
+  $('#mkRnd').onclick=()=>{const r=n=>Math.floor(Math.random()*n);['face','hair','eye','brow','mouth','top','inner','bottom','shoes','neck'].forEach(k=>hero[k]=r(PARTS[k].length));hero.hc=r(HC.length);hero.ec=r(EC.length);hero.tc=r(CP.length);hero.bc=r(CP.length);hero.ac=r(CP.length);hero.glass=Math.random()<.3?r(4):0;hero.hat=Math.random()<.2?r(5):0;hero.fhair=hero.sex==='m'&&Math.random()<.25?r(4):0;hero.acc=PARTS.acc.filter(()=>Math.random()<.18);re()};
+  const hn=$('#hn');if(hn){hn.oninput=e=>{hero.name=e.target.value.slice(0,10);pv()};$('#hage').oninput=e=>{hero.age=+e.target.value;$('#ageo').textContent=`${hero.age}歳`;pv()}}
+  $('#sGo').onclick=()=>{hero.name=(hero.name||'').trim()||(hero.sex==='m'?'佐藤 健':'佐藤 葵');opening()};return}
+ if(step===1){P.innerHTML=`<div class="in slide">${steps}<div class="kick">STEP 2／4</div><div class="h1">屋号を決めよう</div><p class="lead">事業の名前です。法人化すると「株式会社〇〇」になります。</p>
+  <input class="tin" id="nm" maxlength="12" value="${esc(nameIn)}" aria-label="屋号">
+  <div class="chips">${['あおば商店','ミライワークス','ひだまり屋','ネクストステップ','つばさ企画'].map(n=>`<button class="chip" data-nm="${n}">${n}</button>`).join('')}</div></div>${dock(0,'次へ')}`;
+  P.querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{$('#nm').value=b.dataset.nm});
+  $('#sGo').onclick=()=>{nameIn=($('#nm').value.trim()||'あおば商店').slice(0,12);setup(2)};return}
+ const T0=TL.filter(a=>a[2]===0).map(a=>TY[a[0]]),sv=savingsOf(hero.age);
+ if(step===2){P.innerHTML=`<div class="in slide">${steps}<div class="kick">STEP 3／4</div><div class="h1">最初の事業を選ぼう</div><p class="lead">元手は${yen(sv)}。あとから別の事業も始められます。</p>
+  <div class="picklist">${T0.map(T=>{const c=T.setup+T.dep,fx=T.rent+T.fix+Math.max(0,T.staff-1)*T.wage;return`<button class="pcard" data-pk="${T.k}" aria-pressed="${pickT===T.k}"><div style="display:flex;gap:12px;align-items:center">${badge(T.k,1)}<div><h3>${T.n}</h3><div class="diff" aria-label="難易度${DIFF[T.k]}">${[1,2,3,4,5].map(i=>`<i class="${i<=DIFF[T.k]?'on':''}"></i>`).join('')}</div></div></div><p>${T.desc}</p><div class="facts"><span>初期費用</span><b class="n">${yen(c)}</b><span>毎月の固定費</span><b class="n">${yen(fx)}</b><span>タイプ</span><b>${T.model==='stock'?'積み上げ型':'都度販売型'}</b></div></button>`}).join('')}</div></div>${dock(1,'この事業に決める')}`;
+  P.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{pickT=b.dataset.pk;P.querySelectorAll('[data-pk]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  
+  $('#sBack').onclick=()=>setup(1);$('#sGo').onclick=()=>setup(3);return}
+ const T=TY[pickT],c=T.setup+T.dep,opts=[[0,'借りない','自己資金だけで始める'],[sv,`${yen(sv)}を借りる`,`月々の返済 約${yen(sv/84)}`],[sv*2,`${yen(sv*2)}を借りる`,`月々の返済 約${yen(sv*2/84)}`]];
+ if(sv+opts[pickL][0]-c<0)pickL=sv*2+sv-c>=0?2:0;
+ P.innerHTML=`<div class="in slide">${steps}<div class="kick">STEP 4／4</div><div class="h1">資金計画を立てよう</div><p class="lead">日本政策金融公庫の創業融資（年2.1%・7年返済）は、自己資金の2倍まで借りられます。毎月25万円の生活費も事業から出ていきます。</p>
+ <div class="card" style="display:flex;gap:12px;align-items:center">${badge(T.k,1)}<div><b style="font-size:18px">${T.n}</b><div class="hint" style="margin:0">初期費用 ${yen(c)}・自己資金 ${yen(sv)}</div></div></div>
+ <div class="loans">${opts.map(([v,l,s],k)=>{const left=sv+v-c;return`<button class="lcard" data-ln="${k}" aria-pressed="${pickL===k}" ${left<0?'disabled':''}><b>${l}</b><span class="n ${left<50e4?'dn':''}">${left<0?'資金不足':yen(left)}</span><span>${s}</span></button>`}).join('')}</div>
+ <p class="hint">右の金額は開業直後の手元資金です。少なすぎると、最初の赤字で資金が尽きます。</p></div>${dock(1,'開業する')}`;
+ P.querySelectorAll('[data-ln]').forEach(b=>b.onclick=()=>{pickL=+b.dataset.ln;P.querySelectorAll('[data-ln]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('#sBack').onclick=()=>setup(2);
+ $('#sGo').onclick=()=>{if(sv+opts[pickL][0]-c<0)return;init(nameIn,pickT,opts[pickL][0],Object.assign({},hero));sel=0;tab='home';rep=null;save();P.hidden=true;const S=$('#openv');S.hidden=false;S.innerHTML=`<div class="sign flip"><b>OPEN</b><span>${esc(G.name)}</span></div><p class="fadein" style="animation-delay:.7s">${yen(G.cash)}からの、はじまり。</p>`;const go=()=>{if(S.hidden)return;S.hidden=true;enterGame();chapterIntro()};setTimeout(go,2000);S.onclick=go};
+}
+function chapterIntro(){modalOn(`<div class="band"><div class="grab"></div><div class="lb">第1章</div><h2>${CH[0].t}</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p>${chx(0)}</p><p class="hint">まずは「翌月へ」で1か月営業してみましょう。価格や広告費は「事業」タブで変えられます。</p><button class="btn pri wide" id="mOk">営業を始める</button></div>`);$('#mOk').onclick=modalOff}
+function enterGame(){$('#title').hidden=true;$('#app').hidden=false;try{const s=JSON.parse(localStorage.getItem('biz-story-ui')||'{}');if(s.tab)tab=s.tab;if(s.bview)bview=s.bview}catch(e){}render();if(G.crisis)showCrisis();else if(G.ev)showEv()}
+
+// ---- 街並み ----
+function skyline(){
+ const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ const W=800,H=290,gy=256,us=G.units,n=us.length,bw=Math.min(100,Math.max(24,500/Math.max(1,n)-8));
+ let far='';for(let k=0;k<12+G.ch*3;k++){const x=(k*97)%W-20,h=40+((k*53)%(50+G.ch*22));far+=`<rect x="${x}" y="${gy-h}" width="${30+(k*17)%34}" height="${h}" rx="2"/>`}
+ const tot=n*(bw+8)-8,x0=200+Math.max(0,(500-tot)/2);
+ const b=us.map((u,k)=>{const T=TY[u.t],h=Math.min(196,48+28*Math.log2(1+u.lv)+T.ch*7),x=x0+k*(bw+8),y=gy-h;let win='';for(let wy=y+14;wy<gy-12;wy+=13)for(let wx=x+7;wx<x+bw-9;wx+=11)win+=`<rect x="${wx}" y="${wy}" width="5" height="7" rx="1" fill="${dark?'#ffe7a3':'#fff'}" opacity="${dark?(((wx*3+wy)%7)<3?.9:.15):.55}"/>`;
+  return`<g class="grow" style="animation-delay:${k*.05}s"><rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${T.c}"/><rect x="${x+bw-7}" y="${y}" width="7" height="${h}" fill="#000" opacity=".15"/>${win}<rect x="${x+bw/2-14}" y="${y-32}" width="28" height="28" rx="8" fill="#fff"/><g transform="translate(${x+bw/2-9} ${y-27}) scale(.75)" fill="none" stroke="${T.c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICO[u.t]}</g>${u.lv>1?`<text x="${x+bw/2}" y="${gy-6}" font-size="11" text-anchor="middle" fill="#fff" font-family="Outfit,sans-serif" font-weight="700">×${u.lv.toLocaleString()}</text>`:''}</g>`}).join('');
+ const av=`<svg x="${x0-84}" y="${gy-88}" width="76" height="95" viewBox="0 0 120 150">${avatar(G.hero).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</svg>`;
+ const sky=dark?['#101a33','#22324f']:['#8fd2ff','#e8f6ff'];
+ return`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="あなたの事業の街並み"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sk)"/><circle cx="${W-150}" cy="62" r="${dark?18:24}" fill="${dark?'#f3f1e6':'#fffbe6'}"/>${dark?'':`<g fill="#fff" opacity=".9"><ellipse cx="160" cy="60" rx="46" ry="14"/><ellipse cx="190" cy="50" rx="30" ry="16"/><ellipse cx="520" cy="90" rx="40" ry="11"/></g>`}${space()}<g fill="${dark?'#2a3a5a':'#c4def2'}">${far}</g><rect x="0" y="${gy}" width="${W}" height="${H-gy}" fill="${dark?'#1a2030':'#dfe6ee'}"/>${b}${av}</svg>`;
+}
+
+function space(){const h=k=>G.units.some(u=>u.t===k);let s='';
+ if(h('sat'))for(let k=0;k<7;k++){const x=80+k*95,y=30+(k*37)%60;s+=`<g transform="translate(${x} ${y})" opacity=".9"><rect x="-3" y="-3" width="6" height="6" fill="#e2e8f0" stroke="#475569"/><rect x="-14" y="-2" width="9" height="4" fill="#6366f1"/><rect x="5" y="-2" width="9" height="4" fill="#6366f1"/></g>`}
+ if(h('moon'))s+=`<g transform="translate(430 52) scale(.6)"><circle r="34" fill="#e5e7eb"/><circle cx="-10" cy="-8" r="6" fill="#cbd5e1"/><circle cx="12" cy="10" r="8" fill="#cbd5e1"/><path d="M-6 -34v-16l12 5-12 5" fill="#2b59ff" stroke="#334155" stroke-width="1.5"/><rect x="2" y="-38" width="12" height="6" rx="2" fill="#fde68a"/></g>`;
+ if(h('rocket'))s+=`<g transform="translate(560 96) rotate(18) scale(.8)"><path d="M0 -70c10 8 14 24 14 44l-4 12h-20l-4-12c0-20 4-36 14-44z" fill="#fff" stroke="#334155" stroke-width="2"/><circle cy="-36" r="5" fill="#93c5fd" stroke="#334155" stroke-width="1.5"/><path d="M-14 -20l-8 14h10M14 -20l8 14h-10" fill="#f97316" stroke="#334155" stroke-width="1.5"/><path d="M-6 -14q6 30 12 0" fill="#fbbf24"/><path d="M-3 -8q3 40 6 0" fill="#fff" opacity=".8"/></g>`;
+ return s}
+// ---- メイン ----
+function fixedOut(){return G.units.reduce((t,u)=>t+(u.last?u.last.fixed+u.last.labor+u.last.ad:0),0)+(G.corp?G.salary*1.15:25e4)+G.loans.reduce((t,l)=>t+l.pr+l.bal*l.rate/12,0)+(dt(G.i).m===5?G.taxPay+(G.ctaxPay||0):0)}
+function heroBlock(){
+ const c=CH[G.ch],nx=CH[G.ch+1],rq=reqs(G.ch+1);
+ const bars=rq.map(([l,v,t,f])=>`<div class="r"><span>${l}</span><span class="n">${f(v)} / ${f(t)}</span><span class="pb ${v>=t?'ok':''}"><span style="width:${cl(v/t*100,0,100)}%"></span></span></div>`).join('');
+ const act=nx&&nx.act&&reqOK(G.ch+1)?`<button class="btn pri wide" data-act="${nx.act}" style="margin-top:10px">${nx.act==='incorp'?'株式会社を設立する（費用25万円）':'東京証券取引所に上場する'}</button>`:'';
+ const goal=nx?`<div class="card goal"><div class="ttl"><span>次の章</span><b>「${nx.t}」への条件</b></div><div class="req">${bars}</div>${act}</div>`:`<div class="card goal"><b>すべての章を達成しました。</b><p class="hint">ここから先は自由に経営を続けよう。</p></div>`;
+ return`<div class="hero"><div class="cap"><div class="no">第${G.ch+1}章</div><div class="tt">${c.t}</div></div><div class="wx">${REG[G.reg].n}</div><div class="fig">${skyline()}</div></div>${goal}`;
+}
+function kpiGrid(){const h=G.hist[G.hist.length-1],pl=h&&h.pl;
+ const k=(l,v,cls,sm)=>`<div class="k"><span>${l}</span><b class="${cls||''}">${v}</b>${sm?`<small>${sm}</small>`:''}</div>`;
+ return`<div class="card"><h3>会社の状況</h3><div class="kgrid">${k('先月の売上',pl?yen(pl.rev):'—')}${k('先月の営業利益',pl?yen(pl.op):'—',pl&&pl.op<0?'dn':'up')}${k('従業員',staff().toLocaleString()+'人','',`${G.units.length}事業`)}${k('借入金',yen(debt()))}${k('あなたの資産',yen(pwealth()),'',G.corp?`持株${(G.own*100).toFixed(1)}%`:'個人事業の純資産')}${k('貸出金利の目安',(G.brate*100).toFixed(2)+'%','',`景気：${REG[G.reg].n}`)}</div></div>`}
+function ceoCard(){const hp=Math.round(G.hp),dis=G.vac||G.hosp||G.i-G.lastVac<6;
+ return`<div class="card ceo"><span class="avb">${avatar(G.hero,1)}</span><div class="who"><b>${G.corp?'代表取締役':'代表'} ${esc(G.hero.name)}</b><span>${age()}歳${G.fam.married?'・既婚':''}${G.fam.kids?`・子ども${G.fam.kids}人`:''}${execN()?`・幹部${execN()}人`:''}</span></div>
+ <div class="hpw"><span>体力</span><span class="pb ${hp<30?'bad':''}"><span style="width:${hp}%"></span></span><b class="n">${G.hosp?'入院中':hp}</b></div>
+ <button class="btn sm wide" data-vac="1" ${dis?'disabled':''}>${G.vac?'来月は休暇を取ります':G.hosp?'入院中':G.i-G.lastVac<6?`休暇はあと${6-(G.i-G.lastVac)}か月後から`:'休暇を取る（体力が大きく回復）'}</button></div>`}
+let allLog=false;
+function rankCard(){const R=ranking(),me=R.findIndex(x=>x.me),lo=Math.max(0,Math.min(me-2,R.length-5)),view=R.slice(lo,lo+5);
+ return`<div class="card"><h3>業界ランキング<small class="hint" style="font-weight:500"> 年商・${R.length}社中</small></h3><ol class="rank">${view.map((x,k)=>`<li class="${x.me?'me':''}"><span class="no">${lo+k+1}</span><span class="nm">${esc(x.n)}</span><b class="n">${yen(x.rv)}</b></li>`).join('')}</ol>${me>0?`<p class="hint">ひとつ上の「${esc(R[me-1].n)}」まで あと${yen(R[me-1].rv-R[me].rv)}</p>`:'<p class="hint">業界トップです！</p>'}</div>`}
+function achCard(){const got=ACH.filter(a=>G.ach&&G.ach[a[0]]!=null).length;return`<details class="card achc"><summary><h3 style="margin:0">実績 <span class="n">${got}/${ACH.length}</span></h3></summary><div class="achg">${ACH.map(([id,n,d])=>{const ok=G.ach&&G.ach[id]!=null;return`<div class="ach ${ok?'ok':''}"><span class="medal">${ok?'★':'？'}</span><b>${ok?n:'？？？'}</b><small>${ok?d+'（'+dl(G.ach[id])+'）':d}</small></div>`}).join('')}</div></details>`}
+function vHome(){const L=G.log.slice(0,allLog?150:5);
+ return`<div class="homegrid"><div>${heroBlock()}${notes()}</div><div>${kpiGrid()}${ceoCard()}${rankCard()}${achCard()}</div></div>
+ <div class="card"><h3>最近の出来事</h3><ul class="tl">${L.map(l=>`<li class="${l.st?'story':''}"><time>${l.t}</time>${esc(l.s)}</li>`).join('')}</ul>${G.log.length>5?`<button class="btn sm wide" data-alllog="1">${allLog?'閉じる':'すべての記録を見る'}</button>`:''}</div>`}
+function unitDetail(u){const T=TY[u.t],r=u.last,ref=T.ref*G.px,base=T.capFix||T.cp*T.staff,adMax=Math.max(30e4,Math.round(T.ref*Math.min(T.mk,base)*.15*u.lv/1e4)*1e4);
+ const step=ref>=1e5?1e4:ref>=1e4?500:ref>=1000?50:ref>=100?10:1,ec=(T.setup*(G.bx||1)+T.dep)*G.px,meter=v=>`<span class="pb"><span style="width:${cl(v,0,100)}%"></span></span>`;
+ const res=r?`<div class="kv"><span>${T.model==='stock'?'契約・在籍数':'販売数・利用数'}</span><b>${Math.round(r.served).toLocaleString()}／上限${Math.round(r.cap).toLocaleString()}</b><span>取りこぼし</span><b class="${r.lost>.12?'dn':''}">${Math.round(r.lost*100)}%</b>${T.staff?`<span>人員の充足率</span><b class="${r.fill<.9?'dn':''}">${Math.round(r.fill*100)}%</b>`:''}<span>売上</span><b>${yen(r.rev)}</b><span>原価</span><b>−${yen(r.cogs)}</b><span>人件費</span><b>−${yen(r.labor)}</b><span>家賃・固定費</span><b>−${yen(r.fixed)}</b><span>広告・営業費</span><b>−${yen(r.ad)}</b><span class="tot">利益（償却前）</span><b class="tot ${r.ebitda<0?'dn':'up'}">${yen(r.ebitda)}</b></div>`:'<p class="hint">まだ実績がありません。</p>';
+ const adv=advice(u);
+ return`<div class="ud slide">
+ <div class="stats"><div class="st"><span>月商</span><b>${r?yen(r.rev):'—'}</b></div><div class="st"><span>利益（償却前）</span><b class="${r&&r.ebitda<0?'dn':'up'}">${r?yen(r.ebitda):'—'}</b></div><div class="st"><span>認知度 ${Math.round(u.aw)}</span>${meter(u.aw)}</div><div class="st"><span>評判 ${Math.round(u.rep)}</span>${meter(u.rep)}</div></div>
+ <div class="advice">${adv.map(x=>`<p>${x}</p>`).join('')}</div>
+ ${(()=>{const mg=mgrOf(u);return`<div class="grp mgline"><span class="rk rk${mg?(mg.sk>=80?'S':mg.sk>=68?'A':mg.sk>=55?'B':mg.sk>=42?'C':'D'):'N'}">${mg?(mg.sk>=80?'S':mg.sk>=68?'A':mg.sk>=55?'B':mg.sk>=42?'C':'D'):'−'}</span><span class="nm"><b>${mg?'責任者 '+esc(mg.name):'責任者がいません'}</b><span>${mg?`能力${mg.sk}・月給${yen(mg.sal)}`:'任命すると評判が上がり、社長の負担が減ります'}</span></span><button class="btn sm" data-goppl="1">${mg?'変更':'任命する'}</button></div>`})()}<div class="grp"><h4>経営方針</h4>${T.el?field('price','販売価格',Math.round(ref*.6/step)*step,Math.round(ref*1.6/step)*step,step,Math.round(u.price/step)*step,yp(u.price))+`<p class="hint">相場 ${yp(ref)}（物価に連動）・${T.model==='stock'?'月額料金':'1件あたり'}</p>`:`<p class="hint">売電価格 ${yp(u.price)}/kWh（固定）</p>`}
+ ${seg('q','品質',['抑える','標準','こだわる'],u.q,'原価 −15%／±0／+20%')}${T.staff?seg('sf','人員体制',['少なめ','標準','手厚く'],u.sf,'人数 −20%／±0／+25%')+seg('pay','給与水準',['相場−10%','相場並み','相場＋15%'],u.pay??1,'高いほど人が集まる'):''}
+ ${T.adK?field('ad','広告・営業費（月）',0,adMax,Math.max(1e4,Math.round(adMax/100/1e4)*1e4),u.ad,yen(u.ad)):''}</div>
+ <div class="grp"><h4>規模を広げる</h4><p class="hint" style="margin:0 0 10px">1${T.u}あたり ${yen(ec)}・人員${T.staff}人・固定費${yen((T.rent+T.fix)*G.px)}/月${u.lv>T.ls*.3?`<br><span class="dn">市場が飽和しつつあります（目安${T.ls}${T.u}）</span>`:''}</p>
+ <div class="g2b">${[1,5,20].map(n=>`<button class="btn sm" data-ex="${n}" ${G.cash<ec*n?'disabled':''}>＋${n}${T.u}　<span class="n" style="font-weight:500">${yen(ec*n)}</span></button>`).join('')}<button class="btn sm" data-sh="1" ${u.lv<2?'disabled':''}>−1${T.u}（縮小）</button></div></div>
+ <details class="grp"><summary>先月の実績（内訳）</summary>${res}</details>
+ <details class="grp"><summary>この事業について・売却</summary><p class="hint" style="margin:0 0 10px">${T.desc}</p><p class="hint" style="margin:0 0 8px">売却価格の目安：${yen(sellPrice(u))}</p><button class="btn sm wide" data-sell="1" style="${confirmSell?'border-color:var(--dn);color:var(--dn)':''}">${confirmSell?'もう一度押すと売却します':'この事業を売却する'}</button></details></div>`}
+function vBiz(){if(sel>=G.units.length)sel=-1;
+ return`<div class="ulist">${G.units.map((x,k)=>{const t=TY[x.t],open=k===sel;return`<div class="urow ${open?'open':''}"><button class="uhd" data-sel="${k}" aria-expanded="${open}">${badge(x.t)}<span class="nm"><b>${t.n}</b><span>${x.lv.toLocaleString()}${t.u}・月商 ${x.last?yen(x.last.rev):'—'}</span></span><span class="pf ${x.last&&x.last.ebitda<0?'dn':'up'}">${x.last?yen(x.last.ebitda):'—'}<small>利益</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>${open?unitDetail(x):''}</div>`}).join('')}</div><button class="btn wide" data-bv="new" style="margin-top:10px">＋ 新しい事業を始める</button>`}
+function render(){
+ if(!G)return;const d=dt(G.i);
+ $('#coName').textContent=(G.corp?'株式会社':'')+G.name;$('#date').textContent=`${d.y}年${d.m}月・${esc(G.hero.name)}（${age()}歳）${G.listed?'・東証上場':''}`;
+ $('#menuB').innerHTML=avatar(G.hero,1);
+ const cb=$('#cashB');cb.textContent=yen(G.cash);cb.className='n'+(G.cash<fixedOut()*2?' dn':'');
+ const nl=G.over?'終了':`${d.m}月の営業へ進む`;$('#fab').innerHTML=`${nl}${G.over?'':svgI(IC.next)}`;$('#nextD').innerHTML=`${G.over?'終了':d.m+'月の営業へ'}${G.over?'':svgI(IC.next)}`;$('#fab').disabled=$('#nextD').disabled=$('#fab3').disabled=$('#nextD3').disabled=!!G.over;
+ $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${svgI(IC[k])}<span>${n}</span></button>`).join('');
+ const sub=tab==='biz'?`<div class="subnav" role="tablist">${[['unit','各事業'],['pf','ポートフォリオ'],['new','新規事業']].map(([k,n])=>`<button data-bv="${k}" aria-selected="${bview===k}">${n}</button>`).join('')}</div>`:'';
+ $('#main').innerHTML=tab==='home'?`<section class="slide">${vHome()}</section>`:notes()+sub+`<section class="sec slide">${tab==='biz'?{pf:vPf,unit:vBiz,new:vNew}[bview]():{off:vOff,fin:vFin,cap:vCap,news:vNews}[tab]()}</section>`;
+ if(tab==='fin')chart();
+}
+function taxPlan(n){const out=[];let tp=G.taxPay,cp=G.ctaxPay||0;const mctax=G.hist.length?(G.hist[G.hist.length-1].pl.ctax||0):0,estTax=Math.max(0,(G.fyPre||0)*(G.corp?.3:.2));
+ for(let k=0;k<n;k++){const m=dt(G.i+k).m;if(m===3)tp+=estTax;cp+=mctax;let a=0;if(m===5){a=tp+cp;tp=0;cp=0}const it=interimDue(m);a+=it.ct+it.it;cp-=it.ct;tp-=it.it;if(Math.abs(a)>1)out.push({k,m,a,kind:m===5?'確定申告':'中間納付'})}return out}
+function notes(){const mf=fixedOut(),a=[];
+ const tps=taxPlan(4).filter(x=>x.a>0);if(tps.length){const x=tps[0];a.push(`<div class="note warn"><span>●</span><span>${x.k===0?'今月':x.k+'か月後'}（${x.m}月）に${x.kind}で税金 <b class="n">${yen(x.a)}</b> の支払い予定です${x.m===5?'（法人税・消費税の確定分。金額は見込み）':''}。現金を残しておきましょう。</span></div>`)}
+ if(G.i<6&&!G.tutOff){const T=['まずは「事業」タブで、販売価格と広告費を確認しましょう。認知度が低いうちは広告がよく効きます。','「翌月へ」で1か月進みます。下の「3か月」ボタンでまとめて進めることもできます（大事な出来事があると止まります）。','人手が足りないと売上を取りこぼします。事業の「給与水準」を上げると人が集まりやすくなります。','財務タブの「資金繰りの見通し」で、この先の現金と税金の支払いを確認できます。','年商1,000万円を超えたら、ホームの「株式会社を設立する」で次の章へ進めます。','本社タブで、オフィスのレイアウトや責任者の採用ができます。責任者を置くと社長の負担が減ります。'];a.push(`<div class="note info tut"><span>💡</span><span>${T[G.i]}</span><button class="x2" data-tutoff="1" aria-label="ヒントを閉じる">✕</button></div>`)}
+ if(G.cash<mf*2)a.push(`<div class="note"><span>●</span><span>資金繰り注意：毎月の固定的な支出は約${yen(mf)}。現金が尽きると黒字でも終わりです。</span></div>`);
+ if(G.hp<30&&!G.hosp)a.push(`<div class="note"><span>●</span><span>社長の体力が限界に近づいています。休暇を取るか、事業を任せられる人を増やしましょう。</span></div>`);
+ if(G.app)a.push(`<div class="note info"><span>●</span><span>${yen(G.app.a)}の融資を審査中です。結果は来月わかります。</span></div>`);
+ if(G.shock)a.push(`<div class="note info"><span>●</span><span>感染症が流行中（あと${G.shock.m}か月）。飲食・ホテルは客足が減り、ECは伸びています。</span></div>`);
+ return a.length?`<div class="notes">${a.join('')}</div>`:''}
+function reportBlock(){if(!rep)return'';const d=rep.dc;return`<div class="report slide"><div><h4>${rep.t}の決算速報</h4><div class="g"><div><span>売上</span><b>${yen(rep.rev)}</b></div><div><span>営業利益</span><b>${rep.op<0?'▼':'▲'} ${yen(Math.abs(rep.op))}</b></div><div><span>現金の増減</span><b>${d>=0?'+':'−'}${yen(Math.abs(d))}</b></div></div></div><button class="x" data-xr="1" aria-label="閉じる">✕</button>${rep.news.length?`<ul>${rep.news.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}</div>`}
+const field=(id,l,mn,mx,st,v,o)=>`<div class="field"><div class="top"><label for="${id}">${l}</label><b id="${id}o">${o}</b></div><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" value="${v}"></div>`;
+const seg=(k,l,opts,v,hint)=>`<div class="field"><div class="top"><span>${l}</span>${hint?`<span class="hint" style="margin:0">${hint}</span>`:''}</div><div class="seg" role="group" aria-label="${l}">${opts.map((o,i)=>`<button data-seg="${k}" data-v="${i}" aria-pressed="${i===v}">${o}</button>`).join('')}</div></div>`;
+function advice(u){const r=u.last,T=TY[u.t],a=[];if(!r)return['まだ営業実績がありません。「翌月へ」で営業を始めましょう。'];
+ if(r.fill<.9&&T.staff)a.push(`人手不足で、必要な人員の${Math.round(r.fill*100)}%しか集まっていません。給与水準を上げると採用しやすくなります。`);
+ if(r.lost>.12)a.push(`需要の${Math.round(r.lost*100)}%を取りこぼしています。人員を手厚くするか${T.u}を増やしましょう。値上げの余地もあります。`);
+ if(r.lost<.02&&T.el&&r.served<r.cap*.6)a.push('処理能力に余裕があります。広告で認知度を上げるか、人員を減らしましょう。');
+ if(u.aw<30&&T.adK)a.push('認知度が低く、存在を知られていません。広告費を増やしましょう。');
+ if(T.el&&u.price<T.ref*G.px*.95)a.push(`相場（${yp(T.ref*G.px)}）より安く、物価上昇で利幅が削られています。`);
+ if((G.ci[T.cat]||1)>1.1)a.push(`原材料の値上がりで原価が${Math.round(((G.ci[T.cat])-1)*100)}%上がっています。価格の見直しを検討しましょう。`);
+ if(u.rep<40)a.push('評判が悪化しています。品質・人員・給与を見直しましょう。');
+ if(r.ebitda<0)a.push('この事業は赤字です。立ち上げ期なら耐えどき、長引くなら撤退も選択肢です。');
+ if(!a.length)a.push('順調です。利益を次の投資に回しましょう。');return a}
+const sellPrice=u=>Math.max(u.last?u.last.ebitda*12*5:0,TY[u.t].setup*u.lv*G.px*.5);
+function bcard(T){const locked=T.ch>G.ch,owned=G.units.some(u=>u.t===T.k),c=(T.setup*(G.bx||1)+T.dep)*G.px,fx=(T.rent+T.fix)*G.px+T.staff*T.wage*G.wg;
+ return`<div class="bcard ${locked?'lock':''}"><div class="hd">${badge(T.k,1)}<div><h3>${T.n}</h3><div class="tags"><span class="tg">${T.model==='stock'?'積み上げ型':'都度販売型'}</span><span class="tg">景気の影響 ${T.beta>=1?'大':T.beta>=.4?'中':'小'}</span>${owned?'<span class="tg">運営中</span>':''}</div></div></div><p>${T.desc}</p><div class="kv"><span>初期費用</span><b>${yen(c)}</b><span>毎月の固定費</span><b>${yen(fx)}</b></div>
+ ${locked?`<p class="hint">第${T.ch+1}章「${CH[T.ch].t}」で解放</p>`:`<button class="btn sm wide ${G.cash>=c?'pri':''}" data-build="${T.k}" ${G.cash<c?'disabled':''}>${G.cash<c?'資金が足りません':owned?'もう1事業として始める':'この事業を始める'}</button>`}</div>`}
+function vNew(){const open=TL.filter(a=>a[2]<=G.ch),lock=TL.filter(a=>a[2]>G.ch);return`<div class="sec"><h2>新しい事業を始める<small>違う種類の事業で景気・季節のリスクを分散</small></h2><div class="cat">${open.map(a=>bcard(TY[a[0]])).join('')}</div></div>${lock.length?`<div class="sec"><h2>まだ解放されていない事業</h2><div class="cat">${lock.map(a=>bcard(TY[a[0]])).join('')}</div></div>`:''}`}
+function forecast(){const h=G.hist.slice(-3);if(!h.length)return'';const ds=h.map((x,k)=>x.cash-(k?h[k-1].cash:(G.hist[G.hist.length-4]||{cash:x.cash-x.pl.op}).cash));const base=ds.reduce((a,b)=>a+b,0)/ds.length;
+ const tp=taxPlan(3),avgTax=G.hist.slice(-3).reduce((t,x)=>t+(x.taxPaid||0),0)/Math.max(1,Math.min(3,G.hist.length));let c=G.cash;const rows=[0,1,2].map(k=>{const t=tp.filter(x=>x.k===k).reduce((s,x)=>s+x.a,0);let v=base+avgTax-t;c+=v;return[dl(G.i+k),v,c,t]});
+ return`<div class="card"><h3>資金繰りの見通し</h3><div class="scroll"><table><thead><tr><th>月</th><th class="n">増減の見込み</th><th class="n">月末の現金</th></tr></thead><tbody>${rows.map(([l,v,c,t])=>`<tr><td>${l}${t>0?`<br><small class="dn">納税 ${yen(t)}</small>`:''}</td><td class="n ${v<0?'dn':''}">${v>=0?'+':''}${yen(v)}</td><td class="n ${c<0?'dn':''}">${yen(c)}</td></tr>`).join('')}</tbody></table></div><p class="hint">直近3か月の平均に、予定されている納税（5月の確定申告・中間納付）を加味した目安です。</p></div>`}
+function vFin(){const h=G.hist;if(!h.length)return'<div class="card"><p>1か月営業すると損益計算書が作られます。</p></div>';
+ const last=h[h.length-1],fy=last.fy,Sm=l=>{const o={};l.forEach(x=>{for(const k in x.pl)o[k]=(o[k]||0)+x.pl[k]});return o},cur=Sm(h.filter(x=>x.fy===fy)),pv=h.some(x=>x.fy===fy-1)?Sm(h.filter(x=>x.fy===fy-1)):null;
+ const rows=p=>[['売上高',p.rev],['売上原価',-p.cogs],['現場人件費',-p.labor],['役員報酬',-p.exec],['本社費・その他',-p.hq],['家賃・固定費',-p.rent],['広告・営業費',-p.ad],['租税公課（消費税）',-(p.ctax||0)],['減価償却・のれん',-p.dep],['営業利益',p.op,1],['支払利息',-p.int],['有価証券の損益',p.inv],['特別損益',-p.sp],[G.corp?'法人税等':'所得税・住民税等',-p.tax],['当期純利益',p.net,1]];
+ const a=rows(last.pl),b=rows(cur),c=pv?rows(pv):null,td=v=>`<td class="n ${v<0?'dn':''}">${yen(v)}</td>`;
+ const As=G.cash+G.sec+G.deps+book('fix')+book('re')+book('gw');
+ return`<div class="card"><h3>売上・営業利益・現金の推移</h3><div class="legend"><span><i style="background:var(--ac)"></i>売上高</span><span><i style="background:var(--up)"></i>営業利益</span><span><i style="background:#9aa3b2"></i>現金</span></div><div class="chart" id="ch"></div></div>
+ <div class="twocol"><div>${forecast()}<div class="card"><h3>損益計算書</h3><div class="scroll"><table><thead><tr><th>科目</th><th class="n">${dl(last.i)}</th><th class="n">第${fy}期累計</th>${c?`<th class="n pv">第${fy-1}期</th>`:''}</tr></thead><tbody>${a.map((x,k)=>`<tr class="${x[2]?'sum':''}"><td>${x[0]}</td>${td(x[1])}${td(b[k][1])}${c?td(c[k][1]).replace('class="n','class="n pv'):''}</tr>`).join('')}</tbody></table></div></div></div>
+ <div class="card"><h3>貸借対照表</h3><div class="kv"><span>現金・預金</span><b>${yen(G.cash)}</b><span>有価証券</span><b>${yen(G.sec)}</b><span>差入保証金</span><b>${yen(G.deps)}</b><span>設備（簿価）</span><b>${yen(book('fix'))}</b><span>不動産（簿価）</span><b>${yen(book('re'))}</b><span>のれん</span><b>${yen(book('gw'))}</b><span class="tot">資産合計</span><b class="tot">${yen(As)}</b>
+ <span>借入金</span><b>${yen(debt())}</b><span>未払法人税・所得税</span><b>${yen(G.taxPay)}</b><span>未払消費税</span><b>${yen(G.ctaxPay||0)}</b><span>${G.corp?'資本金':'元入金'}</span><b>${yen(G.capital)}</b><span>利益剰余金</span><b class="${G.retained<0?'dn':''}">${yen(G.retained)}</b>${G.corp?'':`<span>事業主貸（生活費）</span><b>${yen(-G.draws)}</b>`}<span class="tot">負債・純資産合計</span><b class="tot">${yen(debt()+G.taxPay+(G.ctaxPay||0)+eq())}</b></div>
+ ${G.lossCF>0?`<p class="hint">繰越欠損金 ${yen(G.lossCF)}（翌期以降の利益と相殺）</p>`:''}<p class="hint">${G.i<24&&!(G.corp&&G.capital>=1000e4)?`開業2年間は消費税の免税事業者です（あと${24-G.i}か月）。`:'消費税の課税事業者です。'}${G.corp?'':'個人事業主は毎月25万円の生活費を事業から引き出し、社長自身も最初の事業の現場に立っています（第2章まで）。'}</p></div></div>`}
+function vCap(){const lim=credit(),r=rate(),v=value(),ok=G.i-G.lastRaise>=6;
+ const bank=`<div class="card"><h3>銀行融資</h3><div class="kv"><span>融資枠（目安）</span><b>${yen(lim)}</b><span>金利</span><b>年${(r*100).toFixed(2)}%</b></div><p class="hint">申し込むと翌月に審査結果が出ます。枠いっぱいの申し込みや赤字のときは断られやすくなります。15年返済は金利＋0.4%。</p>
+ ${G.app?`<div class="note info" style="margin-top:10px"><span>●</span><span>${yen(G.app.a)}を審査中（通る見込み 約${Math.round(G.app.p*100)}%）</span></div>`:[7,15].map(y=>`<div class="field"><div class="top"><span>${y}年返済で申し込む</span></div><div class="btnrow" style="margin-top:6px">${[.1,.25,.5,1].map(p=>{const a=Math.floor(lim*p/1e5)*1e5;return a>=100e4?`<button class="btn sm" data-br="${a}" data-yr="${y}">${yen(a)}</button>`:''}).join('')||'<span class="hint">現在の枠では借りられません</span>'}</div></div>`).join('')}</div>
+ <div class="card"><h3>借入金の一覧</h3>${G.loans.length?G.loans.map((l,k)=>`<div class="field"><div class="top"><span style="font-size:13px">${esc(l.n)}</span><b>${yen(l.bal)}</b></div><div class="top" style="margin-top:4px;align-items:center"><span class="hint" style="margin:0">年${(l.rate*100).toFixed(2)}%・月返済 ${yen(l.pr)}</span><button class="btn sm" data-rp="${k}">繰上返済</button></div></div>`).join(''):'<p class="hint">借入金はありません。</p>'}</div>`;
+ const me=G.corp?`<div class="card"><h3>社長の報酬と資産</h3>${field('sal','役員報酬（月額）',10e4,Math.max(300e4,Math.round(ttm('op')/12/1e4)*1e4),5e4,G.salary,yen(G.salary))}<p class="hint">会社の経費になり、税・社会保険・生活費を引いた残りが個人の預金に。</p>
+ <div class="kv" style="margin-top:10px"><span>個人の預金</span><b class="${G.pcash<0?'dn':''}">${yen(G.pcash)}</b><span>持株比率</span><b>${(G.own*100).toFixed(1)}%</b><span>企業価値${G.listed?'（時価総額）':''}</span><b>${yen(v)}</b></div>
+ <div class="btnrow" style="margin-top:10px">${[100e4,1000e4,1e8].map(x=>`<button class="btn sm" data-self="${x}" ${G.pcash<x?'disabled':''}>個人資金${yen(x)}を増資</button>`).join('')}</div></div>
+ <div class="card"><h3>資本政策</h3><p class="hint" style="margin:0 0 8px">資本金は章の条件にもなります。資本金1,000万円以上の法人は、設立初年度から消費税がかかります。企業価値＝純資産＋営業利益×${G.listed?'15（景気で変動）':'8'}。</p>
+ <div class="field"><div class="top"><span>利益剰余金を資本金に組み入れる</span></div><button class="btn sm wide" style="margin-top:6px" data-capin="1" ${G.retained>100e4?'':'disabled'}>${yen(Math.max(0,G.retained))}を組み入れる</button></div>
+ <div class="field"><div class="top"><span>第三者割当増資</span></div><div class="btnrow" style="margin-top:6px">${[.1,.25].map(p=>`<button class="btn sm" data-raise="${p}" ${ok&&G.ch>=2&&v>0?'':'disabled'}>${yen(v*p)}調達<br><span style="font-weight:500;font-size:12px">持株→${(G.own/(1+p)*100).toFixed(1)}%</span></button>`).join('')}</div>${G.ch<2?'<p class="hint">第3章から投資家を探せます。</p>':ok?'':'<p class="hint">前回の調達から6か月以上あける必要があります。</p>'}</div>
+ <div class="field"><div class="top"><span>余剰資金の運用（株6・債券4）</span><b>${yen(G.sec)}</b></div><div class="btnrow" style="margin-top:6px"><button class="btn sm" data-sec="1">${yen(Math.max(100e4,Math.round(G.cash*.2/1e6)*1e6))}を運用</button><button class="btn sm" data-sec="-1" ${G.sec>0?'':'disabled'}>全額売却</button></div></div></div>`
+ :`<div class="card"><h3>個人事業主として</h3><p style="margin:0">まだ会社と個人の財布は同じです。毎月25万円の生活費を事業から引き出しています。年商1,000万円を超えると、株式会社を設立できます。</p><div class="kv" style="margin-top:10px"><span>元入金</span><b>${yen(G.capital)}</b><span>累計の生活費</span><b>${yen(G.draws)}</b></div></div>`;
+ return`<div class="twocol"><div>${bank}</div><div>${me}</div></div>`}
+const vNews=()=>`<div class="card"><h3>経営の記録</h3><ul class="tl">${G.log.slice(0,150).map(l=>`<li class="${l.st?'story':''}"><time>${l.t}</time>${esc(l.s)}</li>`).join('')}</ul></div>`;
+function chart(){const el=$('#ch');if(!el)return;const draw=()=>{const W=el.clientWidth,H=el.clientHeight,h=G.hist.slice(-60);if(!W||!h.length)return;
+ const vs=h.flatMap(x=>[x.pl.rev,x.pl.op,x.cash]),mx=Math.max(...vs,1),mn=Math.min(0,...vs),p={l:W<520?6:66,r:8,t:10,b:22};
+ const X=i=>p.l+(W-p.l-p.r)*(h.length<2?.5:i/(h.length-1)),Y=v=>p.t+(H-p.t-p.b)*(1-(v-mn)/(mx-mn));
+ const ln=(f,c,w)=>`<polyline fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" points="${h.map((x,i)=>X(i).toFixed(1)+','+Y(f(x)).toFixed(1)).join(' ')}"/>`;
+ const tk=W<520?'':[mn,(mn+mx)/2,mx].map(v=>`<text x="${p.l-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${yen(v)}</text><line x1="${p.l}" x2="${W-p.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="currentColor" opacity=".08"/>`).join('');
+ el.innerHTML=`<svg>${tk}<line x1="${p.l}" x2="${W-p.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" opacity=".3"/>${ln(x=>x.cash,'#9aa3b2',2)}${ln(x=>x.pl.rev,'var(--ac)',2.5)}${ln(x=>x.pl.op,'var(--up)',2.5)}<text x="${p.l}" y="${H-4}" font-size="11" fill="currentColor" opacity=".6">${dl(h[0].i)}</text><text x="${W-p.r}" y="${H-4}" font-size="11" text-anchor="end" fill="currentColor" opacity=".6">${dl(h[h.length-1].i)}</text></svg>`};const ro=new ResizeObserver(draw);ro.observe(el)}
+// ---- ポートフォリオ ----
+function vPf(){
+ const us=G.units.map(u=>({u,T:TY[u.t],r:u.last||{rev:0,ebitda:0}})),tot=us.reduce((t,x)=>t+x.r.rev,0),eb=us.reduce((t,x)=>t+x.r.ebitda,0);
+ if(!G.hist.length)return`<div class="card"><p>1か月営業すると、事業ポートフォリオが表示されます。</p></div>`;
+ const top=us.reduce((a,b)=>b.r.rev>a.r.rev?b:a,us[0]),conc=tot?top.r.rev/tot:0,beta=tot?us.reduce((t,x)=>t+x.T.beta*x.r.rev,0)/tot:0;
+ // ドーナツ
+ let a0=-Math.PI/2;const arcs=us.filter(x=>x.r.rev>0).map(x=>{const f=x.r.rev/tot,a1=a0+f*Math.PI*2,lg=f>.5?1:0,R=80,r=52,p=(a,rr)=>[100+rr*Math.cos(a),100+rr*Math.sin(a)];const[x1,y1]=p(a0,R),[x2,y2]=p(a1-1e-4,R),[x3,y3]=p(a1-1e-4,r),[x4,y4]=p(a0,r);const d=`M${x1} ${y1}A${R} ${R} 0 ${lg} 1 ${x2} ${y2}L${x3} ${y3}A${r} ${r} 0 ${lg} 0 ${x4} ${y4}Z`;a0=a1;return`<path d="${d}" fill="${x.T.c}" stroke="var(--bg)" stroke-width="2"/>`}).join('');
+ const donut=`<svg viewBox="0 0 200 200" style="width:min(220px,60vw);display:block;margin:0 auto" role="img" aria-label="売上構成">${arcs}<text x="100" y="94" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">月商</text><text x="100" y="116" text-anchor="middle" font-size="19" font-weight="800" fill="currentColor" font-family="Outfit,sans-serif">${yen(tot)}</text></svg>`;
+ const mx=Math.max(1,...us.map(x=>Math.abs(x.r.ebitda)));
+ const rows=us.map((x,k)=>{const f=x.r.rev/(tot||1),pr=x.r.rev?x.r.ebitda/x.r.rev:0;return`<button class="pfrow" data-go="${k}">${badge(x.u.t)}<span class="nm"><b>${x.T.n}</b><span>${x.u.lv.toLocaleString()}${x.T.u}・構成比 ${(f*100).toFixed(0)}%</span></span><span class="bars"><span class="pbar"><i style="width:${Math.abs(x.r.ebitda)/mx*100}%;background:${x.r.ebitda<0?'var(--dn)':'var(--up)'}"></i></span><span class="n ${x.r.ebitda<0?'dn':''}">${yen(x.r.ebitda)}<small> 利益率${(pr*100).toFixed(0)}%</small></span></span></button>`}).join('');
+ // 成長×認知度マトリクス
+ const pts=us.map(x=>{const h=x.u.rh||[],now=h.slice(-3),pre=h.slice(-9,-6);const a=now.reduce((t,v)=>t+v,0)/(now.length||1),b=pre.length?pre.reduce((t,v)=>t+v,0)/pre.length:0;const gr=b>0?cl(a/b-1,-.5,1):0;return{x,gr,aw:x.u.aw,rv:x.r.rev}});
+ const mxr=Math.max(1,...pts.map(p=>p.rv)),W=320,H=240,P=30,X=v=>P+(W-P-8)*v/100,Y=g=>8+(H-P-8)*(1-(g+.5)/1.5);
+ const quad=[['問題児',X(25),Y(.8)],['花形',X(75),Y(.8)],['負け犬',X(25),Y(-.4)],['金のなる木',X(75),Y(-.4)]];
+ const mat=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:460px;display:block;margin:0 auto" role="img" aria-label="事業の成長率と認知度"><rect x="${P}" y="8" width="${W-P-8}" height="${H-P-8}" rx="10" fill="var(--bg)"/><line x1="${X(50)}" x2="${X(50)}" y1="8" y2="${H-P}" stroke="var(--line)" stroke-width="2"/><line x1="${P}" x2="${W-8}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)" stroke-width="2"/>${quad.map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".28">${t}</text>`).join('')}${pts.map(p=>`<circle cx="${X(p.aw)}" cy="${Y(p.gr)}" r="${6+14*Math.sqrt(p.rv/mxr)}" fill="${p.x.T.c}" fill-opacity=".85" stroke="#fff" stroke-width="2"/><text x="${X(p.aw)}" y="${Y(p.gr)+10+14*Math.sqrt(p.rv/mxr)+8}" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor">${p.x.T.n.slice(0,6)}</text>`).join('')}<text x="${(W+P)/2}" y="${H-6}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6">認知度（市場での存在感）→</text><text x="12" y="${(H-P)/2}" text-anchor="middle" font-size="11" fill="currentColor" opacity=".6" transform="rotate(-90 12 ${(H-P)/2})">成長率 →</text></svg>`;
+ const chk=[];if(conc>.7&&us.length>1)chk.push(`売上の${Math.round(conc*100)}%を「${top.T.n}」に頼っています。この事業が傾くと会社全体が危うくなります。`);if(us.length===1)chk.push('事業が1つだけです。2つ目の柱を育てると、景気や季節の波に強くなります。');if(beta>.8)chk.push('景気に左右されやすい事業が中心です。不況に備えて、ストック型や景気に強い事業を検討しましょう。');us.filter(x=>x.r.ebitda<0&&G.i-x.u.born>12).forEach(x=>chk.push(`「${x.T.n}」は開始から1年以上たっても赤字です。立て直すか、売却も検討しましょう。`));if(!chk.length)chk.push('バランスの良いポートフォリオです。');
+ return`<div class="twocol"><div><div class="card"><h3>売上構成</h3>${donut}<div class="legend" style="justify-content:center;margin-top:8px">${us.map(x=>`<span><i style="background:${x.T.c};height:10px;width:10px;border-radius:3px"></i>${x.T.n}</span>`).join('')}</div></div>
+ <div class="card"><h3>事業別の利益（償却前・先月）</h3><div class="pflist">${rows}</div><div class="kv" style="margin-top:10px"><span class="tot">合計</span><b class="tot ${eb<0?'dn':''}">${yen(eb)}</b></div></div></div>
+ <div><div class="card"><h3>成長率 × 認知度</h3>${mat}<p class="hint">円の大きさは売上。右上の「花形」に投資を集中し、「金のなる木」で稼いだ現金を「問題児」に回すのが定石です。</p></div>
+ <div class="card"><h3>診断</h3><div class="kv"><span>事業数</span><b>${us.length}事業・${types()}種類</b><span>最大事業への集中度</span><b class="${conc>.7&&us.length>1?'dn':''}">${Math.round(conc*100)}%</b><span>景気感応度（売上加重）</span><b>${beta>=1?'高い':beta>=.4?'中くらい':'低い'}（${beta.toFixed(2)}）</b><span>全体の利益率</span><b>${tot?(eb/tot*100).toFixed(1):0}%</b></div><ul class="list" style="margin-top:8px">${chk.map(c=>`<li><span>・</span><span>${c}</span></li>`).join('')}</ul></div></div></div>`;
+}
+// ---- 本社 ----
+let tool=null;
+function vPpl(){const ms=G.mgrs||[],cs=G.cands||[];const opts=m=>`<option value="">（待機中）</option>${G.units.map(u=>`<option value="${u.id}" ${m.uid===u.id?'selected':''}>${esc(TY[u.t].n)}の責任者</option>`).join('')}${G.corp?`<option value="exec" ${m.uid==='exec'?'selected':''}>経営幹部</option>`:''}`;
+ const star=sk=>sk>=80?'S':sk>=68?'A':sk>=55?'B':sk>=42?'C':'D';
+ const card=(m,cand)=>`<div class="pp"><div class="ph"><span class="rk rk${star(m.sk)}">${star(m.sk)}</span><span class="nm"><b>${esc(m.name)}</b><span>能力${m.sk}・月給${yen(m.sal)}${cand?'':`・やる気${Math.round(m.mor)}`}</span></span></div>
+  ${cand?`<button class="btn sm wide pri" data-hire="${m.id}">採用する（紹介手数料 ${yen(m.sal*12*.3)}）</button>`:`<label class="hint" style="margin:0">役割<select class="sel" data-asg="${m.id}">${opts(m)}</select></label><div class="g2b"><button class="btn sm" data-raisem="${m.id}">給与を10%上げる</button><button class="btn sm" data-firem="${m.id}" style="${confirmFire===m.id?'border-color:var(--dn);color:var(--dn)':''}">${confirmFire===m.id?'もう一度押すと退職':'退職してもらう'}</button></div>${m.mor<45?'<p class="hint dn" style="margin:0">やる気が下がっています。給与が相場より低いと辞めてしまいます。</p>':''}`}</div>`;
+ return`<div class="card"><h3>あなたのチーム（${ms.length}人）</h3><p class="hint" style="margin:0 0 10px">責任者を置いた事業は評判と人の集まりが良くなり、社長の負担が大きく減ります。能力が高い人ほど効果が大きく、引き抜かれやすくなります。${G.corp?'経営幹部は会社全体の負担を減らします。':'法人化すると経営幹部に昇格させられます。'}</p>${ms.length?`<div class="ppl">${ms.map(m=>card(m)).join('')}</div>`:'<p class="hint">まだ誰もいません。下の候補から採用しましょう。</p>'}</div>
+ <div class="card"><h3>採用候補</h3><p class="hint" style="margin:0 0 10px">人材紹介会社から届いた候補です（3か月ごとに入れ替わります）。</p><div class="ppl">${cs.map(m=>card(m,1)).join('')}</div></div>`}
+function vOff(){if(offView==='ppl')return`<div class="subnav">${[['ppl','人材'],['lay','オフィス']].map(([k,n])=>`<button data-ov="${k}" aria-selected="${offView===k}">${n}</button>`).join('')}</div>`+vPpl();return`<div class="subnav">${[['ppl','人材'],['lay','オフィス']].map(([k,n])=>`<button data-ov="${k}" aria-selected="${offView===k}">${n}</button>`).join('')}</div>`+vLay()}
+function vLay(){
+ if(!G.off)G.off={t:G.corp?2:0,items:[{k:'desk',x:0,y:0}],dep:0};
+ const o=G.off,T=OFFT[o.t],e=oeff(),cell=`calc((100% - ${(T.c-1)*3}px) / ${T.c})`;
+ const plan=`<div class="plan"><div class="pg" style="--c:${T.c};--r:${T.r}">${[...Array(T.r*T.c)].map((_,i)=>`<button class="cell" data-cell="${i%T.c},${Math.floor(i/T.c)}" aria-label="${i%T.c+1}列${Math.floor(i/T.c)+1}行"></button>`).join('')}${o.items.map((it,j)=>{const I=ITEMS[it.k];return`<button class="item ${tool==='del'?'del':''}" data-it="${j}" style="left:calc(${it.x} * (100% + 3px) / ${T.c});top:calc(${it.y} * (100% + 3px) / ${T.r});width:calc(${I.w} * (100% + 3px) / ${T.c} - 3px);height:calc(${I.h} * (100% + 3px) / ${T.r} - 3px);background:${I.c}" aria-label="${I.n}${tool==='del'?'を撤去':''}">${svgI(OI[it.k],'#fff',2)}${I.w>1?`<span>${I.n}</span>`:''}</button>`}).join('')}</div></div>`;
+ const pal=`<div class="pal">${Object.entries(ITEMS).map(([k,I])=>`<button class="pi" data-tool="${k}" aria-pressed="${tool===k}"><span class="sq" style="background:${I.c}">${svgI(OI[k],'#fff',2)}</span><span><b>${I.n}</b><small>${I.w}×${I.h}・${yen(I.cost*G.px)}</small></span></button>`).join('')}<button class="pi" data-tool="del" aria-pressed="${tool==='del'}"><span class="sq" style="background:var(--dn)">${svgI('<path d="M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>','#fff',2)}</span><span><b>撤去する</b><small>タップで外す</small></span></button></div>`;
+ const tip=tool?tool==='del'?'外したい設備をタップしてください。':`「${ITEMS[tool].n}」を置きたいマスをタップしてください（左上が基準）。${ITEMS[tool].d}`:'下の設備を選んでから、間取りのマスをタップして配置します。';
+ const eff=[['席',`${e.seats}席 / 必要${e.need}席`,e.short?'dn':''],['社長の体力回復',`${e.hp>=0?'+':''}${e.hp.toFixed(1)}/月`,e.hp<0?'dn':''],['人員の充足率',`${e.fill>=0?'+':''}${(e.fill*100).toFixed(1)}%`,e.fill<0?'dn':''],['認知度',`+${e.aw.toFixed(1)}/月`,''],['評判',`+${e.rep.toFixed(1)}`,''],['融資審査',`+${Math.round(e.loan*100)}%`,'']];
+ const moves=OFFT.map((x,t)=>{const lock=x.ch>G.ch,cur=t===o.t,dep=x.rent*x.dep*G.px,mc=Math.max(20e4,x.rent*3*G.px);return`<div class="mv ${cur?'cur':''} ${lock?'lock':''}"><div><b>${x.n}</b><span>${x.c}×${x.r}マス・家賃${yen(x.rent*G.px)}/月${dep?`・保証金${yen(dep)}`:''}</span><span>${x.d}</span></div>${cur?'<span class="tg">現在のオフィス</span>':lock?`<span class="hint" style="margin:0">第${x.ch+1}章で解放</span>`:`<button class="btn sm" data-mv="${t}">移転する<br><span class="n" style="font-weight:500;font-size:12px">${yen(dep-Math.min(G.deps,o.dep||0)+mc)}</span></button>`}</div>`}).join('');
+ return`<div class="twocol"><div><div class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="margin:0">${T.n}</h3><span class="hint" style="margin:0">家賃 ${yen(T.rent*G.px)}/月</span></div><p class="hint" style="margin:4px 0 10px">${tip}</p>${plan}${pal}</div></div>
+ <div><div class="card"><h3>オフィスの効果</h3><div class="kv">${eff.map(([a,b,c])=>`<span>${a}</span><b class="${c}">${b}</b>`).join('')}</div>${e.short?`<p class="hint dn">本社の席が${e.short}席足りません。社員が窮屈で、体力と採用に悪影響が出ています。</p>`:''}<p class="hint">必要な席＝社長＋本社スタッフ（現場の従業員が25人を超えると管理部門が増えます）。</p></div>
+ <div class="card"><h3>移転する</h3><div class="mvlist">${moves}</div><p class="hint">移転すると旧オフィスの保証金が戻ります。新しい間取りに入らない設備は処分されます。</p></div></div></div>`;
+}
+const OI={desk:'<rect x="4" y="9" width="16" height="3" rx="1"/><path d="M6 12v7M18 12v7"/><rect x="9" y="4" width="6" height="5" rx="1"/>',meet:'<circle cx="12" cy="12" r="4"/><circle cx="12" cy="4.5" r="1.5"/><circle cx="12" cy="19.5" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="19.5" cy="12" r="1.5"/>',brk:'<path d="M5 9h11v4a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16"/>',ceo:'<path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"/>',plant:'<path d="M12 20v-8M12 12c-4 0-6-3-6-7 4 0 6 3 6 7zM12 14c3 0 5-2 5-5-3 0-5 2-5 5zM8 20h8"/>',recep:'<path d="M3 13h18v6H3zM7 13V9a5 5 0 0 1 10 0v4"/>',train:'<path d="M3 5h18v11H3zM8 20l4-4 4 4"/>',srv:'<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h8"/>'};
+
+// ---- シート ----
+function toast(m){modalOn(`<div class="body" style="padding-top:22px"><p>${esc(m)}</p><button class="btn ink wide" id="mOk">閉じる</button></div>`);$('#mOk').onclick=modalOff}
+let hold=false,queue=[];
+function showCrisis(){if(hold){queue.push(showCrisis);return}if(!G.crisis)return;const o=crisisOpts();
+ modalOn(`<div class="band alert"><div class="lb">資金繰りの危機｜${dl(G.i-1)}</div><h2>現金が ${yen(-G.cash)} 足りません</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p>このままでは今月の支払いができず、倒産してしまいます。打てる手を打って、現金をプラスに戻しましょう。</p><div class="choices">${o.map(x=>`<button class="choice" data-cr="${x.k}" data-cu="${x.u??''}" ${x.ok?'':'disabled'}><b>${esc(x.n)}</b><small>${esc(x.d)}</small></button>`).join('')}<button class="choice" data-cr="giveup"><b>あきらめて倒産する</b><small>物語はここで終わります</small></button></div></div>`)}
+function showEv(){if(hold){queue.push(showEv);return}const e=EV.find(v=>v.id===G.ev.id);modalOn(`<div class="band ${['flame','fraud','virus','audit','rival'].includes(e.id)?'alert':''}"><div class="grab"></div><div class="lb">出来事｜${dl(G.i)}</div><h2>${e.t}</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p>${esc(G.ev.x)}</p><div class="choices">${e.ch.map((c,k)=>`<button class="choice" data-ch="${k}"><b>${c[0]}</b>${c[1]?`<small>${c[1]}</small>`:''}</button>`).join('')}</div></div>`)}
+function chapterUp(){if(hold){queue.push(chapterUp);return}if(G.crisis)return showCrisis();const c=CH[G.ch],nt=TL.filter(a=>a[2]===G.ch);modalOn(`<div class="band"><div class="grab"></div><div class="lb">第${G.ch+1}章</div><h2 class="pop" style="font-size:clamp(28px,8vw,40px)">${c.t}</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p style="font-size:16px;line-height:1.9">${chx(G.ch)}</p>${nt.length?`<p class="hint">新しく始められる事業</p><ul class="list">${nt.map(a=>`<li>${badge(a[0])}<span><b>${a[1]}</b><br><span class="hint" style="margin:0">${TY[a[0]].desc}</span></span></li>`).join('')}</ul>`:''}${G.ch===3?'<p class="hint">M&A（企業買収）の案件が持ち込まれるようになります。</p>':''}<button class="btn pri wide" id="mOk" style="margin-top:10px">物語を続ける</button></div>`);$('#mOk').onclick=modalOff}
+function addRecord(kind){try{const L=JSON.parse(localStorage.getItem('biz-story-records')||'[]');L.unshift({kind,name:(G.corp?'株式会社':'')+G.name,hero:G.hero,yrs:Math.floor(G.i/12),mo:G.i%12,ch:G.ch,rv:rv12(),pw:pwealth(),ach:Object.keys(G.ach||{}).length,date:dl(G.i)});localStorage.setItem('biz-story-records',JSON.stringify(L.slice(0,20)))}catch(e){}}
+function showRecords(){let L=[];try{L=JSON.parse(localStorage.getItem('biz-story-records')||'[]')}catch(e){}
+ modalOn(`<div class="band dark"><div class="grab"></div><div class="lb">これまでの記録</div><h2>経営者たちの足跡</h2></div><div class="body">${L.length?`<ul class="recs">${L.map(r=>`<li><span class="avb">${avatar(r.hero,1)}</span><span class="nm"><b>${esc(r.name)}</b><span>${r.kind==='retired'?'引退':'倒産'}・${r.yrs}年${r.mo}か月・第${r.ch+1}章・実績${r.ach}</span><span>最高年商 ${yen(r.rv)}／資産 ${yen(r.pw)}</span></span></li>`).join('')}</ul>`:'<p>まだ記録がありません。物語を最後まで進めると、ここに残ります。</p>'}<button class="btn ink wide" id="mOk" style="margin-top:12px">閉じる</button></div>`);$('#mOk').onclick=modalOff}
+function showOver(){if(!G._rec){G._rec=1;addRecord('over')}modalOn(`<div class="band dark"><div class="lb">終幕</div><h2>資金ショート</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p>支払いができなくなり、${esc(G.name)}は${G.corp?'破産手続きに入った':'廃業した'}。黒字でも、現金が尽きれば事業は終わる。</p><div class="kv"><span>経営期間</span><b>${Math.floor(G.i/12)}年${G.i%12}か月</b><span>到達した章</span><b>第${G.ch+1}章「${CH[G.ch].t}」</b><span>手がけた事業</span><b>${types()}種類</b><span>最後の年商</span><b>${yen(rv12())}</b></div><div class="choices" style="margin-top:14px"><button class="btn pri wide" id="mNew">もう一度、独立する</button><button class="btn wide" id="mTitle">タイトルへ</button></div></div>`);$('#mNew').onclick=()=>{modalOff();try{localStorage.removeItem(KEY)}catch(e){}hero=normH(Object.assign({},G.hero));setup(0)};$('#mTitle').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}showTitle()}}
+function ending(){G.endReq=0;G.over='retired';if(!G._rec){G._rec=1;addRecord('retired')}save();const yrs=Math.floor(G.i/12),pw=pwealth();
+ const fam=G.fam.kids?`${G.fam.kids}人の子どもたちが、少し照れくさそうに花束を差し出した。`:G.fam.married?'長年支えてくれた家族と、ゆっくり旅に出る約束をした。':'ひとりで歩いてきた道のりを、静かに振り返る。';
+ const epi=G.ch>=8?'月面基地からの映像が、社長室の大きな画面に映っていた。人類を宇宙へ運んだ会社。その原点が、小さな事業だったことを知る人は少ない。':G.ch>=6?'経済ニュースは「一代で巨大企業を築いた経営者」と報じた。':G.ch>=4?'上場の鐘を鳴らした日の写真が、今も社長室に飾られている。':G.ch>=2?'地元の商店街を歩けば、今も「社長！」と声をかけられる。':'大きくはならなかった。それでも、自分の力で生きた日々に悔いはない。';
+ const title=G.ch>=8?'宇宙時代を切り拓いた経営者':G.ch>=7?'伝説の経営者':G.ch>=5?'日本を代表する経営者':G.ch>=4?'上場企業の創業者':G.ch>=2?'地域に愛された社長':'町の小さな事業主';
+ modalOn(`<div class="band"><div class="lb">エピローグ｜${dl(G.i)}</div><h2>${esc(G.hero.name)}、${age()}歳で引退</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p style="font-size:16px;line-height:1.9">${yrs}年前、${yen(G.self)}を握りしめて始めた${TY[G.units[0]?G.units[0].t:'web'].n}。その小さな一歩は、${staff().toLocaleString()}人が働く${G.corp?'会社':'事業'}になった。${epi}${fam}後を託した右腕に見送られ、${esc(G.hero.name)}は静かに社長室を後にした。</p>
+ <div class="kv"><span>称号</span><b>${title}</b><span>到達した章</span><b>第${G.ch+1}章「${CH[G.ch].t}」</b><span>年商</span><b>${yen(rv12())}</b><span>従業員</span><b>${staff().toLocaleString()}人</b><span>あなたの資産</span><b>${yen(pw)}</b><span>家族</span><b>${G.fam.married?'配偶者':'独身'}${G.fam.kids?`・子ども${G.fam.kids}人`:''}</b><span>業界順位</span><b>${ranking().findIndex(x=>x.me)+1}位</b><span>実績</span><b>${Object.keys(G.ach||{}).length}/${ACH.length}</b></div>
+ <div class="choices" style="margin-top:14px"><button class="btn pri wide" id="mNew">新しい物語を始める</button><button class="btn wide" id="mTitle">タイトルへ</button></div></div>`);
+ $('#mNew').onclick=()=>{modalOff();try{localStorage.removeItem(KEY)}catch(e){}setup(0)};$('#mTitle').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}showTitle()};render()}
+function menu(){modalOn(`<div class="band dark"><div class="grab"></div><div class="lb">メニュー</div><h2>${esc((G.corp?'株式会社':'')+G.name)}</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body"><p class="hint" style="margin:0 0 12px">${fbState==='ok'?(()=>{const L=linkInfo();return L&&(L.google||L.pw||L.apple)?'進行状況は毎月クラウドに自動保存されています。連携済みなので、ほかの端末でも続きを遊べます。':'進行状況は毎月クラウドに自動保存されています。機種変更に備えて「データ連携」をしておきましょう。'})():LS_OK?'進行状況は毎月このブラウザに自動保存されています。':'この画面では自動保存が使えません。'}</p><div class="choices">${age()>=60?'<button class="btn wide" id="mRet">引退する（エンディングへ）</button>':''}<button class="btn pri wide" id="mLink">データ連携（Google・ID）</button><button class="btn wide" id="mLog">経営の記録をすべて見る</button><button class="btn wide" id="mPop">月次レポートのポップアップ：${popOn?'表示する':'表示しない'}</button><button class="btn wide" id="mHow">あそびかた</button><button class="btn wide" id="mTitle">タイトルへ戻る</button><button class="btn ink wide" id="mOk">ゲームに戻る</button></div></div>`);$('#mLink').onclick=linkSheet;$('#mPop').onclick=()=>{popOn=!popOn;try{localStorage.setItem('biz-story-pop',popOn?'1':'0')}catch(e){}$('#mPop').textContent=`月次レポートのポップアップ：${popOn?'表示する':'表示しない'}`};$('#mOk').onclick=modalOff;$('#mLog').onclick=()=>{modalOff();tab='home';allLog=true;render();setTimeout(()=>{const l=document.querySelectorAll('.card');l[l.length-1].scrollIntoView({behavior:'smooth'})},50)};$('#mHow').onclick=howto;$('#mTitle').onclick=showTitle;if($('#mRet'))$('#mRet').onclick=ending}
+
+// ---- 操作 ----
+let popOn=true;try{popOn=localStorage.getItem('biz-story-pop')!=='0'}catch(e){}
+function advance(){advanceN(1)}
+function advanceN(n){if(!G||G.over)return;if(G.crisis){showCrisis();return}if(G.ev){showEv();return}
+ const c0=G.cash,i0=G.i,n0=G.logN||0,t0=dl(G.i),prev=G.hist[G.hist.length-1],ch0=G.ch;confirmSell=false;let rev=0,op=0,k=0;
+ hold=true;queue=[];
+ for(;k<n;k++){const ii=G.i;next();if(G.i===ii)break;const pl=G.hist[G.hist.length-1].pl;rev+=pl.rev;op+=pl.op;if(G.ev||G.crisis||G.over||queue.length||G.ch!==ch0)break}
+ hold=false;
+ if(G.i>i0&&!G.over){const cnt=G.i-i0,news=G.log.slice(0,Math.min(G.log.length,(G.logN||0)-n0));rep={t:cnt>1?`${t0}〜${dl(G.i-1)}（${cnt}か月）`:t0,rev,op,dc:G.cash-c0,prev:cnt>1?null:prev&&prev.pl,news,cnt};tab='home';render();window.scrollTo({top:0});if(popOn)showResult();else flushQueue()}else flushQueue()}
+function flushQueue(){const f=queue.shift();if(f)f()}
+function showResult(){const r=rep,p=r.prev,ch=(a,b)=>b?((a-b)/Math.abs(b)):null,cg=ch(r.rev,p&&p.rev);
+ const us=G.units.filter(u=>u.last).sort((a,b)=>b.last.rev-a.last.rev).slice(0,5);
+ const nx=CH[G.ch+1],rq=reqs(G.ch+1)[0];
+ const big=(l,v,cls,sub)=>`<div class="rb"><span>${l}</span><b class="${cls||''}">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+ modalOn(`<div class="band"><div class="grab"></div><div class="lb">${r.cnt>1?'まとめレポート':'月次レポート'}</div><h2>${r.t}の結果</h2><div class="face">${avatar(G.hero,1)}</div></div><div class="body">
+ <div class="rbig">${big('売上',yen(r.rev),'',cg==null?'':`前月比 ${cg>=0?'+':''}${(cg*100).toFixed(0)}%`)}${big('営業利益',(r.op<0?'▼ ':'▲ ')+yen(Math.abs(r.op)),r.op<0?'dn':'up',p?`前月 ${yen(p.op)}`:'')}${big('現金',yen(G.cash),'',`${r.dc>=0?'+':'−'}${yen(Math.abs(r.dc))}`)}</div>
+ ${us.length?`<h3 class="rh">事業ごとの利益${r.cnt>1?'（直近1か月）':''}</h3><ul class="rlist">${us.map(u=>`<li>${badge(u.t)}<span>${TY[u.t].n}</span><b class="n ${u.last.ebitda<0?'dn':'up'}">${yen(u.last.ebitda)}</b></li>`).join('')}</ul>`:''}
+ ${r.cnt>1?'<p class="hint">売上・営業利益は期間の合計です。</p>':''}${r.news.length?`<h3 class="rh">${r.cnt>1?'この期間の出来事':'今月の出来事'}</h3><ul class="rnews">${r.news.slice(0,r.cnt>1?8:5).map(l=>`<li class="${l.st?'st':''}">${esc(l.s)}</li>`).join('')}</ul>`:''}
+ ${nx&&rq?`<h3 class="rh">次章「${nx.t}」まで</h3><div class="req"><div class="r"><span>${rq[0]}</span><span class="n">${rq[3](rq[1])} / ${rq[3](rq[2])}</span><span class="pb ${rq[1]>=rq[2]?'ok':''}"><span style="width:${cl(rq[1]/rq[2]*100,0,100)}%"></span></span></div></div>`:''}
+ ${saveNote()}<button class="btn pri wide" id="rOk" style="margin-top:16px;min-height:54px;font-size:17px">OK</button></div>`);
+ $('#rOk').onclick=()=>{modalOff();flushQueue()};$('#rOk').focus({preventScroll:true})}
+let confirmFire=null,offView='ppl';
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.asg){assignMgr(t.dataset.asg,t.value||null)}});
+document.addEventListener('input',e=>{if(!G||$('#app').hidden)return;const id=e.target.id,v=+e.target.value,u=G.units[sel];if(!u&&id!=='sal')return;
+ if(id==='price'){u.price=v;$('#priceo').textContent=yp(v)}else if(id==='ad'){u.ad=v;$('#ado').textContent=yen(v)}else if(id==='sal'){G.salary=v;$('#salo').textContent=yen(v)}else return;save()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.lk){if(d.lk==='google')doLinkGoogle();else if(d.lk==='pw')pwSheet('link');return}
+ if(d.tr){if(d.tr==='google')doLoginGoogle();else if(d.tr==='pw')pwSheet('login');return}
+ if(d.ch){choose(+d.ch);return}
+ if(d.cr){if(d.cr==='giveup'){giveUp();modalOff();render();showOver();return}crisisAct(d.cr,d.cu===''?null:+d.cu);if(G.crisis)showCrisis();else{modalOff();render();toast('危機を乗り越えました。この経験を次に生かしましょう。')}return}
+ if(!G||$('#app').hidden)return;const u=G.units[sel]||G.units[0];
+ if(d.tab){tab=d.tab;try{localStorage.setItem('biz-story-ui',JSON.stringify({tab,bview}))}catch(e){}tool=null;confirmSell=false;render();window.scrollTo({top:0})}
+ else if(d.bv){bview=d.bv;try{localStorage.setItem('biz-story-ui',JSON.stringify({tab,bview}))}catch(e){}confirmSell=false;render()}
+ else if(d.go){sel=+d.go;bview='unit';render()}
+ else if(d.tool){tool=tool===d.tool?null:d.tool;render()}
+ else if(d.cell){if(tool&&tool!=='del'){const[x,y]=d.cell.split(',').map(Number);placeItem(tool,x,y)}}
+ else if(d.it){if(tool==='del')removeItem(+d.it)}
+ else if(d.mv)moveOffice(+d.mv)
+ else if(d.sel){sel=sel===+d.sel?-1:+d.sel;confirmSell=false;render();if(sel>=0){const el=document.querySelectorAll('.urow')[sel];el&&el.scrollIntoView({block:'start',behavior:'smooth'})}}
+ else if(d.alllog){allLog=!allLog;render()}
+ else if(d.tutoff){G.tutOff=1;save();render()}
+ else if(d.hire)hireMgr(d.hire);else if(d.raisem)raiseMgr(d.raisem);else if(d.firem){if(confirmFire===d.firem){confirmFire=null;fireMgr(d.firem)}else{confirmFire=d.firem;render()}}
+ else if(d.ov){offView=d.ov;render()}
+ else if(d.goppl){tab='off';offView='ppl';render();window.scrollTo({top:0})}
+ else if(d.seg){u[d.seg]=+d.v;save();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if(d.xr){rep=null;render()}else if(d.vac)vacation();
+ else if(d.ex)expand(u,+d.ex);else if(d.sh)shrink(u);
+ else if(d.sell){if(confirmSell){confirmSell=false;if(G.units.length<2){toast('最後の事業は売却できません。');return}sellUnit(u,sellPrice(u));save();render()}else{confirmSell=true;render()}}
+ else if(d.build){const T=TY[d.build];if(G.cash<(T.setup*(G.bx||1)+T.dep)*G.px){toast('資金が足りません。');return}buildUnit(d.build);sel=G.units.length-1;tab='biz';bview='unit';save();render();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(d.br)borrow(+d.br,+d.yr);else if(d.rp)repay(+d.rp);
+ else if(d.act==='incorp')incorp();else if(d.act==='ipo')ipo();
+ else if(d.self)selfInvest(+d.self);else if(d.capin)capin();else if(d.raise){const p=+d.raise,v=value();raise(v*p,v*(1+p),'事業会社・投資家')}
+ else if(d.sec)secTrade(+d.sec>0?Math.max(100e4,Math.round(G.cash*.2/1e6)*1e6):-G.sec)});
+$('#fab').onclick=advance;$('#nextD').onclick=advance;$('#fab3').onclick=()=>advanceN(3);$('#nextD3').onclick=()=>advanceN(3);$('#menuB').onclick=menu;
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'&&!(G&&G.ev)&&!(G&&G.over)){modalOff();if($('#rOk'))flushQueue()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!(G&&G.ev))modalOff()});
+// ---- セーブ（端末＋Firebaseクラウド） ----
+const FB_CFG={apiKey:"AIzaSyDuTaBUZgPp6GexmX3ycTIxInJWutwjsTA",authDomain:"business-simulation-game-a18fd.firebaseapp.com",projectId:"business-simulation-game-a18fd",storageBucket:"business-simulation-game-a18fd.firebasestorage.app",messagingSenderId:"1095731828263",appId:"1:1095731828263:web:f7a7af926460a856ed6002"};
+const FB_BASE=window.__FB_BASE||'https://www.gstatic.com/firebasejs/12.19.0/';
+const LS_OK=(()=>{try{const k='__t'+Math.random();localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch(e){return false}})();
+let fb=null,fbUser=null,fbState='init',cloud=null,cBusy=false,cDirty=false,cTimer=null;
+function readLocal(){if(!LS_OK)return null;try{const j=localStorage.getItem(KEY);if(!j)return null;const g=JSON.parse(j);if(!g||!g.hero)return null;if(fbUser&&g._uid&&g._uid!==fbUser.uid)return null;return g}catch(e){return null}}
+function best(){const a=readLocal(),b=cloud;if(a&&b)return (b._at||0)>(a._at||0)?b:a;return a||b}
+function saveInfo(){const g=best();if(!g||g.over)return null;const d=dt(g.i);return{name:(g.corp?'株式会社':'')+g.name,t:`${d.y}年${d.m}月・第${g.ch+1}章「${CH[g.ch].t}」`,hero:g.hero}}
+function slim(g,n){const c=JSON.parse(JSON.stringify(g));delete c._oe;c.hist=c.hist.slice(-n);c.log=c.log.slice(0,Math.min(c.log.length,n));return c}
+function save(){if(!G)return;G._at=Date.now();if(fbUser)G._uid=fbUser.uid;if(LS_OK){try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){try{localStorage.setItem(KEY,JSON.stringify(slim(G,60)))}catch(e2){}}}
+ if(fb&&fbUser){cDirty=true;clearTimeout(cTimer);cTimer=setTimeout(pushCloud,1200)}}
+async function pushCloud(){if(cBusy||!cDirty||!G||!fbUser)return;cBusy=true;cDirty=false;const uid=fbUser.uid;const bl=s=>new TextEncoder().encode(s).length;let j=JSON.stringify(slim(G,240));if(bl(j)>700000)j=JSON.stringify(slim(G,48));
+ try{await fb.setDoc(fb.doc(fb.db,'saves',uid),{json:j,at:G._at||Date.now(),i:G.i,name:String(G.name).slice(0,40),v:2});if(fbUser&&fbUser.uid===uid){cloud=JSON.parse(j);cloud._at=G._at}fbState='ok'}catch(e){fbState='ng';cDirty=true;console.warn('cloud save failed',e&&e.code)}
+ cBusy=false;if(cDirty)cTimer=setTimeout(pushCloud,8000)}
+async function pullCloud(){if(!fb||!fbUser)return null;try{const s=await fb.getDoc(fb.doc(fb.db,'saves',fbUser.uid));if(s.exists()){const d=s.data(),g=JSON.parse(d.json);if(g&&g.hero){g._at=d.at;g._uid=fbUser.uid;return g}}}catch(e){console.warn('cloud load failed',e&&e.code)}return null}
+function load(){const g=best();if(!g)return false;G=JSON.parse(JSON.stringify(g));return true}
+const withTO=(p,ms)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+(async()=>{try{
+ const [A,Au,F]=await withTO(Promise.all([import(FB_BASE+'firebase-app.js'),import(FB_BASE+'firebase-auth.js'),import(FB_BASE+'firebase-firestore.js')]),15000);
+ const app=A.initializeApp(FB_CFG),auth=Au.getAuth(app),db=F.getFirestore(app);
+ fb=Object.assign({},Au,F,{auth,db});
+ await withTO(new Promise(r=>{const un=Au.onAuthStateChanged(auth,u=>{un();r(u)})}),15000);
+ if(!auth.currentUser)await withTO(Au.signInAnonymously(auth),15000);
+ fbUser=auth.currentUser;fbState='ok';cloud=await pullCloud();
+ if(!$('#title').hidden&&!$('#modal').classList.contains('on'))showTitle();
+ else if(G&&!$('#app').hidden){if(!cloud||(cloud._at||0)<(G._at||0)){cDirty=true;pushCloud()}}
+}catch(e){fbState='off';console.warn('Firebase unavailable',e&&(e.code||e.message));if(!$('#title').hidden&&!$('#modal').classList.contains('on'))showTitle()}})();
+// ---- アカウント連携 ----
+const ID_CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const genId=()=>{let s='';const a=new Uint32Array(8);(window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*1e9)}).getRandomValues(a);for(const v of a)s+=ID_CH[v%ID_CH.length];return s.slice(0,4)+'-'+s.slice(4)};
+const normId=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(.{4})(.{4})$/,'$1-$2');
+const idEmail=id=>`${normId(id).toLowerCase()}@${FB_CFG.authDomain}`;
+function linkInfo(){if(!fbUser)return null;const pd=fbUser.providerData||[],g=pd.find(x=>x.providerId==='google.com'),p=pd.find(x=>x.providerId==='password'),a=pd.find(x=>x.providerId==='apple.com');return{google:g?(g.email||'連携済み'):null,pw:p?String(p.email||fbUser.email||'').split('@')[0].toUpperCase():null,apple:a?'連携済み':null,anon:fbUser.isAnonymous}}
+const AUTH_MSG={'auth/popup-closed-by-user':'ログイン画面が閉じられました。','auth/cancelled-popup-request':'ログイン画面が閉じられました。','auth/popup-blocked':'ポップアップがブロックされました。ブラウザの設定でポップアップを許可してください。','auth/network-request-failed':'通信できませんでした。電波の良いところでもう一度お試しください。','auth/weak-password':'パスワードは8文字以上にしてください。','auth/invalid-credential':'IDまたはパスワードが違います。','auth/wrong-password':'IDまたはパスワードが違います。','auth/user-not-found':'IDまたはパスワードが違います。','auth/invalid-email':'IDの形式が違います（例：AB12-CD34）。','auth/too-many-requests':'試行回数が多すぎます。しばらく待ってからお試しください。','auth/unauthorized-domain':'このページのアドレスがFirebaseに登録されていません（管理者の設定が必要です）。','auth/operation-not-allowed':'このログイン方法はまだ有効になっていません（管理者の設定が必要です）。','auth/requires-recent-login':'安全のため、もう一度ログインしてからお試しください。'};
+const authErr=e=>AUTH_MSG[e&&e.code]||`うまくいきませんでした（${esc((e&&e.code)||'不明なエラー')}）。`;
+async function afterSwitch(){fbUser=fb.auth.currentUser;cloud=await pullCloud();const g=cloud;if(g){G=JSON.parse(JSON.stringify(g));if(LS_OK)try{localStorage.setItem(KEY,JSON.stringify(G))}catch(e){}return true}return false}
+function linkSheet(){const L=linkInfo(),on=fbState==='ok'&&L;
+ const row=(k,label,icon,val,dis)=>`<button class="lkb" data-lk="${k}" ${dis?'disabled':''}><span class="ico">${icon}</span><span class="t"><b>${label}</b><small>${val}</small></span><span class="st ${val.startsWith('連携済')?'ok':''}">${val.startsWith('連携済')?'連携済み':dis?'準備中':'連携する'}</span></button>`;
+ modalOn(`<div class="band"><div class="grab"></div><div class="lb">データ連携</div><h2>セーブデータを守る</h2></div><div class="body">
+ ${on?`<p>連携しておくと、機種変更やほかの端末でも、タイトル画面の「つづきから」で同じデータを遊べます。進み具合は毎月自動でクラウドに保存されています。</p>
+ <div class="lkl">${row('google','Googleアカウント',IC_G,L.google?`連携済み（${esc(L.google)}）`:'Gmailのアカウントで連携')}
+ ${row('apple','Appleアカウント',IC_A,L.apple?'連携済み':'近日対応予定',!L.apple)}
+ ${row('pw','ID・パスワード',IC_K,L.pw?`連携済み（ID：${esc(L.pw)}）`:'ゲームが発行するIDと、あなたが決めるパスワード')}</div>
+ ${!L.google&&!L.pw&&!L.apple?'<p class="hint dn">まだ連携されていません。この端末のブラウザのデータが消えると、セーブデータも引き継げなくなります。</p>':''}`
+ :`<p>${fbState==='init'?'データ連携サーバーに接続しています。少し待ってから開き直してください。':'この画面ではデータ連携が使えません（ネットにつながっていないか、連携に対応していないページで開いています）。進み具合はこのブラウザに保存されます。'}</p>`}
+ <button class="btn ink wide" id="mOk" style="margin-top:12px">閉じる</button></div>`);$('#mOk').onclick=modalOff}
+function pwSheet(mode){const L=linkInfo();
+ if(mode==='link'&&L&&L.pw){modalOn(`<div class="band"><div class="lb">ID・パスワード連携</div><h2>連携済みです</h2></div><div class="body"><p>別の端末では、タイトル画面の「つづきから」→「ID・パスワードで引き継ぐ」に、次のIDと、設定したパスワードを入力してください。</p><div class="idbox n">${esc(L.pw)}</div><button class="btn wide" id="cpId">IDをコピー</button><button class="btn ink wide" id="mOk" style="margin-top:8px">閉じる</button></div>`);$('#mOk').onclick=linkSheet;$('#cpId').onclick=async()=>{try{await navigator.clipboard.writeText(L.pw);$('#cpId').textContent='コピーしました'}catch(e){$('#cpId').textContent='長押しで選択してコピーしてください'}};return}
+ const login=mode==='login';
+ modalOn(`<div class="band"><div class="lb">ID・パスワード${login?'で引き継ぐ':'連携'}</div><h2>${login?'IDとパスワードを入力':'パスワードを決めてください'}</h2></div><div class="body">
+ <form id="pwf" autocomplete="on">${login?`<label class="fl">ID<input class="tin" id="pid" autocomplete="username" placeholder="AB12-CD34" maxlength="9" required></label>`:'<p>8文字以上のパスワードを決めると、ゲームがIDを発行します。IDとパスワードは、スクリーンショットやメモで必ず保管してください。</p>'}
+ <label class="fl">パスワード<input class="tin" id="ppw" type="password" autocomplete="${login?'current-password':'new-password'}" minlength="8" required></label>
+ ${login?'':'<label class="fl">パスワード（確認）<input class="tin" id="ppw2" type="password" autocomplete="new-password" minlength="8" required></label>'}
+ <p class="hint dn" id="perr"></p><div class="choices"><button class="btn pri wide" type="submit" id="pgo">${login?'引き継ぐ':'連携する'}</button><button class="btn wide" type="button" id="mOk">やめる</button></div></form></div>`);
+ $('#mOk').onclick=login?transferSheet:linkSheet;
+ $('#pwf').onsubmit=async ev=>{ev.preventDefault();const pw=$('#ppw').value,er=$('#perr'),go=$('#pgo');er.textContent='';
+  if(pw.length<8){er.textContent='パスワードは8文字以上にしてください。';return}
+  if(!login&&pw!==$('#ppw2').value){er.textContent='確認用のパスワードが一致しません。';return}
+  go.disabled=true;go.textContent='通信中…';
+  try{if(login){const id=normId($('#pid').value);if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(id)){throw{code:'auth/invalid-email'}}await fb.signInWithEmailAndPassword(fb.auth,idEmail(id),pw);const ok=await afterSwitch();modalOff();if(ok)enterGame();else{showTitle();toast('ログインできましたが、このIDにはセーブデータがありません。')}}
+   else{let id,r,tries=0;for(;;){id=genId();try{r=await fb.linkWithCredential(fbUser,fb.EmailAuthProvider.credential(idEmail(id),pw));break}catch(e){if(e.code==='auth/email-already-in-use'&&tries++<3)continue;throw e}}fbUser=r.user;cDirty=true;pushCloud();add(`ID・パスワード連携を設定しました（ID：${id}）。`);save();pwSheet('link')}}
+  catch(e){er.textContent=authErr(e);go.disabled=false;go.textContent=login?'引き継ぐ':'連携する'}}}
+function doLinkGoogle(){if(!fb||!fbUser){linkSheet();return}const pr=new fb.GoogleAuthProvider();
+ fb.linkWithPopup(fbUser,pr).then(r=>{fbUser=r.user;cDirty=true;pushCloud();add('Googleアカウントと連携しました。');save();linkSheet()}).catch(e=>{
+  if(e&&e.code==='auth/credential-already-in-use'){const cred=fb.GoogleAuthProvider.credentialFromError(e);
+   modalOn(`<div class="band alert"><div class="lb">データ連携</div><h2>このGoogleアカウントには別のデータがあります</h2></div><div class="body"><p>そのGoogleアカウントには、以前に連携したセーブデータがあります。そちらを読み込むと、この端末で遊んでいる今のデータは消えます。</p><div class="choices"><button class="btn pri wide" id="cfY">Googleアカウントのデータで遊ぶ</button><button class="btn wide" id="cfN">今のデータのまま続ける</button></div></div>`);
+   $('#cfN').onclick=linkSheet;$('#cfY').onclick=async()=>{try{await fb.signInWithCredential(fb.auth,cred);const ok=await afterSwitch();modalOff();if(ok)enterGame();else showTitle()}catch(e2){toast(authErr(e2))}}}
+  else toast(authErr(e))})}
+function doLoginGoogle(){if(!fb){transferSheet();return}const pr=new fb.GoogleAuthProvider();
+ fb.signInWithPopup(fb.auth,pr).then(async()=>{const ok=await afterSwitch();modalOff();if(ok)enterGame();else{showTitle();toast('このGoogleアカウントには、まだセーブデータがありません。「はじめから」で遊んで、メニューの「データ連携」から連携してください。')}}).catch(e=>toast(authErr(e)))}
+function transferSheet(){const has=!!saveInfo(),on=fbState==='ok';
+ modalOn(`<div class="band"><div class="grab"></div><div class="lb">つづきから</div><h2>データを引き継ぐ</h2></div><div class="body">
+ ${on?`<p>連携したときと同じ方法でログインしてください。${has?'<span class="dn">この端末で遊んでいるデータは、引き継いだデータに置き換わります。</span>':''}</p><div class="lkl">
+ <button class="lkb" data-tr="google"><span class="ico">${IC_G}</span><span class="t"><b>Googleで引き継ぐ</b><small>連携したGmailのアカウントでログイン</small></span><span class="st">›</span></button>
+ <button class="lkb" data-tr="apple" disabled><span class="ico">${IC_A}</span><span class="t"><b>Appleで引き継ぐ</b><small>近日対応予定</small></span><span class="st">準備中</span></button>
+ <button class="lkb" data-tr="pw"><span class="ico">${IC_K}</span><span class="t"><b>ID・パスワードで引き継ぐ</b><small>発行されたIDとパスワードを入力</small></span><span class="st">›</span></button></div>`
+ :`<p>${fbState==='init'?'データ連携サーバーに接続しています。少し待ってからもう一度押してください。':'この画面ではデータの引き継ぎが使えません。ネットにつながっているか確認してください。'}</p>`}
+ <button class="btn ink wide" id="mOk" style="margin-top:12px">閉じる</button></div>`);$('#mOk').onclick=modalOff}
+function saveNote(){return LS_OK||fbState==='ok'?'':'<p class="hint" style="margin:8px 0 0">この画面では自動保存が使えません。ページを閉じると進み具合が消えます。</p>'}
+const IC_G='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8C3.9 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.7 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.1C1.4 8.6 1 10.3 1 12s.4 3.4 1.1 4.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7.1l3.6 2.8C6.6 7.4 9.1 5.4 12 5.4z"/></svg>';
+const IC_A='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-4zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
+const IC_K='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>';
+showTitle();
+}
+</script></body></html>
