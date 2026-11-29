@@ -370,6 +370,10 @@ details.grp summary::-webkit-details-marker{display:none}details.grp summary::af
 .sndb{right:auto;left:12px;padding:7px 9px}
 .sndr{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.sndr .lb{font-weight:700}.sndr .lb span{display:block;font-weight:400;font-size:12px;color:var(--mut)}.sndr input{grid-column:1/-1;width:100%;accent-color:var(--ac)}
 .tgl{width:52px;height:30px;border-radius:999px;border:0;background:var(--line);position:relative;padding:0;cursor:pointer;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0003;transition:transform .2s}.tgl.on{background:var(--ac)}.tgl.on i{transform:translateX(22px)}
+#opening{position:fixed;inset:0;z-index:9999;background:#000;display:grid;place-items:center;transition:opacity .6s ease}
+#opening img{display:block;width:100vw;max-width:min(100vw,177.78vh,1024px);height:auto;aspect-ratio:16/9;opacity:0;transition:opacity .35s ease}
+#opening.on img{opacity:1}
+#opening.out{opacity:0;pointer-events:none}#opening.out.fast{transition-duration:.25s}
 </style></head><body>
 <div id="title" hidden></div><div id="op" hidden></div><div id="setup" hidden></div><div id="openv" hidden></div>
 <div id="app" hidden>
@@ -1734,6 +1738,8 @@ function soundSheet(back){const c=AU.cfg,row=(k,vk,lb,sub)=>`<div class="sndr"><
  M.querySelectorAll('[data-sndv]').forEach(r=>r.oninput=()=>{AU.set(r.dataset.sndv,+r.value/100)});
  $('#sndOk').onclick=()=>{if(back)menu();else{modalOff();if(!$('#title').hidden)showTitle()}}}
 
+// 開閉したとき、タップした行を画面の同じ位置に保つ
+function keepRender(q){const el=q&&document.querySelector(q),y0=el?el.getBoundingClientRect().top:null;render();if(y0==null)return;const el2=document.querySelector(q);if(!el2)return;const y1=el2.getBoundingClientRect().top;if(Math.abs(y1-y0)>1)window.scrollBy(0,y1-y0);const hd=document.querySelector('.bar');const hh=hd&&getComputedStyle(hd).position==='sticky'?hd.getBoundingClientRect().height:0;const r=el2.getBoundingClientRect();if(r.top<hh+4)window.scrollBy(0,r.top-hh-8)}
 // ---- 操作 ----
 let popOn=true;try{popOn=localStorage.getItem('biz-story-pop')!=='0'}catch(e){}
 function advance(){advanceN(1)}
@@ -1775,8 +1781,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.ptab){const [k,v]=d.ptab.split(':');PT[k]=v;render();window.scrollTo({top:0})}
  else if(d.bg){bGroup=d.bg;sel=-1;render()}
  else if(d.bmode){bMode=d.bmode;render()}
- else if(d.nopen){nOpen=nOpen===d.nopen?null:d.nopen;render()}
- else if(d.ncat){nCatO=nCatO===d.ncat?null:d.ncat;render()}
+ else if(d.nopen){const k=d.nopen;nOpen=nOpen===k?null:k;keepRender(`[data-nopen="${k}"]`)}
+ else if(d.ncat){const k=d.ncat;nCatO=nCatO===k?null:k;keepRender(`[data-ncat="${k}"]`)}
  else if(d.ball){raiseAll(+d.ball,bMode)}
  else if(d.autoasg){autoAssign()}
  else if(d.study){const r=study(d.study,d.st);if(r&&r.msg)toast(r.msg);else if(r){toast(`${_t("1vorief",[Object.entries(r.up).map(([k,v])=>STN[k]+' +'+v).join(_t("z00f4q"))])}`)}render()}
@@ -1811,7 +1817,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.car){buyCar(+d.car)}
  else if(d.col){buyCol(d.col)}
  else if(d.date){const r=goDate(d.pid,+d.date);if(r&&r.msg)toast(r.msg);else if(r){render();toast(`${_t("1hug2dw",[r.p.name,DATES[+d.date].n,r.liked?_t("26o16x"):_t("p00neg"),r.g])}`)}}
- else if(d.lsel){loveSel=loveSel===d.lsel?null:d.lsel;confirmBye=null;render()}
+ else if(d.lsel){const k=d.lsel;loveSel=loveSel===k?null:k;confirmBye=null;keepRender(`[data-lsel="${k}"]`)}
  else if(d.seek){const r=seekLove(+d.seek);render();if(r&&r.msg)toast(r.msg);else if(r)modalOn(`<div class="band"><div class="grab"></div><div class="lb">${_t("4z44jn")}</div><h2>${_t("6h55g5",[esc(r.p.name)])}</h2><div class="face">${avatar(r.p.look,1)}</div></div><div class="body"><p>${_t("1g2elgt",[esc(r.p.job),esc(r.p.trait),r.p.age])}</p><button class="btn pri wide" id="mOk">${_t("1l340rv")}</button></div>`),$('#mOk').onclick=modalOff}
  else if(d.bye){if(confirmBye===d.bye){confirmBye=null;loveSel=null;breakUp(d.bye)}else{confirmBye=d.bye;render()}}
  else if(d.rg!=null&&b.classList.contains('chip')){newRg=d.rg||null;render()}
@@ -1834,7 +1840,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.mksub){const nm=($('#subNm')||{}).value||'';if(!subPick||!subPick.length){toast(_t("14ecz1o"));return}if(subPick.length>=G.units.length){toast(_t("m2dqe8"));return}createSub(nm,subPick);subPick=null;subName=''}
  else if(d.msub){mergeSub(d.msub)}
  else if(d.ssub){if(confirmSub===d.ssub){confirmSub=null;sellSub(d.ssub)}else{confirmSub=d.ssub;render()}}
- else if(d.sel){sel=sel===+d.sel?-1:+d.sel;confirmSell=false;render();if(sel>=0){const el=document.querySelectorAll('.urow')[sel];el&&el.scrollIntoView({block:'start',behavior:'smooth'})}}
+ else if(d.sel){const k=d.sel;sel=sel===+k?-1:+k;confirmSell=false;keepRender(`.uhd[data-sel="${k}"]`)}
  else if(d.alllog){allLog=!allLog;render()}
  else if(d.tutoff){G.tutOff=1;save();render()}
  else if(d.hire)hireMgr(d.hire);else if(d.raisem)raiseMgr(d.raisem);else if(d.firem){if(confirmFire===d.firem){confirmFire=null;fireMgr(d.firem)}else{confirmFire=d.firem;render()}}
@@ -1962,6 +1968,16 @@ function saveNote(){return LS_OK||fbState==='ok'?'':`<p class="hint" style="marg
 const IC_G='<svg viewBox="0 0 24 24" width="22" height="22"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h6c-.3 1.4-1 2.5-2.2 3.3v2.7h3.5c2.1-1.9 3.3-4.7 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.5-2.7c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2.1v2.8C3.9 20.5 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.7 14.1c-.2-.7-.4-1.4-.4-2.1s.1-1.4.4-2.1V7.1H2.1C1.4 8.6 1 10.3 1 12s.4 3.4 1.1 4.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.5 2.1 7.1l3.6 2.8C6.6 7.4 9.1 5.4 12 5.4z"/></svg>';
 const IC_A='<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.2 3-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-4zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>';
 const IC_K='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></svg>';
+// ---- オープニング（タイトルの前に1回だけ） ----
+function introLogo(){try{if(typeof document==='undefined'||!document.body||!document.createElement||window.__noOP)return;
+ const o=document.createElement('div');o.id='opening';o.innerHTML='<img alt="" decoding="async">';document.body.appendChild(o);
+ const img=o.querySelector('img');let done=false,t1=null,t2=null;
+ const end=fast=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);o.classList.add('out');if(fast)o.classList.add('fast');setTimeout(()=>o.remove(),fast?300:700);try{const T=document.getElementById('title');if(T&&!T.hidden&&!document.getElementById('modal').classList.contains('on'))showTitle()}catch(e){}};
+ o.addEventListener('pointerdown',()=>end(true));
+ img.onload=()=>{clearTimeout(t1);o.classList.add('on');t2=setTimeout(()=>end(false),3900)};
+ img.onerror=()=>end(true);t1=setTimeout(()=>end(true),2500);
+ img.src='opening.webp?v=1'}catch(e){}}
+introLogo();
 showTitle();
 }
 </script></body></html>
