@@ -1,12 +1,12 @@
 {
- "name": "起業ストーリー",
- "short_name": "起業ストーリー",
+ "name": "Generations Inc.",
+ "short_name": "Generations",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#000000",
- "theme_color": "#000000",
+ "theme_color": "#06214f",
  "icons": [
   {
    "src": "icon-192.png",
